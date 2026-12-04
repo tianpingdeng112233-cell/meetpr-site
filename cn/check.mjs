@@ -116,7 +116,7 @@ async function serve(route, errors) {
 async function checkLinks(page, links) {
   for (const link of await page.locator('a').evaluateAll(nodes => nodes.map(a => [a.href, a.textContent.trim()]))) {
     const [href, label] = link;
-    if (/^免费试用/.test(label)) assert.equal(href, 'https://app.meetpr.cn/coach');
+    if (/^免费试用/.test(label)) assert.equal(href, 'https://app.meetpr.cn/coach/register');
     if (['登录', '教练登录'].includes(label)) assert.equal(href, 'https://app.meetpr.cn/coach/login');
     if (label === '浙ICP备2026105140号-1') assert.equal(href, 'https://beian.miit.gov.cn/');
     const url = new URL(href);
