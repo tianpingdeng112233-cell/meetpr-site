@@ -83,14 +83,14 @@ def tiers():
 def nav():
     return f'''<nav class="nav" aria-label="主导航"><div class="wrap">
     <a class="nav__logo" href="/"><img src="{asset('img/wordmark.svg')}" alt="MeetPR"></a>
-    <div class="nav__links"><a href="/#features">功能</a><a href="/#pricing">定价</a><a href="/#faq">常见问题</a><a href="/contact">联系我们</a></div>
+    <div class="nav__links"><a href="/#features">功能</a><a href="/#pricing">定价</a><a href="/#faq">常见问题</a><a href="/contact/">联系我们</a></div>
     <div class="nav__right"><a class="btn btn--sm btn--ghost" href="{LOGIN}">登录</a><a class="btn btn--sm" href="{TRIAL}">免费试用</a></div>
   </div></nav>'''
 
 
 CLOSE = f'''<section class="close"><div class="wrap"><div class="close__card">
     <h2>从第一位学员开始</h2>
-    <p>还有任何疑问？<a class="more" href="/contact">联系我们</a></p>
+    <p>还有任何疑问？<a class="more" href="/contact/">联系我们</a></p>
     <a class="btn" href="{TRIAL}">免费试用一个月</a>
   </div></div></section>'''
 
@@ -98,7 +98,7 @@ def foot():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__top">
     <img src="{asset('img/wordmark.svg')}" alt="MeetPR">
-    <div class="foot__links"><a href="/#pricing">定价</a><a href="{LOGIN}">教练登录</a><a href="/privacy">隐私政策</a><a href="/terms">用户服务协议</a><a href="/contact">联系我们</a></div>
+    <div class="foot__links"><a href="/#pricing">定价</a><a href="{LOGIN}">教练登录</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户服务协议</a><a href="/contact/">联系我们</a></div>
   </div>
   <div class="foot__bottom"><span>© 2026 竹越科技（杭州）有限公司</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026105140号-1</a></div>
 </div></footer><script src="{asset('nav.js')}"></script>'''
@@ -168,7 +168,7 @@ def mac_slab(n, step, top, bottom, shrink=3):
 def build(body, out, title, desc, lang='zh-CN', sub=False):
     body = (body.replace('{{nav}}', nav()).replace('{{footer}}', foot())
             .replace('{{close}}', CLOSE).replace('{{tiers-full}}', tiers())
-            .replace('{{trial}}', TRIAL).replace('{{root}}', '/').replace('{{contact}}', '/contact')
+            .replace('{{trial}}', TRIAL).replace('{{root}}', '/').replace('{{contact}}', '/contact/')
             .replace('{{contact-api}}', CONTACT_API)
             .replace('{{mac-keys}}', mac_keys())
             .replace('{{mac-base-slab}}', mac_slab(14, 0.085, '#e4e6ea', '#6f747e'))
@@ -200,6 +200,7 @@ def build(body, out, title, desc, lang='zh-CN', sub=False):
 def legal(out, title, lang='zh-CN', toc_label='目录'):
     s = (cn.parent / out).read_text(encoding='utf-8')
     main = s[s.index('<main>') + 6:s.index('</main>')]
+    main = re.sub(r'(\bhref="(?:https://meetpr\.cn)?/(?:contact|privacy(?:/en)?|terms))"', r'\1/"', main)
     head, rest = main[:main.index('</header>')], main[main.index('</header>') + 9:]
     h1 = re.search(r'<h1>(.*?)</h1>', head, re.S).group(1)
     meta = re.search(r'<p class="meta">(.*?)</p>', head, re.S).group(1)

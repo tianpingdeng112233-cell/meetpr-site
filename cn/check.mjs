@@ -56,6 +56,7 @@ async function checkForm(page) {
 }
 
 const pages = ['/', '/contact', '/privacy', '/privacy/en', '/terms', '/404.html'];
+const directoryPages = pages.filter(url => url !== '/' && !url.endsWith('.html'));
 const assets = await readdir(path.join(dist, 'assets'));
 const files = new Map(pages.map(url => [
   url, path.join(dist, url.endsWith('.html') ? url : url + '/index.html')
@@ -121,9 +122,11 @@ async function checkLinks(page, links) {
     if (label === '浙ICP备2026105140号-1') assert.equal(href, 'https://beian.miit.gov.cn/');
     const url = new URL(href);
     if (url.origin !== origin) continue;
-    assert(files.has(url.pathname), href);
+    const key = directoryPages.find(dir => dir + '/' === url.pathname) ?? url.pathname;
+    const file = files.get(key);
+    assert(file, href);
     if (url.hash) {
-      const html = await readFile(files.get(url.pathname), 'utf8');
+      const html = await readFile(file, 'utf8');
       assert(html.includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"'), href);
     }
     links.add(url.pathname + url.hash);
