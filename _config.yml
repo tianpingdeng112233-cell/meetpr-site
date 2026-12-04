@@ -5,3 +5,5 @@
 exclude:
   - README.md
   - cn/
+  - specs/
+  - docs/
