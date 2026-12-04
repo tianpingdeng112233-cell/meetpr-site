@@ -464,3 +464,7 @@ html.snap.anim main>section.is-in>.wrap>*{opacity:1;transform:none}
   .mac__scene{top:6em;margin-left:-28.5em}
   .mac__screen img.shot__still{display:block;position:absolute;left:47.19%;top:16.44%;width:26.56%;height:75.56%;object-fit:contain;background:#1b2534}   /* 视频不播，放它的一帧；位置同 .shot__clip */
 }
+
+/* 12/04 David：首屏口号调大一档、颜色加深 */
+.hero__sub{font-size:26px;font-weight:500;color:var(--ink);letter-spacing:.02em;margin-top:16px}
+@media (max-width:767px){.hero__sub{font-size:21px;margin-top:12px}}
