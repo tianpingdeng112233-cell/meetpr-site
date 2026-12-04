@@ -6,7 +6,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-TRIAL = 'https://app.meetpr.cn/coach'
+TRIAL = 'https://app.meetpr.cn/coach/register'
 LOGIN = 'https://app.meetpr.cn/coach/login'
 CONTACT_API = 'https://app.meetpr.cn/public/contact-requests'
 
