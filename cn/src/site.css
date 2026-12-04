@@ -1,0 +1,466 @@
+/* MeetPR 官网设计稿 · 浅色 · 沿用定价页稿的奶油底、白卡、墨色按钮、金色主推 */
+@font-face{font-family:"Archivo";src:url("{{asset:Archivo-VF.ttf}}") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#111827; --body:#4b5563; --mute:#6b7280; --warm:#8a7561;
+  --paper:#fbf9f6; --white:#fff; --cool:#f5f6f8;
+  --cream-1:#efddc7; --cream-2:#f6eadb; --cream-line:#e6dacb;
+  --ok:#15915b; --gold:#f5a623; --gold-deep:#d97706; --gold-grad:linear-gradient(100deg,#fee3a4 0%,#fdd47c 38%,#f8b740 74%,#f09c1e 100%); --gold-text:#9a4a06; --gold-soft:#fdf4e3;
+  --line:#e9ebee;
+  --cjk:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --num:"Archivo",var(--cjk);
+  --wrap:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper) linear-gradient(180deg,var(--cream-1) 0,var(--cream-2) 6%,var(--paper) 11%,var(--cream-2) 22%,var(--paper) 33%,var(--cream-2) 45%,var(--cream-1) 52%,var(--cream-2) 60%,var(--paper) 70%,var(--cream-2) 82%,var(--paper) 88%,var(--paper) 100%) no-repeat;color:var(--ink);font-family:var(--cjk);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:24px}
+:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:6px}
+
+/* 按钮：一对，墨色主按钮和白色次按钮；金色只给主推档 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--gold-grad);color:var(--ink);font-size:16px;font-weight:600;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -12px rgba(217,119,6,.8);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 30px -12px rgba(217,119,6,.85)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d1d5db}
+.btn--ghost:hover{filter:none;box-shadow:inset 0 0 0 1px #c4c9d0,0 10px 24px -14px rgba(17,24,39,.3)}
+.btn--sm{height:38px;padding:0 24px;font-size:14px}
+.nav .btn--ghost{background:transparent;box-shadow:inset 0 0 0 1px rgba(17,24,39,.22)}
+.nav .btn--ghost:hover{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(17,24,39,.34)}
+.btn--block{width:100%}
+
+/* 顶栏 */
+/* 顶栏固定在视口顶上，每一屏都看得到（12/03 David）；页面一开始滚动就垫一层半透明的奶油底 */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;transition:background-color .25s ease,box-shadow .25s ease}
+.nav.is-stuck{background:rgba(249,242,233,.84);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 rgba(226,212,194,.9)}
+.hero{padding-top:76px}
+[id]{scroll-margin-top:74px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.nav__logo img{height:24px;width:auto}
+.nav__links{display:flex;gap:36px;font-size:15px;color:var(--body)}
+.nav__links a,.nav__login,.foot__links a,.more{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s ease,color .2s ease;padding-bottom:2px}
+.nav__links a:hover,.nav__login:hover,.foot__links a:hover,.more:hover{background-size:100% 1px;color:var(--ink)}
+.nav__right{display:flex;align-items:center;gap:14px;font-size:15px}
+.nav__login{color:var(--body)}
+
+/* 小标签 */
+.eyebrow{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold-text);text-transform:uppercase}
+
+/* 各节通用：奶油底通到底，不分白灰条带；标题、一句说明 */
+.sec{padding-block:104px}
+.sec__head{display:flex;flex-direction:column;gap:16px;max-width:720px}
+.sec h2{font-size:44px;line-height:1.25;font-weight:600;letter-spacing:.02em}
+.sec__lead{font-size:18px;color:var(--body)}
+.sec--center .sec__head{margin:0 auto;text-align:center;align-items:center}
+
+/* 首屏：背后的界面在标题上方就完全淡出，文字落在干净的渐变底上（走查第 1 条）。覆盖「首屏 v4」里 .stage 的遮罩，那一段本身没改 */
+.hero .stage{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 90px),transparent calc(var(--ch) - 4px)),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 90px),transparent calc(var(--ch) - 4px)),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+
+/* 三个卖点：一边两行标题加一段话，一边产品画面；第三个是通栏画面 */
+.feat{padding-block:72px}
+#features>.feat:first-child{padding-top:120px}
+.feat h2 span{display:block}
+.feat__grid{display:grid;grid-template-columns:minmax(0,384fr) minmax(0,684fr);gap:64px;align-items:center}
+.feat--app .feat__grid{grid-template-columns:minmax(0,684fr) minmax(0,384fr)}
+.feat--app .sec__head{grid-column:2;grid-row:1}
+.feat--app .aa{grid-column:1;grid-row:1;margin-top:0}
+.feat--wide .sec__head{margin:0 auto;text-align:center;align-items:center}
+.feat--wide h2 span{display:inline}
+/* 卖点下的要点：粗体短标签 + 一句话。通栏的两节横排，学员端一节竖排 */
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:16px;color:var(--body);line-height:1.6}
+.pts li{display:flex;gap:12px;align-items:baseline}
+.pts b{flex:none;color:var(--ink);font-weight:600}
+.feat--app .pts{margin-top:10px}
+.pts--row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1040px;margin:40px auto 0;text-align:left}
+.pts--row li{flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--cream-line)}
+.pts--two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.pts--three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:880px}
+.feat--wide .shot{margin-top:48px}
+
+/* 产品画面：和学员端同一种奶油色舞台，里面是真实界面按原始布局裁出的一块，右边和下边出舞台 */
+.shot{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;border:1px solid var(--cream-line);background:rgba(255,255,255,.42)}
+.shot__win{position:absolute;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.07),0 30px 60px -32px rgba(17,24,39,.45)}
+.shot__win img{width:100%;height:auto}
+/* 卖点一：通栏，里面是会动的真实计划表（src/plan-anim.js），取景 1352×858 界面像素，宽度随舞台缩放 */
+.shot--plan{margin-top:56px;padding:40px 40px 0}
+.shot--plan .shot__win{position:relative;border-radius:14px 14px 0 0}
+.shot--plan .shot__win img{display:none}
+.shot--plan.shot--still img{display:block}
+.shot--plan.shot--still .shot__live{display:none}
+.shot__live{position:relative;aspect-ratio:1352/858;overflow:hidden;background:#f5f6f8;transition:opacity .45s ease}
+.shot__live.seam{opacity:0}
+.shot__live iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;pointer-events:none}
+/* 12/03 David：照 MyStrengthBook 首页做成立体的大屏：整块向后倒（上窄下宽）、微微逆时针转一点，只有一圈发光的细边，没有机身；
+   下沿淡出到页面里。里面的动画照常播放。手机宽度仍是平放的静态图 */
+@media (min-width:768px){
+  .feat--wide{overflow-x:clip}
+  .feat--wide:has(.shot--plan){padding-bottom:0;background:radial-gradient(ellipse 64% 46% at 50% 66%,rgba(248,181,60,.3) 0%,rgba(248,181,60,.13) 42%,rgba(248,181,60,0) 72%)}   /* 屏幕背后一团暖光，和页面的奶油渐变接上 */
+  .shot--plan{overflow:visible;border:0;background:none;border-radius:0;margin:14px -48px 0;padding:50px 48px 90px;perspective:1500px;perspective-origin:50% 0;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 88%);mask-image:linear-gradient(180deg,#000 0,#000 46%,transparent 88%)}
+  .shot--plan .shot__win{width:84%;margin:0 auto;border-radius:20px;border:2px solid #fff;background:#fff;transform:rotateZ(-1.6deg) rotateX(24deg);transform-origin:50% 0;
+    box-shadow:0 0 0 1.5px rgba(245,166,35,.6),0 0 40px rgba(245,166,35,.45),0 40px 80px -30px rgba(60,40,10,.35)}
+  .shot--plan .shot__live{border-radius:17px}
+}
+/* 学员端：只留一台手机，不要舞台底板和下面的六个词 */
+.feat--app .aa__stage{background:none;border:0;border-radius:0;height:680px}
+.feat--app .aa__phone{height:660px}
+.feat--app .aa__steps{display:none}
+.shot--review{height:759px;margin-top:56px}                                                  /* 通栏这张整块放进舞台：985×780 按 0.86 显示，上下各留 44 */
+.shot--review .shot__win{left:50%;top:44px;width:847px;margin-left:-423.5px;border-radius:14px}
+/* 火柴人片段盖在播放器的画面位置上（位置由 tools/feat-shots.mjs 量出：左 224.5、上 48、宽 382.5、高 680，裁图 985×780） */
+/* 火柴人片段盖在整屏图的播放器画面上（tools/feat-shots.mjs feat-review-full 量出：左 679.5、上 148、宽 382.5、高 680，整屏 1440×900） */
+.shot__clip{position:absolute;left:47.19%;top:16.44%;width:26.56%;height:75.56%;object-fit:contain;background:#1b2534}
+/* 卖点三：一台放在桌上的 MacBook，从左前上方斜着看（12/03 David）。全部用 CSS 3D 搭：屏幕一块板、机身一块板加前沿和侧沿、底下一张桌面。
+   尺寸全用 em，字号跟着视口走，整台机器等比缩放。屏幕里是整屏真实界面 16:10，火柴人视频照常播放 */
+.mac{display:none}
+@media all{   /* 12/04：这台 MacBook 手机宽度也用（按宽度缩小），不再只限 768 以上 */
+  .shot--review{height:auto;overflow:visible;border:0;background:none;border-radius:0;margin-top:40px}
+  .shot--review .shot__win{display:none}
+  .mac{display:block;position:relative;height:71em;font-size:clamp(6.5px,.8vw,11.4px);perspective:170em;perspective-origin:50% 34%}
+  .mac__scene{position:absolute;left:50%;top:8em;width:52em;height:33.9em;margin-left:-25em;transform-style:preserve-3d;transform:rotateX(-17deg)}
+  .mac__rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(27deg)}
+  /* 机身和屏幕都是「一块圆角板沿厚度叠十几层」叠出来的实体（build.py 的 mac_slab），所以四个角是真圆角，没有拼缝 */
+  .mac__slab{position:absolute;inset:0;transform-style:preserve-3d}
+  .mac__slab i{position:absolute;border-radius:inherit}
+  /* 屏幕：铝壳、黑色玻璃边框、刘海和摄像头，屏幕上一道很淡的反光 */
+  .mac__lid{position:absolute;inset:0;border-radius:1.7em 1.7em .7em .7em;transform-origin:50% 100%;transform:rotateX(13deg);transform-style:preserve-3d}
+  .mac__lid .mac__slab{border-radius:inherit}
+  .mac__glass{position:absolute;inset:0;padding:.8em .8em 1.25em;border-radius:inherit;background:#050608;box-shadow:inset 0 0 0 .12em #b9bdc5,inset 0 0 0 .2em #17191e}
+  .mac__screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:.75em .75em .25em .25em;background:#fff}
+  .mac__screen img{width:100%;height:100%;display:block}
+  .mac__screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 22%,rgba(255,255,255,0) 36%);pointer-events:none}
+  .mac__notch{position:absolute;left:50%;top:.75em;width:5.6em;height:1.05em;margin-left:-2.8em;border-radius:0 0 .5em .5em;background:#050608}
+  .mac__notch::after{content:"";position:absolute;left:50%;top:.28em;width:.4em;height:.4em;margin-left:-.2em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#35435a,#0c1016 65%)}
+  /* 机身：铝色顶面、转轴、真实键位的键盘（凹下去一点）、大触控板、前沿的开盖凹槽 */
+  .mac__deck{position:absolute;left:0;top:100%;width:100%;height:35.8em;border-radius:.9em .9em 2.1em 2.1em;transform-origin:50% 0;transform:rotateX(90deg);transform-style:preserve-3d}
+  .mac__deck>.mac__slab{border-radius:inherit}
+  .mac__top{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+    background:linear-gradient(102deg,#d3d6db 0%,#eceef0 30%,#e0e3e6 58%,#cdd1d6 100%);
+    box-shadow:inset 0 0 0 .09em rgba(255,255,255,.8),inset 0 0 .5em .05em rgba(96,102,114,.28)}
+  .mac__top::after{content:"";position:absolute;left:42.5%;width:15%;bottom:0;height:.5em;border-radius:.6em .6em 0 0;background:linear-gradient(180deg,#9da2ab,#c9cdd3)}
+  .mac__hinge{position:absolute;left:9%;right:9%;top:0;height:1.05em;border-radius:0 0 .5em .5em;background:linear-gradient(180deg,#0e1014 0%,#2b2f37 45%,#6d727c 100%)}
+  .mac__keys{position:absolute;left:5.4%;right:5.4%;top:6.4%;height:53%;border-radius:.5em;box-shadow:0 0 0 .28em #c4c8ce,0 0 0 .34em rgba(255,255,255,.7),inset 0 0 0 9em #bfc3ca}
+  .mac__keys svg{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 .07em .03em rgba(20,24,30,.55))}
+  .mac__pad{position:absolute;left:30%;width:40%;top:63.5%;height:32.5%;border-radius:.9em;background:linear-gradient(102deg,#d8dbdf,#e7e9ec 45%,#d5d8dd);box-shadow:inset 0 0 0 .07em rgba(112,118,130,.62),inset 0 .14em .2em rgba(255,255,255,.65)}
+  /* 12/03 David：桌子去掉，只留电脑落在桌面上的影子——机身贴着桌面的深影、往右后方散开的软影、再外面一圈很淡的大影，让它看着还是放在桌上 */
+  .mac__shadow{position:absolute;inset:0;transform:translateZ(-1.19em);transform-style:preserve-3d}
+  .mac__shadow i{position:absolute;left:.6%;right:.6%;top:1%;bottom:.6%;border-radius:1.8em;background:rgba(40,26,10,.7);filter:blur(.45em)}
+  .mac__shadow em{position:absolute;left:-5%;right:-22%;top:-30%;bottom:-9%;border-radius:4em;background:rgba(74,50,20,.24);filter:blur(2.6em)}
+  .mac__shadow::before{content:"";position:absolute;left:-34%;right:-46%;top:-52%;bottom:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,84,40,.2),rgba(120,84,40,0));filter:blur(1.5em)}
+}
+
+/* 定价卡 */
+.sec--cream{background:none}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px;align-items:stretch}
+.tier{position:relative;z-index:1;background:#fff;border:1px solid var(--cream-line);border-radius:22px;padding:30px 28px 28px;display:flex;flex-direction:column;box-shadow:0 18px 50px -40px rgba(17,24,39,.32);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.tier--main{background:linear-gradient(180deg,#fffcf5,#fff 46%);border-color:#ebd5ae;box-shadow:0 30px 70px -40px rgba(154,74,6,.48)}
+.tier__ghost{position:absolute;right:18px;top:2px;font-family:var(--num);font-weight:800;font-size:96px;line-height:1;color:#f1efec;pointer-events:none}
+.tier--main .tier__ghost{color:#f7ecd6}
+.tier__name{position:relative;font-size:22px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.tier__name small{font-size:14px;font-weight:500;color:var(--mute)}
+.tier__for{position:relative;font-size:14px;color:var(--mute);margin-top:4px}
+.tier__price{font-family:var(--num);font-weight:800;font-size:60px;line-height:1;margin-top:30px;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.tier__price i{font-style:normal;font-size:26px;font-weight:700}
+.tier__price span{font-family:var(--cjk);font-size:15px;font-weight:500;color:var(--mute);margin-left:4px}
+.tier__cap{margin-top:22px;background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--warm)}
+.tier__cap b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.tier .btn{margin-top:22px}
+.badge{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-50%);background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.1em}
+.tier-wrap{position:relative;display:flex;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.tier-wrap::before{content:"";position:absolute;inset:2px;border-radius:26px;background:linear-gradient(180deg,rgba(250,190,70,.7),rgba(245,166,35,.6));filter:blur(30px);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.tier-wrap:hover{transform:translateY(-8px)}
+.tier-wrap:hover::before{opacity:1}
+.tier-wrap:hover .tier{border-color:#f0c77a}
+.tier-wrap .tier{flex:1}
+.incl{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--body)}
+.incl li{display:flex;gap:10px;align-items:baseline}
+.incl li::before{content:"";flex:none;width:11px;height:6px;border-left:2px solid var(--gold-deep);border-bottom:2px solid var(--gold-deep);transform:rotate(-45deg) translateY(-3px)}
+.under{margin-top:26px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--warm)}
+.more{color:var(--ink);font-weight:600}
+
+/* 第一个月：左边标题，右边一条竖线串起四个节点 */
+.steps{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+.steps h2 span{display:block}
+.steps__list{list-style:none;margin:0;padding:0}
+.steps__list li{position:relative;padding:0 0 36px 52px}
+.steps__list li:last-child{padding-bottom:0}
+.steps__list li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;border:2px solid var(--gold-deep);background:var(--paper);box-sizing:border-box}
+.steps__list li::after{content:"";position:absolute;left:9px;top:26px;bottom:2px;width:2px;background:var(--gold-deep);opacity:.55}
+.steps__list li:last-child::after{display:none}
+/* 一步步打通变绿（src/steps-anim.js 逐个加 .is-done）：圆点变绿打勾，连线从上往下灌成绿色；.is-live 是脚本在跑的标记，没脚本时四步照常显示 */
+.steps__list li::before{transition:background-color .3s ease,border-color .3s ease,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.steps__list li::after{opacity:1;background:linear-gradient(var(--ok),var(--ok)) 0 0/100% 0 no-repeat,rgba(217,119,6,.4);transition:background-size .7s linear .25s}
+.steps__list li.is-done::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.2 10.4l3.1 3.1 6.5-6.9' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;transform:scale(1.12)}
+.steps__list li.is-done::after{background-size:100% 100%,auto}
+.steps__list.is-live li h3,.steps__list.is-live li p{opacity:.45;transition:opacity .45s ease}
+.steps__list.is-reset li::before,.steps__list.is-reset li::after{transition:none}
+.steps__list.is-live li.is-done h3,.steps__list.is-live li.is-done p{opacity:1}
+.steps__list h3{font-size:19px;font-weight:600;line-height:1.5}
+.steps__list p{font-size:16px;color:var(--body);margin-top:4px;max-width:34em}
+
+/* 试用与 VIP 对照 */
+.cmp{width:100%;max-width:920px;border-collapse:separate;border-spacing:0;margin:48px auto 0;background:#fff;border:1px solid var(--cream-line);border-radius:22px;overflow:hidden;font-size:16px}
+.cmp th,.cmp td{padding:18px 26px;text-align:left;border-bottom:1px solid var(--line);font-weight:400;color:var(--body)}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp thead th{font-size:17px;font-weight:600;color:var(--ink);background:#fffcf5}
+.cmp thead th small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.cmp tbody th{color:var(--ink);width:34%}
+.cmp .no{color:#9ca3af}
+.cmp thead th{white-space:nowrap}
+.cmp thead th:nth-child(2){width:24%}
+.cmp thead th:nth-child(3){width:42%}
+#trial-vs-vip{padding-top:0}
+
+/* 常见问题 */
+.faq{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+.faq__more{align-self:flex-start;margin-top:8px;font-size:16px;font-weight:600}
+.faq__list{background:#fff;border:1px solid var(--cream-line);border-radius:22px;overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:22px 26px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--warm);border-bottom:2px solid var(--warm);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.faq summary:hover{background:#fffdf9}
+.faq details p{padding:0 26px 22px;font-size:16px;color:var(--body);max-width:44em}
+
+/* 收尾 */
+.close{padding-block:40px 112px}
+.close__card{position:relative;overflow:hidden;border:1px solid var(--cream-line);border-radius:24px;background:linear-gradient(180deg,var(--cream-1) 0%,var(--cream-2) 52%,var(--paper) 100%);box-shadow:0 30px 60px -40px rgba(120,84,40,.35);padding:112px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* 收尾卡片：底色就是首屏那条自上而下的奶油渐变；页面在这一段收成纸白，卡片才浮得出来 */
+.close__card h2{font-size:44px;font-weight:600;letter-spacing:.02em}
+.close__card p{color:var(--body);font-size:18px}
+.close__card .btn{margin-top:14px}
+
+/* 页脚 */
+.foot{border-top:1px solid var(--cream-line);background:none;padding-block:44px;font-size:14px;color:var(--mute)}
+.foot__top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot__top img{height:20px;width:auto}
+.foot__links{display:flex;gap:28px;flex-wrap:wrap;color:var(--body)}
+.foot__bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--cream-line)}
+
+/* 定价页首屏 */
+.phero{background:linear-gradient(180deg,var(--cream-1) 0%,var(--cream-2) 60%,var(--paper) 100%);padding-bottom:96px}
+.phero__body{text-align:center;padding-top:52px;display:flex;flex-direction:column;align-items:center}
+.phero h1{font-size:56px;line-height:1.2;font-weight:600;letter-spacing:.02em;margin-top:16px}
+.phero__sub{font-size:19px;color:var(--body);margin-top:16px}
+.phero .tiers{margin-top:64px}
+
+/* 首屏进场一次 */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  [data-enter]>*:nth-child(2){animation-delay:.06s}
+  [data-enter]>*:nth-child(3){animation-delay:.12s}
+  [data-enter]>*:nth-child(4){animation-delay:.18s}
+  [data-enter]>*:nth-child(5){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+@media (max-width:1023px){
+  .sec h2,.close__card h2{font-size:36px}
+  .phero h1{font-size:42px}
+  .feat__grid,.feat--app .feat__grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .feat--app .sec__head,.feat--app .aa{grid-column:1}
+  .pts--row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feat--app .aa{grid-row:2}
+  .shot--review .shot__win{left:24px;margin-left:0;border-radius:14px 0 0 14px}
+  .tiers{gap:14px}
+  .tier{padding:26px 20px 22px}
+  .tier__price{font-size:48px}
+  .faq{grid-template-columns:1fr;gap:32px}
+  .steps{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:767px){
+  body{font-size:16px}
+  .wrap{padding-inline:16px}
+  .nav__links{display:none}
+  .nav .wrap{height:60px}
+  .btn--sm{height:36px;padding:0 18px}
+  .nav__right{gap:10px}
+  .hero{padding-top:64px}
+  .sec{padding-block:64px}
+  .sec h2,.close__card h2{font-size:30px}
+  .sec__head{gap:12px}
+  .sec__lead{font-size:16px}
+  .feat{padding-block:44px}
+  .steps__list li{padding:0 0 28px 40px}
+  .steps__list h3{font-size:17px}
+  .steps__list p{font-size:15px}
+  #features>.feat:first-child{padding-top:72px}
+  .feat__grid,.feat--app .feat__grid{gap:28px}
+  .feat--wide h2 span{display:block}
+  .pts{font-size:15px;gap:10px}
+  .pts--row,.pts--two{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+  .pts--row li{flex-direction:row;gap:10px;padding-top:0;border-top:0}
+  .feat--wide .shot{margin-top:28px}
+  .shot{border-radius:20px}
+  /* 手机宽度不跑动画，放一张静态裁图：880×640 按 0.8 显示，右边和下边出舞台 */
+  .shot--plan{height:400px;margin-top:32px;padding:0}
+  .shot--plan .shot__win{position:absolute;left:16px;top:16px;width:704px;border-radius:10px 0 0 0}
+  .shot--plan .shot__win img{display:block}
+  .shot__live{display:none}
+  .feat--app .aa__stage{height:560px}
+  .feat--app .aa__phone{height:540px}
+  /* 手机上通栏画面放不下三栏，只取右侧「待看视频 + 对这一组的反馈」一栏：裁图里它从 x=618、y=50 开始，按 0.89 显示 */
+  .shot--review{height:492px;margin-top:32px}
+  .shot--review .shot__win{left:16px;right:16px;top:16px;width:auto;margin-left:0;border-radius:10px 10px 0 0}
+  .shot--review .shot__win img{width:876.6px;max-width:none;margin:-44.5px 0 0 -550px}
+  .shot__clip{display:none}
+  .under{flex-direction:column;gap:6px;margin-top:22px}
+  .tiers{grid-template-columns:1fr;gap:26px}
+  .phero h1{font-size:34px}
+  /* 对照表在手机上改成一行一个项目：项目名占整行，下面试用、VIP 各半 */
+  .cmp{margin-top:32px;border-radius:18px;font-size:15px}
+  .cmp thead{display:none}
+  .cmp tbody tr{display:grid;grid-template-columns:1fr 1fr;padding:16px 18px;gap:8px 12px;border-bottom:1px solid var(--line)}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp tbody th{grid-column:1/-1;width:auto;font-weight:600}
+  .cmp tbody th,.cmp tbody td{padding:0;border:0}
+  .cmp td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:1px}
+  .close__card{padding:56px 20px}
+  .foot__top,.foot__bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* ===== 首屏 v4：文字居中，背后是真实界面的各个状态，由镜头和动效编排 ===== */
+.hero{--ch:400px;position:relative;overflow:hidden;min-height:100svh;padding-bottom:80px;background:linear-gradient(180deg,var(--cream-1) 0%,var(--cream-2) 52%,var(--paper) 100%)}
+.nav__contact{color:var(--body);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s ease,color .2s ease;padding-bottom:2px}
+.nav__contact:hover{background-size:100% 1px;color:var(--ink)}
+/* 整块舞台铺同一个底色再整体正片叠底，四边都羽化：界面缩小时不会露出一圈色差，也看不出一个方框 */
+.stage{background:#f5f6f8;mix-blend-mode:multiply;position:absolute;left:50%;top:80px;width:min(1240px,calc(100vw - 24px));height:calc(var(--ch) + 154px);transform:translateX(-50%);overflow:hidden;pointer-events:none;opacity:.9;transition:opacity .45s ease;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 32px),transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 32px),transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+.stage.seam{opacity:0}
+.stage iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;will-change:transform}
+.hero__body{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--ch) + 6px)}
+.hero__body::before{content:"";position:absolute;z-index:-1;left:50%;top:-30px;width:min(1040px,96vw);height:400px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(246,234,219,.92) 0%,rgba(246,234,219,.74) 55%,rgba(246,234,219,0) 100%)}
+.hero h1{font-family:var(--num);font-weight:700;font-size:76px;line-height:1.05;letter-spacing:-.04em}
+.hero__sub{font-size:20px;color:var(--body);margin-top:18px}
+.facts{display:flex;gap:44px;margin-top:24px;list-style:none;padding:0;text-align:left}
+.facts li{display:flex;align-items:center;gap:12px}
+.facts svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:#fff;border:1px solid var(--cream-line);stroke:var(--gold-deep);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.facts b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.facts small{display:block;font-size:13px;color:var(--warm);line-height:1.4}
+.hero__cta{margin-top:28px}
+.hero__cta .btn{height:56px;padding:0 34px;font-size:17px}
+@media (max-width:1023px){
+  .hero h1{font-size:58px}
+  .facts{gap:24px}
+}
+@media (max-width:767px){
+  .hero{padding-bottom:56px}
+  .stage{top:66px;width:100vw}
+  .hero h1{font-size:44px;letter-spacing:-.03em}
+  .hero__sub{font-size:17px;margin-top:14px}
+  .facts{flex-direction:column;gap:12px;margin-top:22px}
+  .hero__cta{width:100%}
+  .hero__cta .btn{width:100%}
+}
+
+/* app-anim：学员端动画，由 app-anim/merge.py 写入，改动请改 app-anim/embed/app-anim.css */
+/* 学员端 App 演示：舞台上一台手机，屏幕里是真实界面的各个状态；脚本负责镜头（推拉整台手机）、状态过渡和点按 */
+.aa{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:56px}
+.aa__stage{position:relative;width:100%;max-width:960px;height:660px;border-radius:24px;overflow:hidden;isolation:isolate;border:1px solid var(--cream-line);background:linear-gradient(180deg,var(--cream-2) 0%,var(--cream-1) 100%)}
+.aa__phone{position:absolute;left:50%;top:50%;height:600px;box-sizing:border-box;padding:10px;border-radius:50px;background:var(--ink);box-shadow:0 30px 60px -32px rgba(17,24,39,.6);transform:translate(-50%,-50%)}
+.aa__screen{position:relative;height:100%;aspect-ratio:390/844;border-radius:40px;overflow:hidden;background:#f5f6f8;isolation:isolate}
+.aa__poster{position:absolute;inset:0;width:100%;height:100%}
+.aa__world{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+.aa__world *{position:absolute;max-width:none}
+.aa-g{left:0;top:0;width:390px;height:844px}
+.aa-p{overflow:hidden}
+.aa-p>img:first-child{width:390px;height:844px}
+.aa-v{object-fit:cover;background:#20262f}
+.aa-s{left:0;top:0;width:390px;height:844px}
+.aa-hl{left:54px;width:312px;height:40px;border-radius:8px;background:rgba(245,166,35,.22);opacity:0;pointer-events:none}
+/* E1RM 曲线上跟着节点走的日期牌和圆环（App 里没有，动画加画的） */
+.aa-tip{left:0;top:0;white-space:nowrap;padding:3px 7px;border-radius:6px;background:rgba(17,24,39,.94);color:#fff;font:600 12px/14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;opacity:0;pointer-events:none}
+.aa-tip i,.aa-tip span{position:static}
+.aa-tip i{font-style:normal;color:#f5a623;margin-right:7px}
+.aa-tip span{font-weight:400;opacity:.7;margin-left:3px}
+.aa-ring{left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;box-sizing:border-box;border:2.5px solid #d97706;background:#fff;box-shadow:0 0 0 4px rgba(245,166,35,.28);opacity:0;pointer-events:none}
+.aa-veil{left:0;top:0;width:390px;height:844px;background:#f5f6f8;opacity:0;z-index:35;pointer-events:none}
+/* 指尖：出现、按下、抬起时一圈涟漪 */
+.aa-dot{left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(17,24,39,.2);box-shadow:0 0 0 1.5px rgba(255,255,255,.75);opacity:0;z-index:50;pointer-events:none}
+.aa-dot.light{background:rgba(255,255,255,.38);box-shadow:0 0 0 1.5px rgba(17,24,39,.25)}
+.aa-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold-deep,#d97706);opacity:0}
+.aa-dot.light::after{border-color:#fff}
+.aa-dot.down{animation:aa-down .17s ease-out forwards}
+.aa-dot.up{animation:aa-up .34s ease-out forwards}
+.aa-dot.up::after{animation:aa-ring .42s ease-out forwards}
+@keyframes aa-down{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:scale(.86)}}
+@keyframes aa-up{from{opacity:1;transform:scale(.86)}to{opacity:0;transform:scale(1.05)}}
+@keyframes aa-ring{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.9)}}
+/* 下方六个词：当前一镜的进度 */
+.aa__steps{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.aa__steps button{position:relative;appearance:none;border:0;background:none;font:inherit;font-size:14px;line-height:1;color:var(--mute);padding:10px 12px 16px;cursor:pointer;transition:color .2s ease}
+.aa__steps button::before,.aa__steps button::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--cream-line)}
+.aa__steps button::after{background:var(--gold-deep);transform:scaleX(0);transform-origin:0 50%}
+.aa__steps button:hover,.aa__steps button.on{color:var(--ink)}
+.aa__steps button.on::after{animation:aa-fill var(--d,4s) linear forwards}
+.aa--paused .aa__steps button.on::after{animation-play-state:paused}
+@keyframes aa-fill{to{transform:scaleX(1)}}
+.aa--still .aa__steps{display:none}
+@media (max-width:767px){
+  .aa{gap:16px;margin-top:40px}
+  .aa__stage{height:560px;border-radius:20px}
+  .aa__phone{height:520px;padding:8px;border-radius:42px}
+  .aa__screen{border-radius:34px}
+  .aa__steps{gap:0}
+  .aa__steps button{font-size:13px;padding:10px 7px 16px}
+  .aa__steps button::before,.aa__steps button::after{left:7px;right:7px}
+}
+@media (prefers-reduced-motion:reduce){.aa__steps{display:none}}
+/* /app-anim */
+
+/* ---------- 一屏一节（src/snap.js 给 html 加 .snap；窄屏和矮屏不加） ---------- */
+html.snap{scroll-snap-type:y mandatory}
+html.snap .hero,html.snap main>section{scroll-snap-align:start}
+html.snap .foot{scroll-snap-align:end}
+html.snap main>section{scroll-margin-top:0}   /* 不清掉的话，带 id 的节（定价、上手、试用、常见问题）会吸附得偏上 76px */
+html.snap main>section{height:100svh;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:98px 24px}
+html.snap main>section>.wrap{width:100%;box-sizing:border-box}
+html.snap #trial-vs-vip{padding-top:98px}   /* 平铺时这一节贴着上一节，一屏一节时要和别的节一样居中 */
+html.snap main>section.close{height:calc(100svh - var(--foot-h,150px))}
+html.snap .feat--wide:has(.shot--plan){padding-bottom:0}
+html.snap .feat--wide .shot{margin-top:28px}
+html.snap .pts--row{margin-top:26px}
+/* 教练网页端那块屏幕、MacBook 的大小跟着窗口高度走，保证一屏放得下 */
+html.snap .shot--plan{padding-bottom:0}
+html.snap .shot--plan .shot__win{width:min(84%,calc((100svh - 396px)*1.72))}
+html.snap .mac{height:66em;font-size:clamp(6px,min(.8vw,calc((100svh - 366px)/66)),11.4px)}
+html.snap .mac__scene{top:4em}
+html.snap .feat--app .aa__stage{height:min(680px,calc(100svh - 150px))}
+/* 每一节第一次滚进来：里面几块内容依次浮上来 */
+html.snap.anim main>section>.wrap>*{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+html.snap.anim main>section>.wrap>*:nth-child(2){transition-delay:.1s}
+html.snap.anim main>section>.wrap>*:nth-child(3){transition-delay:.2s}
+html.snap.anim main>section>.wrap>*:nth-child(n+4){transition-delay:.3s}
+html.snap.anim main>section.is-in>.wrap>*{opacity:1;transform:none}
+
+/* 12/03 David：动画里的鼠标、手指点都放大一些。电脑鼠标在 build.py 的 embed() 里放大（界面快照文件本身不改） */
+.feat--app .aa-dot{width:48px;height:48px;margin:-24px 0 0 -24px}
+
+/* ===== 12/04 手机宽度：电脑工作台的画面一律换成整屏缩略静态图，摆法和电脑上一样（12/03 David 定：设计不变，只是变成缩略静态图）===== */
+.stage__thumb,.shot__still{display:none}
+@media (max-width:767px){
+  /* 首屏：背后不跑动画，放一张整屏计划表的缩略图；羽化、正片叠底照旧 */
+  .stage iframe{display:none}
+  .stage__thumb{display:block;width:100%;height:auto}
+  /* 卖点一：和电脑上一样斜放的屏幕加一团暖光，里面是整屏静态图 */
+  .feat--wide{overflow-x:clip}
+  .feat--wide:has(.shot--plan){padding-bottom:0;background:radial-gradient(ellipse 96% 34% at 50% 76%,rgba(248,181,60,.3) 0%,rgba(248,181,60,.13) 42%,rgba(248,181,60,0) 72%)}
+  .shot--plan{height:auto;overflow:visible;border:0;background:none;border-radius:0;margin:22px -16px 0;padding:22px 16px 34px;perspective:640px;perspective-origin:50% 0;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 54%,transparent 94%);mask-image:linear-gradient(180deg,#000 0,#000 54%,transparent 94%)}
+  .shot--plan .shot__win{position:relative;left:auto;top:auto;width:89%;margin:0 auto;overflow:hidden;border-radius:10px;border:1.5px solid #fff;background:#fff;transform:rotateZ(-1.6deg) rotateX(24deg);transform-origin:50% 0;
+    box-shadow:0 0 0 1px rgba(245,166,35,.6),0 0 22px rgba(245,166,35,.45),0 22px 44px -18px rgba(60,40,10,.35)}
+  .shot--plan .shot__win img{display:block;width:100%;height:auto}
+  /* 卖点三：同一台 MacBook，按手机宽度缩小；屏幕里是整屏静态图（火柴人视频不播） */
+  .shot--review{height:auto;margin-top:8px}
+  .mac{font-size:clamp(3.8px,1.18vw,6.5px);height:68em}
+  .mac__scene{top:6em;margin-left:-28.5em}
+  .mac__screen img.shot__still{display:block;position:absolute;left:47.19%;top:16.44%;width:26.56%;height:75.56%;object-fit:contain;background:#1b2534}   /* 视频不播，放它的一帧；位置同 .shot__clip */
+}
