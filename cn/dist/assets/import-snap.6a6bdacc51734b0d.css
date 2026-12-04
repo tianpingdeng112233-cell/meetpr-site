@@ -1,0 +1,18 @@
+.import-overlay { position: fixed; inset: 0px; z-index: 140; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 68%, transparent); }
+.import-dialog { width: 620px; max-width: calc(-32px + 100vw); max-height: calc(-32px + 100vh); overflow: auto; padding: 24px; border-radius: 14px; background: white; border: 1px solid rgb(229, 231, 235); box-shadow: var(--elev-modal); display: grid; gap: 18px; color: rgb(17, 24, 39); }
+.import-dialog { grid-template-columns: minmax(0px, 1fr); }
+.import-dialog > *, .import-fields > * { min-width: 0px; }
+.import-title h3 { margin: 0px; font-size: 20px; }
+.import-tabs { display: flex; background: rgb(243, 244, 246); border-radius: 8px; padding: 3px; }
+.import-tabs button { border: 0px; background: transparent; padding: 7px 10px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; border-radius: 6px; cursor: pointer; }
+.import-tabs button[aria-pressed="true"] { background: white; font-weight: 600; box-shadow: rgba(0, 0, 0, 0.067) 0px 1px 3px; }
+.import-dialog button:disabled { cursor: default; opacity: 0.45; }
+.import-drop { height: 168px; border: 1px dashed rgb(209, 213, 219); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.import-drop button { border: 0px; background: none; padding: 0px; text-decoration: underline; }
+.import-dialog small, .import-footnote, .import-divider { font-size: 12px; color: rgb(107, 114, 128); }
+.import-dialog textarea, .import-dialog input:not([type="checkbox"]):not([type="radio"]) { font: inherit; padding: 10px; border: 1px solid rgb(209, 213, 219); border-radius: 7px; width: 100%; box-sizing: border-box; }
+.import-dialog footer button, .import-failure button, .import-unreadable button { border: 1px solid rgb(209, 213, 219); background: white; border-radius: 7px; padding: 9px 12px; }
+.import-dialog button.primary { background: rgb(17, 24, 39); color: white; border-color: rgb(17, 24, 39); }
+.import-dialog [role="alert"] { color: rgb(185, 28, 28); margin: 0px; font-size: 13px; }
+.import-fields { border: 0px; padding: 0px; margin: 0px; min-width: 0px; display: grid; gap: 18px; }
+.import-dialog footer .import-back { padding-left: 0px; border: 0px; background: none; }

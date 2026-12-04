@@ -127,13 +127,8 @@ curl -sI --max-time 15 https://meetpr.app/privacy | head -3
 
 ## meetpr.cn（阿里云轻量）
 
-meetpr.cn 由阿里云轻量服务器上的 nginx 提供服务，站点根目录为 `/var/www/meetpr`。
+在仓库根目录运行 `python3 cn/build.py`，再运行 `node cn/check.mjs` 验证产物。构建只需要 Python 3。检查使用本机 Playwright 和 Chrome，可用 `CHROME_BIN` 指定 Chromium 可执行文件。三份协议正文直接取自根目录的 `privacy/` 和 `terms/`，更新协议后应重新构建国内站。
 
-| 仓库文件 | 服务器文件 |
-| --- | --- |
-| `cn/index.html` | `/var/www/meetpr/index.html` |
-| `privacy/index.html` | `/var/www/meetpr/privacy/index.html` |
-| `privacy/en/index.html` | `/var/www/meetpr/privacy/en/index.html` |
-| `terms/index.html` | `/var/www/meetpr/terms/index.html` |
+部署前完整备份现有站点根目录 `/var/www/meetpr/`，备份放在站点目录之外。获准上线后，将 `cn/dist/` **里面的全部内容**整体替换到该根目录，保留页面和资源的目录结构。例如 `cn/dist/contact/index.html` 对应 `/var/www/meetpr/contact/index.html`，`cn/dist/assets/` 对应 `/var/www/meetpr/assets/`。
 
-修改隐私政策或用户服务协议正文后，两处都要部署：将更新发布到 GitHub Pages（meetpr.app），并按上表将对应文件部署到轻量服务器（meetpr.cn）。
+上传后运行 `find /var/www/meetpr -type f -name '._*' -delete` 清理 macOS 附带文件。核实 nginx 使用 `index index.html`，并用 `error_page 404 /404.html;` 返回本站错误页。分别访问两个域名的首页、协议页和任意不存在的路径，确认后者返回 HTTP 404。如需回滚，整体恢复备份。

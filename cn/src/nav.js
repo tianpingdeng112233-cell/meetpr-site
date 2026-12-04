@@ -1,0 +1,1 @@
+(function(){var n=document.querySelector('.nav');if(!n)return;function f(){n.classList.toggle('is-stuck',(window.scrollY||document.documentElement.scrollTop)>8)}addEventListener('scroll',f,{passive:true});f()})()

@@ -1,0 +1,235 @@
+
+html,body{width:1440px;height:900px;overflow:hidden;margin:0}
+.L{position:fixed;left:0;top:0;width:1440px;height:900px;overflow:hidden;opacity:0;z-index:1;transition:opacity .45s ease;background:#f5f6f8}
+.L.on{opacity:1;z-index:2}
+.L.top{opacity:1;z-index:3}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+#cur{position:fixed;left:0;top:0;z-index:99;width:22px;height:22px;opacity:0;transition:transform .6s cubic-bezier(.4,.1,.2,1),opacity .3s ease;pointer-events:none}
+#cur.on{opacity:1}
+#cur i{position:absolute;left:-10px;top:-10px;width:26px;height:26px;border-radius:50%;border:2px solid #d97706;opacity:0}
+#cur.click i{animation:ring .45s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.35)}}
+#cur svg{transform:scale(1.7);transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(17,24,39,.35))}#cur i{left:-16px;top:-16px;width:38px;height:38px;border-width:3px}/* 由 tools/snap-restyle.py 生成，别手改 */
+/* 工作台 · 第二版：按钮用墨色，除了颜色还改字体、圆角、卡片、顶栏、导航的形状。行高、列宽、信息量不动。
+   实装时对应 meetpr-plan-web 的 src/index.css：前半是变量，后半是少数几条规则。 */
+:root{
+  /* 字体：等宽的 IBM Plex Mono 换成官网的 Archivo（数字等宽对齐），正文用系统中文字体 */
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-mono:"Archivo",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  /* 圆角：4 / 4 / 10 → 8 / 10 / 16 */
+  --r-sm:8px; --r-md:10px; --r-lg:16px; --r-xl:18px;
+  /* 颜色：藏青 → 墨色；冷灰 → 暖纸色；分隔线带一点暖 */
+  --ink:#111827; --ink-press:#374151; --ink-soft:#f2f2f0;
+  --tint:#f2f2f0; --tint-bd:#dedcd8; --tintBd:#dedcd8;
+  --page-bg:#f6f6f5; --bg:#f6f6f5; --panel-bg:#fafafa; --table-head-bg:#f5f5f4;
+  --bd:#dddcd9; --line:#e8e7e4; --line-2:#efeeec; --border:#e8e7e4; --border-strong:#dddcd9;
+  --surface-2:#fafafa; --surface-3:#f2f2f0;
+}
+body,.coach-shell,#root{font-variant-numeric:tabular-nums}
+/* 顶栏：和官网顶栏一样的半透明奶油底 */
+.coach-topbar{background:#ffffff!important;border-bottom-color:#e5e3df!important}
+.coach-search-shell{border-radius:999px!important;background:#fff!important}
+/* 左侧导航：去掉白底，和页面同色；当前栏目是一块白色圆角，左边一颗金点 */
+.coach-navigation{background:transparent!important}
+.coach-nav-item{border-radius:10px!important}
+.coach-nav-item.active{background:#fff!important;color:#111827!important;box-shadow:0 0 0 1px #e5e3df,0 6px 14px -10px rgba(40,40,40,.5)}
+.coach-nav-item.active::before{content:"";width:6px;height:6px;border-radius:50%;background:#f5a623;margin-right:8px;flex:none}
+.coach-nav-item.active{justify-content:flex-start!important}
+.coach-nav-item.active .coach-nav-badge{margin-left:auto}
+/* 主按钮：墨色实心胶囊；次要按钮：白底细描边胶囊 */
+.block-primary{background:#111827!important;color:#fff!important;border-color:#111827!important;border-radius:999px!important;padding-inline:16px!important}
+.feedback-toggle{border-radius:999px!important}
+:focus-visible{outline-color:#d97706!important}
+/* 计划编排：底色跟页面走暖色；每天一张白卡，圆角加大、带一点暖色投影；动作条用暖灰 */
+.plan-editor,.plan-with-rail{background:var(--page-bg)!important}
+.previous-cycle,.block-column,.block-layout-switch{background:transparent!important}
+.block-cell{border-radius:14px!important;border-color:#e6e4e0!important}
+.block-cell:not(.is-rest){box-shadow:0 10px 22px -20px rgba(40,40,40,.55)}
+.block-brick{background:#f4f4f2!important;border-radius:9px!important}
+.cycle-label{border-radius:999px!important;background:#111827!important;padding-inline:12px!important}
+.show-actuals{border-radius:999px!important}
+/* 沟通栏：气泡用暖灰，发送按钮和主按钮一致 */
+.chat-bubble{background:#f2f2f0!important}
+.chat-composer button[type=submit],.chat-composer .primary{background:#111827!important;color:#fff!important;border-color:#111827!important;border-radius:999px!important;opacity:1}
+/* 总览、动作库、其它页的主按钮和面板 */
+button.primary,.catalog-create-button{background:#111827!important;color:#fff!important;border-color:#111827!important;border-radius:999px!important;padding-inline:14px!important}
+.overview-invite,.requests-page{border-radius:16px!important;border-color:#e6e4e0!important;box-shadow:0 12px 26px -22px rgba(40,40,40,.55)}
+.overview-tag{background:#f2f2f0!important}
+.tracking-card{border-color:#e6e4e0!important;box-shadow:0 12px 26px -22px rgba(40,40,40,.55)}
+.catalog-category{border-radius:10px!important}
+/* 弹窗、菜单、抽屉：大圆角白卡、暖色遮罩、胶囊按钮（新建计划、导入、改密码、命令面板、动作库抽屉） */
+.import-overlay,div[role=dialog]:not([class]),div[role=dialog][class=""],.command-palette-layer,.catalog-drawer-scrim{background:rgba(17,24,39,.30)!important}
+.import-dialog,.command-palette,section[role=dialog],div[role=dialog]:not([class])>div,div[role=dialog][class=""]>div{border-radius:20px!important;border-color:#e6e4e0!important;box-shadow:0 30px 60px -30px rgba(17,24,39,.5)!important}
+.import-dialog button,section[role=dialog] button,div[role=dialog]:not([class])>div button,div[role=dialog][class=""]>div button,.catalog-drawer footer button,.catalog-ghost-action,.catalog-white-action{border-radius:999px!important}
+.import-dialog .primary,section[role=dialog] button.primary,div[role=dialog] button.primary,.catalog-drawer button[type=submit]{background:#111827!important;color:#fff!important;border-color:#111827!important}
+.import-tabs{border-radius:999px!important;background:#f2f2f0!important}
+.import-drop{border-radius:16px!important;border-color:#dddcd9!important;background:#fafafa}
+.import-dialog textarea,.import-dialog input:not([type=checkbox]):not([type=radio]),[role=dialog] input,.catalog-drawer input,.catalog-drawer textarea{border-radius:12px!important;border-color:#dddcd9!important}
+.catalog-drawer{border-radius:20px 0 0 20px!important;box-shadow:-30px 0 60px -40px rgba(17,24,39,.5)}
+.catalog-choice{border-radius:999px!important}
+[role=menu]{border-radius:14px!important;border-color:#e6e4e0!important;box-shadow:0 20px 40px -24px rgba(17,24,39,.5)!important}
+/* 学员打开的邀请页：和官网一样的奶油渐变底，内容放在一张白卡上 */
+.onboarding{background:#fafafa linear-gradient(180deg,#efddc7 0,#f6eadb 30%,#fafafa 62%) no-repeat!important}
+.onboarding-wrap{background:#fff;border:1px solid #e5e3df;border-radius:24px;padding:36px 40px;box-shadow:0 30px 60px -40px rgba(40,40,40,.35)}
+.onboarding-qr{border-radius:16px!important;border-color:#e6e4e0!important}
+/* 账户菜单：原来宽度写死 116px，「入驻指南与邀请学员」会顶出去（现在的线上版本也这样）。改成按内容撑开 */
+.coach-account-menu{width:max-content!important;min-width:132px;padding:6px!important}
+.coach-account-menu button{white-space:nowrap;padding:0 12px!important}
+
+/* 第二版的补充（中间步骤这一组用）：不改已定稿的 brand-layer.css，实装时并进去。 */
+/* 视频反馈：输入区原来最高 180px、内部滚动，放进标注图以后「发送」那一行被挤到看不见。改成输入区按内容撑开，上面的对话区让出高度 */
+.communication-composer{overflow:visible!important;max-height:none!important;flex:0 0 auto!important}
+.communication-composer textarea{min-height:48px!important;height:56px!important}
+/* 打点列表、校准 RPE：圆角和暖色描边跟第二版走 */
+.video-marker-editor input,.video-annotation-layer input{border-radius:999px!important}
+
+/* ---------- 12/03 David 四条 ---------- */
+/* 4 视频进度条：原来只有 4px 高、夹在视频和控制栏的缝里，圆点被控制栏盖住一半。改成单独一行，24px 高的可拖区域，轨道 6px，圆点 16px 完整露出 */
+.history-player .history-progress-track{height:24px!important;display:flex!important;align-items:center;padding:0 12px;background:#111827;overflow:visible!important;position:relative}
+.history-player .video-marker-editor{bottom:72px!important;z-index:8!important}
+.history-player .history-progress{-webkit-appearance:none;appearance:none;width:100%;height:24px!important;margin:0;background:transparent!important;cursor:pointer}
+.history-player .history-progress::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#f5a623 var(--p,0%),rgba(255,255,255,.22) var(--p,0%))}
+.history-player .history-progress::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:0;margin-top:-5px;box-shadow:0 0 0 3px rgba(245,166,35,.35),0 1px 3px rgba(0,0,0,.5)}
+.history-player .history-marker-tick{top:5px!important;height:14px!important;width:3px!important;border-radius:2px;background:#fff!important;opacity:.9;pointer-events:none}
+.history-player .video-controls.history-transport{height:48px!important;align-items:center}
+/* 3 待看视频、教练 RPE · 打点：换成第二版的暖色、圆角、胶囊 */
+.communication-video-queue{background:#fafafa!important;border-bottom-color:#e8e7e4!important}
+.communication-video-queue h4{font-size:13px!important;color:#111827}
+.video-date-pager button{width:30px!important;height:30px!important;border-radius:50%!important;border:1px solid #dddcd9!important;background:#fff!important;color:#4b5563}
+.video-date-pager b{font-size:13px}.video-date-pager small{color:#8a7561!important}
+.communication-video-list>button{flex-basis:46px!important;height:46px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e6e4e0!important;padding:4px 10px 4px 12px!important}
+.communication-video-list>button.selected{border-color:#111827!important;box-shadow:0 0 0 1px #111827}
+.communication-video-list>button>i{width:24px;height:24px;flex:0 0 24px!important;border-radius:50%;background:#f2f2f0;display:grid;place-items:center;font-size:11px!important;color:#111827}
+.communication-video-list b{font-size:12.5px!important}.communication-video-list small{font-size:11px!important;color:#8a7561!important}
+.communication-video-list em{font-style:normal!important;font-size:11px!important;font-weight:600;padding:3px 9px;border-radius:999px;background:#fdf4e3;color:#9a4a06!important}
+.communication-video-list>.viewed em{background:#e8f3ec;color:#17603a!important}
+.video-date-position{color:#8a7561!important;padding-top:6px!important}
+.communication-video-tools{background:#fafafa;border-bottom:1px solid #e8e7e4}
+.communication-video-tools>summary{font-size:12px!important;color:#4b5563}
+.video-rpe-calibration select,.video-rpe-clear{border-radius:999px!important;border-color:#dddcd9!important;background-color:#fff!important}
+.video-markers-card{background:transparent!important}
+.video-markers-card h2{font-size:12.5px!important}
+.video-marker-seek{background:#fff!important;border:1px solid #e6e4e0!important;border-radius:10px!important;padding:5px 8px!important;gap:8px!important}
+.video-marker-seek time{font:600 11.5px var(--font-mono)!important;color:#111827;order:-1}
+.marker-level{display:none!important}
+.video-marker-delete{border-radius:50%!important;background:transparent!important;color:#8a7561}
+.communication-reply{background:#f2f2f0!important;border-radius:10px!important}
+.communication-reply button{background:transparent!important}
+/* 1 导入「需要注意的」：标签原来被拉成整行高的黄块；改成小胶囊，要去核对的（推断数值）用浅金，其余用暖灰 */
+.import-doubts{border-color:#e6e4e0!important;border-radius:14px!important}
+.import-doubts>div{align-items:start!important;border-bottom-color:#efeeec!important}
+.import-doubt-label{align-self:start!important;height:auto!important;padding:3px 10px!important;border-radius:999px!important;background:#f2f2f0!important;color:#6b5a48!important;font-weight:600;font-size:11.5px;white-space:nowrap}
+.import-doubts>[data-doubt-count=inferred] .import-doubt-label{background:#fdf4e3!important;color:#9a4a06!important}
+.import-doubts>[data-doubt-count="no_date"]{display:none!important}
+.import-confirm-all{border-radius:999px!important}
+.import-summary{background:#f4f4f2!important;border-radius:14px!important}
+.import-summary>span+span{border-left-color:#e6e4e0!important}
+/* 2 导入「没读懂的写法」：重排成一句话——原表写法 → 按什么算 */
+.import-text-groups>b{font-size:14px}
+.import-text-groups>div{border:1px solid #e6e4e0!important;border-radius:14px;padding:14px 16px!important;background:#fafafa;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.import-group-label{flex:1 1 200px;align-items:center;justify-content:flex-start!important;gap:10px!important}
+.import-group-label .ig-raw{font:600 13.5px var(--font-mono);background:#fff;border:1px dashed #d9cdb9;border-radius:8px;padding:5px 10px;color:#111827}
+.import-group-label .ig-n{font-size:12px;color:#8a7561}
+.import-group-label small{margin-left:auto;color:#17603a!important;font-weight:600}
+.import-group-controls{margin-top:0!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
+.import-group-controls .ig-as{font-size:12.5px;color:#6b7280;margin-right:2px}
+.import-group-controls label{width:74px!important;font-size:0!important;gap:0!important}
+.import-group-controls select,.import-group-controls input{height:36px!important;padding:0 12px!important;border-radius:999px!important;border-color:#dddcd9!important;font-size:13.5px!important}
+.import-group-controls input{width:74px!important;text-align:center;font-family:var(--font-mono)!important}
+.import-group-controls button{height:36px!important;padding:0 14px!important;border:0!important;background:transparent!important;color:#4b5563;text-decoration:underline;text-underline-offset:3px;font-size:13px!important}
+.import-group-controls button[aria-pressed=true]{background:#111827!important;color:#fff;text-decoration:none;border-radius:999px!important}
+.import-group-label>span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.import-group-label .ig-raw{white-space:nowrap}
+.import-group-label{flex-wrap:nowrap!important;flex:1 1 auto!important}
+.import-group-label>span{flex-wrap:nowrap}
+.import-group-label small,.import-group-label .ig-n{white-space:nowrap}
+.import-text-groups>div{flex-wrap:nowrap!important}
+.import-group-controls button{white-space:nowrap;flex:none}
+/* 播放器总高 784：标题 40 + 画面 680 + 进度条 20 + 控制栏 44，正好放下，不裁底 */
+.history-player .history-progress-track{height:20px!important}
+.history-player .history-progress{height:20px!important}
+.history-player .history-marker-tick{top:3px!important}
+.history-player .video-controls.history-transport{height:44px!important}
+.history-player .video-marker-editor{bottom:64px!important}
+
+/* 12/03 David：「按 RPE 7.5」和「不设强度」看不出是二选一 → 改成两个带圆点的并排选项 */
+.import-text-groups>div{display:block!important;padding:14px 16px 16px!important}
+.import-group-label{margin-bottom:12px}
+.import-group-controls{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+.import-group-controls .ig-as{display:none}
+.ig-opt{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;border:1px solid #dddcd9;border-radius:12px;background:#fff;font-size:13.5px;color:#4b5563;white-space:nowrap}
+.ig-opt::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #cfc6b8;background:#fff}
+.ig-opt.on{border-color:#111827;box-shadow:0 0 0 1px #111827;color:#111827;font-weight:600}
+.ig-opt.on::before{border:5px solid #111827}
+.ig-opt select,.ig-opt input{height:32px!important}
+.ig-opt select{padding:0 8px!important}
+.ig-opt label{width:64px!important}.ig-opt input{width:64px!important}
+.ig-opt button{all:unset!important;cursor:pointer!important;flex:1;font:inherit!important;color:inherit!important}
+.ig-opt button[aria-pressed=true]{background:transparent!important;color:inherit!important;border-radius:0!important}
+/* 12/03 David：「留空」小一点，给「写成」让位置 */
+.import-group-controls{grid-template-columns:minmax(0,1fr) 108px!important}
+
+/* 12/04：正在看的那条视频对应的计划行（.video-highlight）原来是黄底加墨色框；第二版给 .block-brick 统一设底色时把黄底盖掉了，只剩一圈细框，切视频时看不出点亮的行换了。这里把黄底放回来 */
+.block-brick.video-highlight{background:#fef3c7!important;outline:2px solid #111827!important;outline-offset:-1px}
+
+/* 单日展开（12/03 David：展开后太大，下拉框文字被挡）。
+   原因：展开的那一天横跨一周七列，宽 7×205≈1495px，可看得见的区域只有约 886px，右边 600 多像素（重量、备注）要横向滚动才看得到；动作名一列就占了 417px。
+   改法：展开的编辑器只占看得见的宽度并贴住左边，列宽按内容重新分；下拉框不再写死 54px，按文字撑开，字号从 8–9px 提到 11px。
+   实装时宽度应取滚动区的可见宽度（这里按 1440 宽窗口写成定值示意）。 */
+.block-cell.is-editing{position:sticky!important;left:56px;width:var(--day-fit-w,826px)!important;max-width:none;z-index:3}
+.block-cell.is-editing .day{width:100%!important}
+.week-band-day .exercise-row-main,.week-band-day .gridhead{grid-template-columns:28px minmax(140px,1.3fr) 44px 92px minmax(232px,1.5fr) minmax(150px,1fr) minmax(70px,.7fr)!important}
+.day select{width:auto!important;min-width:54px;font-size:11px!important;padding:0 16px 0 6px!important;text-overflow:clip}
+.day .intensity-controls,.day .weight-controls{gap:4px}
+
+/* 单日展开改成浮层（12/03 David）：编辑器盖在其他天上面，不把下面几周往下挤；宽度仍是看得见的宽度；行高从 58 压到 44。
+   --wk-h 是这一周收起时的高度，--day-left / --day-fit-w 是可见区的左边和宽度，实装时由组件量出来（这里由截图脚本量好写进去）。 */
+.block-week:has(.block-cell.is-editing){height:var(--wk-h)!important;min-height:0!important;overflow:visible!important;position:relative;z-index:6}
+.block-cell.is-editing{position:absolute!important;left:var(--day-left,56px)!important;top:0!important;width:var(--day-fit-w,826px)!important;z-index:7;border-radius:16px!important;overflow:hidden;
+  box-shadow:0 0 0 1px #dddcd9,0 30px 60px -24px rgba(17,24,39,.45),0 10px 24px -12px rgba(17,24,39,.25)!important}
+.block-cell.is-editing,.block-cell.is-editing.is-selected{border:0!important;outline:0!important}
+.block-cell.is-editing .day,.block-cell.is-editing .day.sel{outline:0!important;border:0!important}
+.block-cell.is-editing .day{border:0!important;box-shadow:none!important}
+.block-cell.is-editing::before,.block-cell.is-editing::after,.block-cell.is-editing .day::before,.block-cell.is-editing .day::after{display:none!important}
+.block-grid:has(.block-cell.is-editing) .block-week:not(:has(.block-cell.is-editing)){opacity:.4;transition:opacity .2s}
+.week-band-day .exercise-row-main>.gcell{height:auto!important;min-height:44px!important;overflow:visible!important;padding-block:4px}
+.block-cell.is-editing .intensity-controls,.block-cell.is-editing .weight-controls{flex-wrap:wrap;row-gap:4px}
+.week-band-day .exrow.has-actuals .exercise-row-main>.gcell{height:auto!important;min-height:44px!important}
+
+/* 单日展开 · 内部按统一风格重做（12/03 David）：白底、暖色分隔线、每个动作一张暖灰圆角条、输入框和下拉框圆角加暖色描边、字号从 8–10px 提到 11–13px。列和内容不变。 */
+.day.sel.week-band-day,.block-cell.is-editing .daygrid{background:#fff!important}
+.block-edit-head{padding:14px 18px 10px!important}
+.block-edit-head strong{font-size:17px!important;font-weight:700;letter-spacing:.01em}
+.block-edit-date,.block-edit-date *{font-size:13px!important;color:#8a7561!important}
+.day-shift-action{border-radius:999px!important;border-color:#dddcd9!important;padding:0 12px!important;height:28px!important;color:#111827!important;background:#fff!important}
+.block-edit-actions{color:#9ca3af;font-size:12px}
+.block-cell.is-editing .gridhead{background:#fafafa!important;border-top:1px solid #efeeec;border-bottom:1px solid #efeeec;height:28px}
+.block-cell.is-editing .gridhead .gcell{background:transparent!important;font-size:11px!important;color:#8a7561!important;letter-spacing:.04em}
+.block-cell.is-editing .tierhead{background:transparent!important;padding-top:10px;height:34px}
+.block-cell.is-editing .tierhead-label{font-size:12px!important;font-weight:600;color:#111827!important}
+.block-cell.is-editing .tierhead-summary,.block-cell.is-editing .tierhead-tonnage{font-size:11px!important;color:#9ca3af!important}
+.block-cell.is-editing .exrow{background:#fafafa!important;border-color:#eee8de!important;border-radius:12px!important}
+.block-cell.is-editing .exrow.locked{opacity:1}
+.block-cell.is-editing .exrow input{font-size:13px!important}
+.block-cell.is-editing .gcell[data-c="name"] input{font-weight:600}
+.block-cell.is-editing .exrow.aux .gcell[data-c="name"] input{font-weight:500}
+.block-cell.is-editing .gcell[data-c="sets"],.block-cell.is-editing .gcell[data-c="reps"]{font-family:var(--font-mono);font-size:14px}
+.block-cell.is-editing input.plan-cell,.block-cell.is-editing select{border-radius:8px!important;border-color:#dddcd9!important;background-color:#fff!important;font-size:12px!important}
+.block-cell.is-editing select{font-size:12px!important}
+.block-cell.is-editing .reps-failure-toggle{border-radius:999px!important;border-color:#dddcd9!important;color:#8a7561!important;padding:0 8px!important}
+.block-cell.is-editing .intensity-mode-toggle{border-radius:999px!important;border-color:#dddcd9!important;font-size:10px!important;padding:0 6px!important;width:auto!important;color:#8a7561!important}
+.block-cell.is-editing .row-mark{border-radius:6px!important;border-color:#e6e4e0!important}
+.block-cell.is-editing .actual-line{border-color:#eee8de!important}
+.block-cell.is-editing .actual-tag{font-size:10px!important;color:#8a7561!important}
+.block-cell.is-editing .actual-chip{font-size:11px!important;border-radius:999px!important;padding:1px 7px!important}
+.block-cell.is-editing .actual-chip.tone-ok{background:#fdf4e3!important;color:#4b3a24!important}
+.block-cell.is-editing .week-band-section-add{border:0!important;border-top:1px dashed #e6e4e0!important;font-size:12px!important;color:#6b7280!important;height:34px}
+.block-edit-footer{font-size:11px!important;color:#9ca3af!important;border-top:1px solid #efeeec;padding-inline:18px!important}
+.block-fill-handle{display:none!important}
+
+/* 由 tools/snap-day.mjs 量出，别手改 */
+#L-e1 .block-week:has(.block-cell.is-editing){--wk-h:225px}#L-e1 .block-cell.is-editing{--day-left:-60px;--day-fit-w:1280px}
+#L-e2 .block-week:has(.block-cell.is-editing){--wk-h:225px}#L-e2 .block-cell.is-editing{--day-left:-60px;--day-fit-w:1280px}
+#L-e3 .block-week:has(.block-cell.is-editing){--wk-h:225px}#L-e3 .block-cell.is-editing{--day-left:-60px;--day-fit-w:1280px}
+#L-h1 .block-week:has(.block-cell.is-editing){--wk-h:225px}#L-h1 .block-cell.is-editing{--day-left:-60px;--day-fit-w:1280px}
