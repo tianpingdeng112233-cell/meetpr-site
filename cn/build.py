@@ -98,7 +98,7 @@ def foot():
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__top">
     <img src="{asset('img/wordmark.svg')}" alt="MeetPR">
-    <div class="foot__links"><a href="/#pricing">定价</a><a href="{LOGIN}">教练登录</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户服务协议</a><a href="/contact/">联系我们</a></div>
+    <div class="foot__links"><a href="/#pricing">定价</a><a href="{LOGIN}">教练登录</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户服务协议</a><a href="/contact/">联系我们</a><a href="/support/">帮助中心</a></div>
   </div>
   <div class="foot__bottom"><span>© 2026 竹越科技（杭州）有限公司</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026105140号-1</a></div>
 </div></footer><script src="{asset('nav.js')}"></script>'''
@@ -167,6 +167,7 @@ def mac_slab(n, step, top, bottom, shrink=3):
 
 def build(body, out, title, desc, lang='zh-CN', sub=False):
     body = (body.replace('{{nav}}', nav()).replace('{{footer}}', foot())
+            .replace('{{contact-form}}', template('contact-form').rstrip())
             .replace('{{close}}', CLOSE).replace('{{tiers-full}}', tiers())
             .replace('{{trial}}', TRIAL).replace('{{root}}', '/').replace('{{contact}}', '/contact/')
             .replace('{{contact-api}}', CONTACT_API)
@@ -226,13 +227,14 @@ def template(name):
 build(template('index'), 'index.html', 'MeetPR｜一站式力量举带训平台',
       'MeetPR 是给力量举教练用的带训平台：网页上排计划，学员在 App 里记录和拍视频，教练逐组看视频给反馈。教练版 ¥249/月起，学员免费。')
 build(template('contact'), 'contact/index.html', '联系我们｜MeetPR', '试用、VIP、发票或 50 人以上开通，在这里留言。', sub=True)
+build(template('support'), 'support/index.html', '帮助中心｜MeetPR', '查看 MeetPR 学员常见问题，或留言联系我们。', sub=True)
 build(template('404'), '404.html', '页面不存在｜MeetPR', '页面不存在', sub=True)
 legal('privacy/index.html', 'MeetPR 隐私政策')
 legal('privacy/en/index.html', 'MeetPR Privacy Policy', lang='en', toc_label='Contents')
 legal('terms/index.html', 'MeetPR 用户服务协议')
 
-# 等六页全部生成后，清理旧版本的哈希资源。
+# 等所有页面生成后，清理旧版本的哈希资源。
 for path in assets.iterdir():
     if re.fullmatch(r'.+\.[a-f0-9]{16}\.\w+', path.name) and path.name not in generated:
         path.unlink()
-print(f'生成 6 页、{len(generated)} 个资源 → cn/dist/')
+print(f'生成 7 页、{len(generated)} 个资源 → cn/dist/')

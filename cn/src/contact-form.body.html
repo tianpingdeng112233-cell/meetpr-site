@@ -1,0 +1,30 @@
+<form class="form" id="contactForm" action="{{contact-api}}" method="post" novalidate>
+  <div class="form__body">
+    <div class="field">
+      <label class="field__label" for="f-name">称呼</label>
+      <input class="input" id="f-name" name="name" autocomplete="name" placeholder="怎么称呼你" required maxlength="30">
+      <p class="field__err">请填写称呼</p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="f-reach">联系方式</label>
+      <input class="input" id="f-reach" name="reach" autocomplete="tel" placeholder="手机号或微信号" required maxlength="60">
+      <p class="field__err">请留一个能联系到你的方式</p>
+    </div>
+    <div class="field">
+      <label class="field__label" for="f-msg">留言<small>选填</small></label>
+      <textarea class="input" id="f-msg" name="message" maxlength="500" placeholder="说说你的情况"></textarea>
+      <span class="field__count" aria-hidden="true"><b id="f-n">0</b> / 500</span>
+    </div>
+    <div class="form__foot">
+      <button class="btn btn--block" type="submit">提交</button>
+      <p class="form__note">提交即表示你已阅读<a class="more" href="/privacy/">隐私政策</a></p>
+      <p class="submit-error" role="alert" hidden>提交没成功，请稍后再试</p>
+    </div>
+  </div>
+  <div class="done" role="status" aria-live="polite">
+    <div class="done__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>已收到你的留言</h2>
+    <p>我们会通过你留下的联系方式回复。</p>
+    <a class="btn btn--ghost" href="{{root}}">返回首页</a>
+  </div>
+</form>
