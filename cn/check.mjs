@@ -3,11 +3,11 @@ import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFile, mkdir, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 
 const cn = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(cn, 'dist');
-const evidence = path.join(cn, '../docs/journal/evidence/001');
+const evidence = path.join(cn, '../docs/journal/evidence');
 const shooter = path.join(homedir(), 'Projects/scratch/2026-11-29-coach-user-path/env/shooter');
 const require = createRequire(import.meta.url);
 const { chromium } = require(require.resolve('playwright-core', { paths: [cn, shooter] }));
@@ -55,7 +55,7 @@ async function checkForm(page) {
   await page.unroute(api);
 }
 
-const pages = ['/', '/contact', '/privacy', '/privacy/en', '/terms', '/404.html'];
+const pages = ['/', '/contact', '/support', '/privacy', '/privacy/en', '/terms', '/404.html'];
 const directoryPages = pages.filter(url => url !== '/' && !url.endsWith('.html'));
 const assets = await readdir(path.join(dist, 'assets'));
 const files = new Map(pages.map(url => [
@@ -115,6 +115,9 @@ async function serve(route, errors) {
 }
 
 async function checkLinks(page, links) {
+  const help = page.getByRole('contentinfo').getByRole('link', { name: '帮助中心', exact: true });
+  assert(await help.isVisible(), page.url() + ' 页脚缺少帮助中心');
+  assert.equal(await help.getAttribute('href'), '/support/');
   for (const link of await page.locator('a').evaluateAll(nodes => nodes.map(a => [a.href, a.textContent.trim()]))) {
     const [href, label] = link;
     if (/^免费试用/.test(label)) assert.equal(href, 'https://app.meetpr.cn/coach/register');
@@ -133,6 +136,21 @@ async function checkLinks(page, links) {
   }
 }
 
+async function checkSupport(page) {
+  const main = page.getByRole('main');
+  const lines = (await main.innerText()).split(/\n+/);
+  assert.deepEqual(lines, [
+    '帮助中心', '学员常见问题',
+    '怎么绑定教练？', '找你的教练要邀请码，登录后按提示输入。',
+    '视频没传上去怎么办？', '视频先存在手机里，不会丢。连上网后回到那一组，点视频重试。',
+    '换手机后记录还在吗？', '在。用同一个账号登录就能看到。',
+    '怎么导出或删除我的数据？', '设置 → 导出训练数据；注销账号会删除账号和全部数据。',
+    '联系我们', 'support@meetpr.cn'
+  ]);
+  const email = main.getByRole('link', { name: 'support@meetpr.cn', exact: true });
+  assert.equal(await email.getAttribute('href'), 'mailto:support@meetpr.cn');
+}
+
 async function checkLegal(page, url) {
   const canonical = await readFile(path.join(cn, '..', url, 'index.html'), 'utf8');
   const equal = await page.evaluate(html => {
@@ -148,7 +166,8 @@ async function checkLegal(page, url) {
 }
 
 async function capture(page, name, width, fullPage = false) {
-  await page.screenshot({ path: path.join(evidence, name + '-' + width + '.png'), fullPage });
+  const directory = path.join(evidence, name === 'support' ? '002' : '001');
+  await page.screenshot({ path: path.join(directory, name + '-' + width + '.png'), fullPage });
 }
 
 async function checkHome(page, width) {
@@ -191,7 +210,6 @@ async function checkHome(page, width) {
   }
 }
 
-await mkdir(evidence, { recursive: true });
 await checkAssets();
 const links = new Set();
 const exe = process.env.CHROME_BIN;
@@ -213,7 +231,7 @@ for (const width of [1440, 390]) {
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => serve(route, errors));
     for (const url of pages) {
-      const response = await page.goto(origin + url);
+      const response = await page.goto(origin + (directoryPages.includes(url) ? url + '/' : url));
       assert.equal(response.status(), 200);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState('networkidle');
@@ -227,6 +245,7 @@ for (const width of [1440, 390]) {
         await network.detach();
         await checkHome(page, width);
       } else {
+        if (url === '/support') await checkSupport(page);
         if (['/privacy', '/privacy/en', '/terms'].includes(url)) await checkLegal(page, url);
         await capture(page, url.slice(1).replace('/', '-').replace('.html', ''), width, true);
         if (url === '/contact' && width === 1440) await checkForm(page);
@@ -248,4 +267,4 @@ for (const width of [1440, 390]) {
     await browser.close();
   }
 }
-console.log('协议 3/3，六页 × 两种宽度无溢出、无脚本错误；站内页面和锚点', links.size, '个，表单三态通过');
+console.log('协议 3/3，支持页逐字匹配，' + pages.length + ' 页 × 两种宽度无溢出、无脚本错误；站内页面和锚点', links.size, '个，表单三态通过');
