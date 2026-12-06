@@ -14,7 +14,7 @@ const { chromium } = require(require.resolve('playwright-core', { paths: [cn, sh
 const origin = 'https://meetpr.test';
 const api = 'https://app.meetpr.cn/public/contact-requests';
 
-async function checkForm(page) {
+async function checkForm(page, name, width) {
   const calls = [];
   let respond;
   await page.route(api, route => {
@@ -39,11 +39,11 @@ async function checkForm(page) {
     assert.equal(method, 'POST');
     assert.equal(await type, 'application/json');
     assert.deepEqual(payload, { name: '测试', reach: 'test-contact', message: '测试留言' });
-    if (index === 0) await capture(page, 'contact-submitting', 1440);
+    if (index === 0) await capture(page, name + '-submitting', width);
     await respond(status);
     if (status !== 201) {
       await failure.waitFor();
-      if (index === 0) await capture(page, 'contact-error', 1440);
+      if (index === 0) await capture(page, name + '-error', width);
       assert(await button.isEnabled());
       assert.equal(await page.locator('#f-name').inputValue(), '  测试  ');
       assert.equal(await page.locator('#f-reach').inputValue(), 'test-contact');
@@ -51,7 +51,7 @@ async function checkForm(page) {
     }
   }
   await page.getByRole('heading', { name: '已收到你的留言' }).waitFor();
-  await capture(page, 'contact-success', 1440);
+  await capture(page, name + '-success', width);
   await page.unroute(api);
 }
 
@@ -138,17 +138,18 @@ async function checkLinks(page, links) {
 
 async function checkSupport(page) {
   const main = page.getByRole('main');
-  const lines = (await main.innerText()).split(/\n+/);
+  assert.equal(await main.getByRole('heading', { level: 1 }).innerText(), '帮助中心');
+  assert.deepEqual(await main.getByRole('heading', { level: 2 }).allInnerTexts(), ['学员常见问题', '联系我们']);
+  const lines = (await main.locator('dl').innerText()).split(/\n+/);
   assert.deepEqual(lines, [
-    '帮助中心', '学员常见问题',
     '怎么绑定教练？', '找你的教练要邀请码，登录后按提示输入。',
     '视频没传上去怎么办？', '视频先存在手机里，不会丢。连上网后回到那一组，点视频重试。',
     '换手机后记录还在吗？', '在。用同一个账号登录就能看到。',
-    '怎么导出或删除我的数据？', '设置 → 导出训练数据；注销账号会删除账号和全部数据。',
-    '联系我们', 'support@meetpr.cn'
+    '怎么导出或删除我的数据？', '设置 → 导出训练数据；注销账号会删除账号和全部数据。'
   ]);
-  const email = main.getByRole('link', { name: 'support@meetpr.cn', exact: true });
-  assert.equal(await email.getAttribute('href'), 'mailto:support@meetpr.cn');
+  const section = main.locator('section').filter({ has: page.getByRole('heading', { name: '联系我们' }) });
+  assert(await section.locator('form').isVisible(), '/support/ 联系我们缺少表单');
+  assert.doesNotMatch(await page.content(), /@meetpr\.cn/i);
 }
 
 async function checkLegal(page, url) {
@@ -166,7 +167,7 @@ async function checkLegal(page, url) {
 }
 
 async function capture(page, name, width, fullPage = false) {
-  const directory = path.join(evidence, name === 'support' ? '002' : '001');
+  const directory = path.join(evidence, name.startsWith('support') ? '002' : '001');
   await page.screenshot({ path: path.join(directory, name + '-' + width + '.png'), fullPage });
 }
 
@@ -248,7 +249,9 @@ for (const width of [1440, 390]) {
         if (url === '/support') await checkSupport(page);
         if (['/privacy', '/privacy/en', '/terms'].includes(url)) await checkLegal(page, url);
         await capture(page, url.slice(1).replace('/', '-').replace('.html', ''), width, true);
-        if (url === '/contact' && width === 1440) await checkForm(page);
+        if (url === '/support' || (url === '/contact' && width === 1440)) {
+          await checkForm(page, url.slice(1), width);
+        }
       }
       console.log('通过', width, url);
     }
