@@ -60,6 +60,18 @@ types {
 
 ## 没做
 
-- HTTP/2 没开（`listen` 行由 Certbot 管理，本次只做 David 点名的两项）。
 - 字体仍是 `.ttf`；换成 woff2 能再小一截，但要改构建，另算。
 - 用了 `immutable` 之后，`/assets/` 下的文件只能靠改名更新。`cn/build.py` 产出的文件名都带内容哈希，满足这个前提；以后手工往 `/assets/` 放文件要遵守同一规则。
+
+## 追加：开启 HTTP/2（同日，David 确认）
+
+443 的两条 `listen` 行各加一个 `http2`（nginx 1.24 用这种写法；`http2 on;` 是 1.25.1 之后才有的）：
+
+```nginx
+listen [::]:443 ssl http2 ipv6only=on;
+listen 443 ssl http2;
+```
+
+改前配置备份在服务器 `/root/nginx-backup-20261208/meetpr.cn.pre-http2`（已含上面的压缩与缓存头）。回滚：复制回 `/etc/nginx/sites-enabled/meetpr.cn`，`nginx -t` 后 `systemctl reload nginx`。
+
+线上核对：`curl --http2` 协商到 HTTP/2，`--http1.1` 仍返回 200；`/`、`/contact/`、`/support/`、`/privacy/`、`/privacy/en/`、`/terms/` 均 200，不存在路径 404；压缩与缓存头、`www` 与 `/coach` 的 301、80 端口跳转、mp4 的 206 都不变。Chromium 首次打开并滚完全页，全部资源走 h2，84 个请求、约 2.8 MB、脚本无报错；八节入场复测提前露出仍为 0 px。没有做开启前后的加载耗时对照，不给提速数字。
