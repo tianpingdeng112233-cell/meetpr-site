@@ -132,3 +132,5 @@ curl -sI --max-time 15 https://meetpr.app/privacy | head -3
 部署前完整备份现有站点根目录 `/var/www/meetpr/`，备份放在站点目录之外。获准上线后，将 `cn/dist/` **里面的全部内容**整体替换到该根目录，保留页面和资源的目录结构。例如 `cn/dist/contact/index.html` 对应 `/var/www/meetpr/contact/index.html`，`cn/dist/assets/` 对应 `/var/www/meetpr/assets/`。
 
 上传后运行 `find /var/www/meetpr -type f -name '._*' -delete` 清理 macOS 附带文件。核实 nginx 使用 `index index.html`，并用 `error_page 404 /404.html;` 返回本站错误页。分别访问两个域名的首页、协议页和任意不存在的路径，确认后者返回 HTTP 404。如需回滚，整体恢复备份。
+
+nginx 对 `/assets/` 发一年的 `immutable` 缓存，对页面发 `no-cache`，并压缩样式、脚本、SVG 和字体（配置与回滚办法见 `docs/journal/2026-12-08-nginx-compress-cache.md`）。所以 `/assets/` 下的文件只能靠改名更新：一律用 `cn/build.py` 产出的带内容哈希的文件名，不要手工放同名覆盖的文件。重装服务器时要把这段配置带上。
