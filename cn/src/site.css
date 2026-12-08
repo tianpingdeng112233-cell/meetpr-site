@@ -417,35 +417,46 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 /* /app-anim */
 
 /* ---------- 一屏一节（src/snap.js 给 html 加 .snap；窄屏和矮屏不加） ---------- */
-html.snap{scroll-snap-type:y mandatory}
-html.snap .hero,html.snap main>section{scroll-snap-align:start}
-html.snap .foot{scroll-snap-align:end}
-html.snap main>section{scroll-margin-top:0}   /* 不清掉的话，带 id 的节（定价、上手、试用、常见问题）会吸附得偏上 76px */
-html.snap main>section{height:100svh;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:98px 24px}
-html.snap main>section>.wrap{width:100%;box-sizing:border-box}
-html.snap #trial-vs-vip{padding-top:98px}   /* 平铺时这一节贴着上一节，一屏一节时要和别的节一样居中 */
-html.snap main>section.close{height:calc(100svh - var(--foot-h,150px))}
-html.snap .feat--wide:has(.shot--plan){padding-bottom:0}
-html.snap .feat--wide .shot{margin-top:28px}
-html.snap .pts--row{margin-top:26px}
+@media (min-width:1024px) and (min-height:640px){
+html.home{scroll-snap-type:y mandatory}
+html.home .hero,html.home main>section{scroll-snap-align:start}
+html.home .foot{scroll-snap-align:end}
+html.home main>section{scroll-margin-top:0}   /* 不清掉的话，带 id 的节（定价、上手、试用、常见问题）会吸附得偏上 76px */
+html.home main>section{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:98px 24px}
+html.home main>section>.wrap{width:100%;box-sizing:border-box}
+html.home #trial-vs-vip{padding-top:98px}   /* 平铺时这一节贴着上一节，一屏一节时要和别的节一样居中 */
+html.home.snap main>section{height:100svh;min-height:0}
+html.home.snap main>section.close{height:calc(100svh - var(--foot-h,150px))}
+html.home .feat--wide:has(.shot--plan){padding-bottom:0}
+html.home .feat--wide .shot{margin-top:28px}
+html.home .pts--row{margin-top:26px}
 /* 教练网页端那块屏幕、MacBook 的大小跟着窗口高度走，保证一屏放得下 */
-html.snap .shot--plan{padding-bottom:0}
-html.snap .shot--plan .shot__win{width:min(84%,calc((100svh - 396px)*1.72))}
-html.snap .mac{height:66em;font-size:clamp(6px,min(.8vw,calc((100svh - 366px)/66)),11.4px)}
-html.snap .mac__scene{top:4em}
-html.snap .feat--app .aa__stage{height:min(680px,calc(100svh - 150px))}
+html.home .shot--plan{padding-bottom:0}
+html.home .shot--plan .shot__win{width:min(84%,calc((100svh - 396px)*1.72))}
+html.home .mac{height:66em;font-size:clamp(6px,min(.8vw,calc((100svh - 366px)/66)),11.4px)}
+html.home .mac__scene{top:4em}
+html.home .feat--app .aa__stage{height:min(680px,calc(100svh - 150px))}
+}
 /* 每一节第一次滚进来：里面几块内容依次浮上来 */
-html.snap.anim main>section>.wrap>*{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
-html.snap.anim main>section>.wrap>*:nth-child(2){transition-delay:.1s}
-html.snap.anim main>section>.wrap>*:nth-child(3){transition-delay:.2s}
-html.snap.anim main>section>.wrap>*:nth-child(n+4){transition-delay:.3s}
-html.snap.anim main>section.is-in>.wrap>*{opacity:1;transform:none}
+@keyframes section-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes section-rise-in{from{transform:translateY(28px)}to{transform:none}}
+html.snap main>section.is-in>.wrap>*{animation:section-fade-in .6s ease backwards,section-rise-in .75s cubic-bezier(.2,.7,.2,1) backwards}
+html.snap main>section.is-in>.wrap>*:nth-child(2){animation-delay:.1s}
+html.snap main>section.is-in>.wrap>*:nth-child(3){animation-delay:.2s}
+html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
 
 /* 12/03 David：动画里的鼠标、手指点都放大一些。电脑鼠标在 build.py 的 embed() 里放大（界面快照文件本身不改） */
 .feat--app .aa-dot{width:48px;height:48px;margin:-24px 0 0 -24px}
 
 /* ===== 12/04 手机宽度：电脑工作台的画面一律换成整屏缩略静态图，摆法和电脑上一样（12/03 David 定：设计不变，只是变成缩略静态图）===== */
 .stage__thumb,.shot__still{display:none}
+@media (min-width:768px){
+  /* 两个舞台沿用手机的定稿计划图，等第一镜排好再交接。隐藏的 iframe 仍能测量取景。 */
+  .stage:not(.is-ready) iframe,.shot--plan:not(.is-ready) .shot__live{visibility:hidden}
+  .stage:not(.is-ready) .stage__thumb{display:block;position:absolute;left:50%;top:calc(var(--ch)*20/1010);
+    height:calc(var(--ch)*900/1010);width:auto;transform:translateX(-50%)}
+  .shot--plan:not(.is-ready):not(.shot--still) .shot__win>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+}
 @media (max-width:767px){
   /* 首屏：背后不跑动画，放一张整屏计划表的缩略图；羽化、正片叠底照旧 */
   .stage iframe{display:none}
