@@ -49,7 +49,7 @@ types {
 | `app-doc.*.css` | 254,904 B | 49,691 B | immutable，一年 |
 | `Archivo-VF.*.ttf` | 658,596 B | 253,910 B | immutable，一年 |
 | `wordmark.*.svg` | 17,881 B | 7,210 B | immutable，一年 |
-| `hero.*.js` | 14 KB 级 | 6,085 B | immutable，一年 |
+| `hero.*.js` | 15,308 B | 6,085 B | immutable，一年 |
 | 首页 HTML | 已压缩 | 6,412 B | no-cache |
 
 - webp、mp4 不压缩，带一年缓存；mp4 的 Range 请求仍返回 206。
