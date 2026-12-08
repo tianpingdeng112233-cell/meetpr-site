@@ -239,3 +239,11 @@ git checkout -- docs/journal/evidence/001 docs/journal/evidence/002
 `node cn/check.mjs` exit 0。84 个资源可达，1440 / 390 两种宽度各 7 页、协议 3/3、45 个站内页面与锚点、表单三态通过。首屏完整循环 21191 ms。
 
 清理时默认 `git checkout -- docs/journal/evidence/001 docs/journal/evidence/002` 遇到共享 Git 目录的 `index.lock: Operation not permitted`。在本 worktree 临时复制索引，以该索引执行同一条 checkout，exit 0；随后删除索引副本。两处截图的 `git diff --exit-code` 为 0。逐样本诊断记录、对照 JS 和临时合成帧已删除。`grep -rn 'DEBUG-' cn/src cn/*.mjs cn/build.py` 无输出，exit 1。本轮交付仅涉及检查脚本和本 JOURNAL。
+
+## 上线（2026-12-08，David 放行）
+
+- #17 squash 合入 master（`3675e29`）后，用 `git archive origin/master:cn/dist` 打包上传到服务器同级临时目录，91 个文件的 SHA-256 与验收产物逐一相同，`._*` 为 0，权限收回到 644 / 755。上线前线上 90 个文件与 265f10f 的 `cn/dist` 逐一相同。
+- 换目录用两次改名：原站点根目录改名为 `/var/www/meetpr.bak-20261208`（就是上线前的线上原件），临时目录改名为站点根目录。回滚：把这两个目录名换回来。
+- 线上核对：`/`、`/contact/`、`/support/`、`/privacy/`、`/privacy/en/`、`/terms/` 均 200，不存在路径 404，`www.meetpr.cn` 301 到主域；首页入口文件哈希与 master 产物一致。
+- 线上复测（Chromium Headless，1450×840）：4× CPU 降速且宿主机一分钟负载约 39 时，0.6 秒首屏舞台已有画面，滚入第一节 0.25 秒电脑屏幕已有计划图；原速逐节滚入，八节入场前提前露出均为 0 px，584–620 ms 完全显示。
+- 仍未验：真 Edge 实机。服务器的压缩与缓存头（css、js、ttf 未压缩，无 Cache-Control，HTTP/1.1）本次没有改。
