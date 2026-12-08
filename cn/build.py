@@ -33,12 +33,20 @@ def resolve_assets(text):
 
 @lru_cache(maxsize=None)
 def asset(name):
-    path = src / name
+    path = src / ('app-doc.html' if name == 'plan-doc.html' else name)
     if path.suffix not in {'.js', '.html', '.css'}:
         return emit(name, path.read_bytes())
     text = path.read_text(encoding='utf-8')
-    if name == 'app-doc.html':
+    if path.name == 'app-doc.html':
         text = prepare_snapshot(text)
+        if name == 'plan-doc.html':
+            # 定稿快照的每个分镜独占一层，写计划只使用编辑与发布两层。
+            parts = re.split(r'(?=^<div class="L" id="L-|^<div id="cur">)', text, flags=re.M)
+            layers = [part for part in parts[1:-1] if part.startswith(('<div class="L" id="L-e3">', '<div class="L" id="L-g5">'))]
+            assert len(layers) == 2 and parts[-1].startswith('<div id="cur">')
+            text = parts[0] + ''.join(layers) + parts[-1]
+        else:
+            text = text.replace('<div class="L" id="L-', '<div class="L" hidden id="L-')
     if name == 'app-anim.js':
         frames = {p.stem: asset('app-anim/' + p.name)
                   for p in sorted((src / 'app-anim').iterdir()) if p.suffix in {'.webp', '.mp4'}}
@@ -108,6 +116,7 @@ CUR_BIG = '#cur svg{transform:scale(1.7);transform-origin:3px 2px;filter:drop-sh
 SNAP_RENAME = {'冬季力量期': '冬季储备期'}
 
 
+@lru_cache(maxsize=1)
 def prepare_snapshot(text):
     for old, new in SNAP_RENAME.items():
         text = text.replace(old, new)
@@ -177,9 +186,14 @@ def build(body, out, title, desc, lang='zh-CN', sub=False):
             .replace('{{mac-desk-slab}}', mac_slab(12, 0.14, '#e8d6ba', '#b08f64', 2)))
     styles = ['site.css', 'page.css'] if sub else ['site.css']
     links = '\n'.join(f'<link rel="stylesheet" href="{asset(name)}">' for name in styles)
+    if not sub:
+        poster = asset('img/feat-plan-full-n.webp')
+        links += f'\n<link rel="preload" as="image" fetchpriority="high" href="{poster}">'
+        body = body.replace('<script src=', '<script defer src=')
     cattr = ' class="sub"' if sub else ''
+    root_class = '' if sub else ' class="home"'
     html = f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{root_class}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -23,7 +23,7 @@
     if (started || !wide.matches) return; started = true;
     fr = document.createElement('iframe'); fr.tabIndex = -1; fr.title = 'MeetPR 教练网页演示：写计划并发布'; fr.setAttribute('aria-hidden', 'true');
     fr.addEventListener('load', setup);
-    fr.src = '/assets/app-doc.85c5b2fe9e6dfbf3.html';
+    fr.src = '/assets/plan-doc.74dd6fb90d15499d.html';
     live.appendChild(fr); fit();
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(live); else window.addEventListener('resize', fit);
   }
@@ -36,7 +36,7 @@
 
   async function setup() {
     var doc = fr.contentDocument, E = doc && doc.getElementById('L-e3'), G = doc && doc.getElementById('L-g5');
-    if (!E || !G) return;
+    if (!E || !G || [].some.call(doc.querySelectorAll('link[rel="stylesheet"]'), function (link) { return !link.sheet; })) return;
     var fragments;
     try {
       fragments = await Promise.all([fragment('/assets/track-snap.026336cc368690a8.html'), fragment('/assets/import-snap.bf7b8d6a45995574.html')]);
@@ -47,8 +47,17 @@
     var T = doc.createElement('div'), IM = doc.createElement('div');
     T.className = 'L'; T.id = 'L-tr'; T.innerHTML = fragments[0];
     IM.id = 'L-im'; IM.innerHTML = fragments[1];
+    var styles = [T, IM].flatMap(function (layer) {
+      return Array.from(layer.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+        return new Promise(function (resolve) {
+          link.onload = function () { resolve(true); };
+          link.onerror = function () { resolve(false); };
+        });
+      });
+    });
     doc.body.insertBefore(T, doc.getElementById('cur'));
     doc.body.insertBefore(IM, doc.getElementById('cur'));
+    if ((await Promise.all(styles)).includes(false)) return;
     var LS = [E, G, T];
     var st = doc.createElement('style');
     st.textContent = '.L{display:none;transition:none}.L.pa-on{display:block;opacity:1;z-index:2}.L.pa-top{display:block;opacity:0;z-index:3;transition:opacity .4s ease}.L.pa-top.pa-in{opacity:1}video{display:none}' +
@@ -186,14 +195,14 @@
       rpe.forEach(function (svg, i) { later(i * 180, function () { wipe(svg); }); });
     }
 
-    if (still) { only(G); scroller.scrollTop = st0; bricks.forEach(function (wk) { show(all(wk), true); }); draft(false); return; }
+    if (still) { only(G); scroller.scrollTop = st0; bricks.forEach(function (wk) { show(all(wk), true); }); draft(false); shot.classList.add('is-ready'); return; }
 
     async function run() {
       for (;;) {
         resetEditor(); draft(true); setD1(false); only(G); scroller.scrollTop = st0; cur.classList.remove('on'); cam(88, 1352, 0);
         if (IM) IM.classList.remove('on');
         bricks.forEach(function (wk) { show(all(wk), false); });
-        live.classList.remove('seam');
+        shot.classList.add('is-ready'); live.classList.remove('seam');
         await wait(700);
         var cyc = IM && [].filter.call(G.querySelectorAll('button'), function (x) { return /^周期/.test(x.textContent.trim()); })[0];
         if (cyc) {                                                        // 1 从表格导入：周期 → 新建计划 → 选文件 → 开始识别 → 整份计划一次排好

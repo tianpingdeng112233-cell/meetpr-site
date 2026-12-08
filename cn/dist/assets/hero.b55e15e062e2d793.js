@@ -22,16 +22,30 @@
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function wait(ms) { await sleep(T(ms)); while (document.hidden || !visible) await sleep(300); }
   size(); window.addEventListener('resize', size);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible) boot();
+  }).observe(hero);
 
   fr.addEventListener('load', function () {
     var doc = fr.contentDocument; if (!doc || !doc.getElementById('L-g1')) return;
+    if ([].some.call(doc.querySelectorAll('link[rel="stylesheet"]'), function (link) { return !link.sheet; })) return;
     var L = {}, K = {};
     [].forEach.call(doc.querySelectorAll('.L'), function (l) { var n = l.id.slice(2); L[n] = l; K[n] = {}; [].forEach.call(l.querySelectorAll('[data-k]'), function (el) { K[n][el.getAttribute('data-k')] = el; }); });
-    function restoreScroll() { [].forEach.call(doc.querySelectorAll('[data-st],[data-sl]'), function (el) { if (el.hasAttribute('data-sl')) el.scrollLeft = +el.getAttribute('data-sl'); if (el.hasAttribute('data-st')) el.scrollTop = +el.getAttribute('data-st'); });
+    function restoreScroll(layer) { [].forEach.call(layer.querySelectorAll('[data-st],[data-sl]'), function (el) { if (el.hasAttribute('data-sl')) el.scrollLeft = +el.getAttribute('data-sl'); if (el.hasAttribute('data-st')) el.scrollTop = +el.getAttribute('data-st'); });
       // 12/04：展开的那天现在是贴左的浮层，不需要横向滚动；快照里记的是旧布局往右滚的位置，这里归零
-      [].forEach.call(doc.querySelectorAll('.L'), function (l) { var s = l.querySelector('.scroller'); if (s && l.querySelector('.block-cell.is-editing')) s.scrollLeft = 0; }); }
-    restoreScroll();
+      var scroller = layer.querySelector('.scroller');
+      if (scroller && layer.querySelector('.block-cell.is-editing')) scroller.scrollLeft = 0;
+    }
+    // 已经入镜的层保留在原位置参与交叉淡入；还没用的层不参加布局。
+    function prepare(layer) {
+      if (layer.hidden) {
+        layer.hidden = false;
+        restoreScroll(layer);
+        void layer.offsetWidth;
+      }
+      return layer;
+    }
     // 学生名字统一显示成「学员 A / B / …」
     var NAMES = { '许诺': 'A', '陈屿': 'B', '林可': 'C', '沈一舟': 'D', '唐蔚': 'E', '顾晨': 'F' }, re = /许诺|陈屿|林可|沈一舟|唐蔚|顾晨/g;
     var tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), n;
@@ -44,14 +58,13 @@
     var clip = '/assets/frontsquat-clip.72ccf41514d9358e.mp4';
     var vids = [].slice.call(doc.querySelectorAll('video'));
     var clipDL = '/assets/deadlift-clip.ee32881f2851dafe.mp4';
-    vids.forEach(function (v) { var id = v.closest('.L').id; v.src = id === 'L-f1' ? clipDL : clip; v.muted = true; v.loop = true; v.playsInline = true; });
+    vids.forEach(function (v) { var id = v.closest('.L').id; v.preload = 'none'; v.src = id === 'L-f1' ? clipDL : clip; v.muted = true; v.loop = true; v.playsInline = true; });
     // 聊天记录滚到最新一条
     function chatBottom() { ['v1', 'c2'].forEach(function (k) { if (L[k]) [].forEach.call(L[k].querySelectorAll('*'), function (e) { if (e.scrollHeight > e.clientHeight + 20 && e.getBoundingClientRect().left > 1000 && /auto|scroll/.test(doc.defaultView.getComputedStyle(e).overflowY)) e.scrollTop = e.scrollHeight; }); }); }
-    chatBottom();
     var cur = doc.getElementById('cur');
     function rect(el) { return el.getBoundingClientRect(); }
     function find(root, rx, sel) { return [].filter.call(root.querySelectorAll(sel || '*'), function (e) { return rx.test(e.textContent.trim()); }).pop(); }
-    function show(name, ms) { ms = T(ms == null ? 400 : ms); Object.keys(L).forEach(function (k) { L[k].style.transition = 'opacity ' + ms + 'ms ease'; L[k].classList.toggle('on', k === name); }); return sleep(ms); }
+    function show(name, ms) { prepare(L[name]); ms = T(ms == null ? 400 : ms); Object.keys(L).forEach(function (k) { L[k].style.transition = 'opacity ' + ms + 'ms ease'; L[k].classList.toggle('on', k === name); }); return sleep(ms); }
     function move(x, y, ms) { ms = T(ms); cur.style.transitionDuration = ms + 'ms, 300ms'; cur.style.transform = 'translate(' + x + 'px,' + y + 'px)'; return sleep(ms); }
     function moveTo(el, fx, fy, ms) { var r = rect(el); return move(r.left + r.width * (fx == null ? 0.5 : fx), r.top + r.height * (fy == null ? 0.5 : fy), ms == null ? 550 : ms); }
     async function click(el) { cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click'); if (el) { el.style.transition = 'transform .12s ease'; el.style.transform = 'scale(.95)'; setTimeout(function () { el.style.transform = ''; }, 160); } await wait(240); }
@@ -61,7 +74,6 @@
     // 抓快照时鼠标悬停带出来的提示条，隐藏
     [].forEach.call(doc.querySelectorAll('.L *'), function (e) { if (e.children.length === 0 && /该日含学员已打卡/.test(e.textContent)) { var t = e; while (t.parentElement && !t.parentElement.classList.contains('L') && t.parentElement.textContent.trim() === e.textContent.trim()) t = t.parentElement; t.style.display = 'none'; } });
     var vr = (L.v1.querySelector('video') && L.v1.querySelector('video').getAttribute('data-video') || '680,110,380,640').split(',').map(Number);
-    var cr = K.v1.chat ? rect(K.v1.chat) : { bottom: 860 };
     var R = {
       full: { x: 0, y: -20, w: 1440, h: 1010 },                   // 整个界面的缩略画面
       wide0: { x: 0, y: 40, w: 1440, h: 480 }, wide1: { x: 0, y: 236, w: 1440, h: 480 },
@@ -71,11 +83,11 @@
       rail: { x: 0, y: 30, w: 1020, h: 430 },
       grid: { x: 0, y: 40, w: 1440, h: 480 },
       map: { x: 440, y: 88, w: 1000, h: 350 },                    // 按 David 的截图取景：点亮的那一行、视频、右侧待看列表同框
-      chat: { x: vr[0] - 60, y: cr.bottom + 56 - 470, w: 1440 - (vr[0] - 60), h: 470 },
+      chat: null,
       queue: null
     };
     // 12/04 David：单日点开后镜头要拉远，看得到这张卡片浮在整份计划上面；之后推近打字时也留着卡片的上边和左右两边
-    function dayCard(l) { return rect(l.querySelector('.block-cell.is-editing')); }
+    function dayCard(l) { return rect(prepare(l).querySelector('.block-cell.is-editing')); }
     function floatView(c) { var y = Math.min(c.top - 130, 60); return { x: 0, y: y, w: 1440, h: Math.min(c.bottom + 90, 900) - y }; }
     function typeView(c) { return { x: 0, y: c.top - 24, w: 1440, h: 494 }; }
     var a1Switch = K.a1.switch ? K.a1.switch.outerHTML : '';
@@ -96,7 +108,7 @@
     async function run() {
       for (;;) {
         var t0 = Date.now();
-        reset(); L.g1.classList.add('on'); cam(R.full, 0); stage.classList.remove('seam');
+        reset(); prepare(L.g1); L.g1.classList.add('on'); cam(R.full, 0); stage.classList.add('is-ready'); stage.classList.remove('seam');
         if (still) return;
         await wait(750);                                                  // 1 缩略开场 → 推近 → 往下滚
         await cam(R.wide0, 1300);
@@ -116,11 +128,11 @@
         await wait(250);
         cam(R.drag, 1000); await show('g2', 400); await wait(300);       // 3 镜头拉远，往后几周拖动复制
         await moveTo(K.g2.handle, 0.5, 0.5, 500); await wait(100);
-        var g3 = L.g3, hy = rect(K.g2.handle).top + 12;
+        var g3 = prepare(L.g3), hy = rect(K.g2.handle).top + 12;
         g3.style.transition = 'none'; g3.style.clipPath = 'inset(0 0 ' + (900 - hy) + 'px 0)'; g3.classList.add('top'); void g3.offsetWidth;
         g3.style.transition = 'clip-path ' + T(900) + 'ms cubic-bezier(.4,0,.3,1)'; g3.style.clipPath = 'inset(0 0 0 0)';
         await move(rect(K.g2.handle).left - 90, 640, 900); await wait(400);
-        L.g4.classList.add('on'); L.g2.classList.remove('on'); g3.style.transition = 'opacity 300ms ease'; g3.classList.remove('top'); await wait(400);
+        prepare(L.g4).classList.add('on'); L.g2.classList.remove('on'); g3.style.transition = 'opacity 300ms ease'; g3.classList.remove('top'); await wait(400);
         var w2 = K.g4.w2, wr = rect(w2);                                  // 4 复制完把第二周三个主项都调高，再发布
         await moveTo(w2, 0.5, 0.5, 600); await click();
         var c2 = dayCard(L.h1); show('h1', 260);
@@ -139,13 +151,18 @@
         await moveTo(K.a1.switch, 0.78, 0.5, 500); await click(K.a1.switch);   // 6 打开「显示实际」
         if (K.a2.switch) { K.a1.switch.outerHTML = K.a2.switch.outerHTML; K.a1.switch = L.a1.querySelector('[data-k="switch"]'); }
         await wait(200);
-        var a2 = L.a2; a2.style.transition = 'none'; a2.style.clipPath = 'inset(0 100% 0 0)'; a2.classList.add('top'); void a2.offsetWidth;
+        var a2 = prepare(L.a2); a2.style.transition = 'none'; a2.style.clipPath = 'inset(0 100% 0 0)'; a2.classList.add('top'); void a2.offsetWidth;
         a2.style.transition = 'clip-path ' + T(1000) + 'ms cubic-bezier(.45,0,.2,1)'; a2.style.clipPath = 'inset(0 0 0 0)';   //   实际记录从左到右扫出来
         await wait(1000); L.a2.classList.add('on'); L.a1.classList.remove('on'); a2.classList.remove('top'); await wait(250);
         var fb = K.a2.fb || find(L.a2, /^反馈/, 'button');                // 7 点「反馈」：计划里点亮的那一行、视频、当天的视频列表同框
         await moveTo(fb, 0.5, 0.5, 450); await click(fb);
         vids.forEach(function (v) { v.currentTime = 0; v.play().catch(function () {}); });
-        restoreScroll(); chatBottom(); show('f1', 350); await cam(R.map, 950); await wait(400);
+        prepare(L.v1); prepare(L.c2);
+        Object.values(L).forEach(function (layer) { if (!layer.hidden) restoreScroll(layer); });
+        chatBottom();
+        var chatBottomY = K.v1.chat ? rect(K.v1.chat).bottom : 860;
+        R.chat = { x: vr[0] - 60, y: chatBottomY + 56 - 470, w: 1500 - vr[0], h: 470 };
+        show('f1', 350); await cam(R.map, 950); await wait(400);
         await moveTo(K.f1.q2, 0.4, 0.5, 450); await click(K.f1.q2);       // 8 在当天的列表里切到另一条视频，计划里点亮的行跟着换
         await show('v1', 250); await wait(350);
         var hl = rect(K.v1.hl); await move(hl.left + 10, hl.top + hl.height * 0.35, 320); await move(hl.right - 24, hl.top + hl.height * 0.65, 550);
@@ -159,11 +176,26 @@
         window.__loopMs = Date.now() - t0;
       }
     }
+    // 海报交给已经不透明的第一镜，之后继续使用原分镜的交叉淡入。
+    L.g1.style.transition = 'none';
     window.__heroLoopStart = Date.now();
     run();
   });
   // 12/04：手机宽度不跑这段动画（背后换成一张整屏缩略图，见 site.css 末尾），也就不用把 4MB 多的界面快照塞进 iframe；转到宽屏时再补上
   var mq = window.matchMedia('(max-width:767px)'), booted = false;
-  function boot() { if (booted || mq.matches) return; booted = true; fr.src = '/assets/app-doc.85c5b2fe9e6dfbf3.html'; }
-  boot(); if (mq.addEventListener) mq.addEventListener('change', boot);
+  var thumb = stage.querySelector('.stage__thumb'), posterPainted = false;
+  function boot() {
+    if (!posterPainted || booted || mq.matches || !visible) return;
+    booted = true;
+    fr.src = '/assets/app-doc.39bad47e1ced210a.html';
+  }
+  function afterPoster() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      posterPainted = true;
+      boot();
+    }); });
+  }
+  if (thumb.decode) Promise.race([thumb.decode(), sleep(400)]).then(afterPoster, afterPoster);
+  else afterPoster();
+  if (mq.addEventListener) mq.addEventListener('change', boot);
 })();
