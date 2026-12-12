@@ -245,10 +245,12 @@ build(template('support'), 'support/index.html', '帮助中心｜MeetPR', '查�
 build(template('404'), '404.html', '页面不存在｜MeetPR', '页面不存在', sub=True)
 legal('privacy/index.html', 'MeetPR 隐私政策')
 legal('privacy/en/index.html', 'MeetPR Privacy Policy', lang='en', toc_label='Contents')
+legal('privacy/collection/index.html', 'MeetPR 个人信息收集清单')
+legal('privacy/sdk/index.html', 'MeetPR 第三方 SDK 与合作方清单')
 legal('terms/index.html', 'MeetPR 用户服务协议')
 
 # 等所有页面生成后，清理旧版本的哈希资源。
 for path in assets.iterdir():
     if re.fullmatch(r'.+\.[a-f0-9]{16}\.\w+', path.name) and path.name not in generated:
         path.unlink()
-print(f'生成 7 页、{len(generated)} 个资源 → cn/dist/')
+print(f'生成 9 页、{len(generated)} 个资源 → cn/dist/')

@@ -55,7 +55,8 @@ async function checkForm(page, name, width) {
   await page.unroute(api);
 }
 
-const pages = ['/', '/contact', '/support', '/privacy', '/privacy/en', '/terms', '/404.html'];
+const legalPages = ['/privacy', '/privacy/en', '/privacy/collection', '/privacy/sdk', '/terms'];
+const pages = ['/', '/contact', '/support', ...legalPages, '/404.html'];
 const directoryPages = pages.filter(url => url !== '/' && !url.endsWith('.html'));
 const assets = await readdir(path.join(dist, 'assets'));
 const files = new Map(pages.map(url => [
@@ -247,7 +248,7 @@ for (const width of [1440, 390]) {
         await checkHome(page, width);
       } else {
         if (url === '/support') await checkSupport(page);
-        if (['/privacy', '/privacy/en', '/terms'].includes(url)) await checkLegal(page, url);
+        if (legalPages.includes(url)) await checkLegal(page, url);
         await capture(page, url.slice(1).replace('/', '-').replace('.html', ''), width, true);
         if (url === '/support' || (url === '/contact' && width === 1440)) {
           await checkForm(page, url.slice(1), width);
@@ -270,4 +271,4 @@ for (const width of [1440, 390]) {
     await browser.close();
   }
 }
-console.log('协议 3/3，支持页逐字匹配，' + pages.length + ' 页 × 两种宽度无溢出、无脚本错误；站内页面和锚点', links.size, '个，表单三态通过');
+console.log(`协议 ${legalPages.length}/${legalPages.length}，支持页逐字匹配，${pages.length} 页 × 两种宽度无溢出、无脚本错误；站内页面和锚点`, links.size, '个，表单三态通过');
