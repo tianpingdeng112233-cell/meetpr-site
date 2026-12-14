@@ -184,6 +184,8 @@ def build(body, out, title, desc, lang='zh-CN', sub=False):
             .replace('{{mac-base-slab}}', mac_slab(14, 0.085, '#e4e6ea', '#6f747e'))
             .replace('{{mac-lid-slab}}', mac_slab(6, 0.08, '#dfe2e6', '#9a9fa8', 1))
             .replace('{{mac-desk-slab}}', mac_slab(12, 0.14, '#e8d6ba', '#b08f64', 2)))
+    if out in ('index.html', 'contact/index.html', 'support/index.html'):
+        body += f'\n<script defer src="{asset("site-counts.js")}"></script>'
     styles = ['site.css', 'page.css'] if sub else ['site.css']
     links = '\n'.join(f'<link rel="stylesheet" href="{asset(name)}">' for name in styles)
     if not sub:
