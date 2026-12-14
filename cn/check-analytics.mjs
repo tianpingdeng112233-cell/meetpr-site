@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), 'dist')
 const { chromium } = createRequire(import.meta.url)('playwright-core')
 const browser = await chromium.launch({ ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }) })
 try {
-  for (const consent of [null, '2.1', 'blocked', '2.2']) {
+  for (const consent of [null, '2.2', 'blocked', '2.3']) {
     const page = await browser.newPage()
     const sent = []
     await page.route('**/*', async route => {
@@ -26,6 +26,7 @@ try {
     })
     await page.context().addCookies([{name:'session',value:'synthetic',url:'https://app.meetpr.cn'}])
     await page.addInitScript(value => {
+      if (window !== window.top) return
       if (value === 'blocked') Object.defineProperty(window, 'sessionStorage', {
         get() { throw new DOMException('blocked') }
       })
@@ -35,15 +36,15 @@ try {
     },consent)
     await page.goto('https://meetpr.cn/?secret=private#token')
     await page.locator('.hero__cta a').click()
-    if (consent === '2.2') {
+    if (consent === '2.3') {
       for (let i = 0; i < 50 && sent.length < 2; i++) await page.waitForTimeout(100)
     }
     sent.sort((a,b)=>b.name.localeCompare(a.name))
-    assert.deepEqual(sent,consent === '2.2' ? [{name:'visit',build:'cn-003'},{name:'trial',build:'cn-003'}] : [])
+    assert.deepEqual(sent,consent === '2.3' ? [{name:'visit',build:'cn-003'},{name:'trial',build:'cn-003'}] : [])
     if (consent !== 'blocked') await page.evaluate(()=>sessionStorage.removeItem('meetpr.siteConsent'))
     await page.locator('.hero__cta a').click()
     await page.waitForTimeout(150)
-    assert.equal(sent.length,consent === '2.2'?2:0)
+    assert.equal(sent.length,consent === '2.3'?2:0)
     await page.close()
   }
   const html = await readFile(join(root,'index.html'),'utf8')
