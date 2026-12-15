@@ -3,7 +3,7 @@
 // current receipt, the public site does not send or queue any measurements.
 (function () {
   function allowed() {
-    try { return sessionStorage.getItem('meetpr.siteConsent') === '2.3'; }
+    try { return sessionStorage.getItem('meetpr.siteConsent') === '2.4'; }
     catch { return false; }
   }
   if (!allowed()) return;

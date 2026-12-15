@@ -8,7 +8,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), 'dist')
 const { chromium } = createRequire(import.meta.url)('playwright-core')
 const browser = await chromium.launch({ ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }) })
 try {
-  for (const consent of [null, '2.2', 'blocked', '2.3']) {
+  for (const consent of [null, '2.2', '2.3', 'blocked', '2.4']) {
+    const expected = consent === '2.4' ? [{name:'visit',build:'cn-003'},{name:'trial',build:'cn-003'}] : []
     const page = await browser.newPage()
     const sent = []
     await page.route('**/*', async route => {
@@ -36,15 +37,15 @@ try {
     },consent)
     await page.goto('https://meetpr.cn/?secret=private#token')
     await page.locator('.hero__cta a').click()
-    if (consent === '2.3') {
+    if (expected.length) {
       for (let i = 0; i < 50 && sent.length < 2; i++) await page.waitForTimeout(100)
     }
     sent.sort((a,b)=>b.name.localeCompare(a.name))
-    assert.deepEqual(sent,consent === '2.3' ? [{name:'visit',build:'cn-003'},{name:'trial',build:'cn-003'}] : [])
+    assert.deepEqual(sent, expected, `visit and trial with consent ${consent}`)
     if (consent !== 'blocked') await page.evaluate(()=>sessionStorage.removeItem('meetpr.siteConsent'))
     await page.locator('.hero__cta a').click()
     await page.waitForTimeout(150)
-    assert.equal(sent.length,consent === '2.3'?2:0)
+    assert.equal(sent.length, expected.length, `withdrawal after consent ${consent}`)
     await page.close()
   }
   const html = await readFile(join(root,'index.html'),'utf8')
