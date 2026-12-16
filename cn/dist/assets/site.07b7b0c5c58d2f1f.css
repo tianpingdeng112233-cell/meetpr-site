@@ -203,17 +203,30 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .steps__list h3{font-size:19px;font-weight:600;line-height:1.5}
 .steps__list p{font-size:16px;color:var(--body);margin-top:4px;max-width:34em}
 
-/* 试用与 VIP 对照 */
-.cmp{width:100%;max-width:920px;border-collapse:separate;border-spacing:0;margin:48px auto 0;background:#fff;border:1px solid var(--cream-line);border-radius:22px;overflow:hidden;font-size:16px}
-.cmp th,.cmp td{padding:18px 26px;text-align:left;border-bottom:1px solid var(--line);font-weight:400;color:var(--body)}
-.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
-.cmp thead th{font-size:17px;font-weight:600;color:var(--ink);background:#fffcf5}
-.cmp thead th small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
-.cmp tbody th{color:var(--ink);width:34%}
-.cmp .no{color:#9ca3af}
-.cmp thead th{white-space:nowrap}
-.cmp thead th:nth-child(2){width:24%}
-.cmp thead th:nth-child(3){width:42%}
+/* 试用时间线 */
+.tv-line{margin:52px auto 0;max-width:980px;display:grid;grid-template-columns:7fr 5fr;background:#fff;border:1px solid var(--cream-line);border-radius:22px;padding:34px 0 38px;text-align:left}
+.tv-col{padding:0 36px;display:flex;flex-direction:column;align-items:flex-start}
+.tv-col--next{padding-left:0}
+.tv-day{font-family:var(--num);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold-text)}
+.tv-col--next .tv-day{color:var(--mute)}
+.tv-bar{position:relative;align-self:stretch;height:8px;border-radius:999px;margin:12px 0 30px;background:var(--gold-grad)}
+.tv-col--free .tv-bar{margin-right:-36px;border-radius:999px 0 0 999px}
+.tv-col--next .tv-bar{background:#efeae3;border-radius:0 999px 999px 0}
+.tv-col--next .tv-bar::before{content:"";position:absolute;left:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--gold-deep);box-sizing:border-box}
+.tv-price{font-family:var(--num);font-weight:800;font-size:60px;line-height:1;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.tv-price i{font-style:normal;font-size:26px;font-weight:700}
+.tv-price span{font-family:var(--cjk);font-size:15px;font-weight:500;color:var(--mute);margin-left:6px}
+.tv-col--next .tv-price{font-size:40px;color:var(--body);margin-top:20px}
+.tv-col--next .tv-price i{font-size:20px}
+.tv-what{margin-top:14px;font-size:19px;font-weight:600}
+.tv-col--next .tv-what{font-size:17px}
+.tv-ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:8px 28px;font-size:16px;color:var(--body)}
+.tv-col--next .tv-ticks{grid-template-columns:1fr}
+.tv-ticks li{display:flex;align-items:center;gap:8px}
+.tv-ticks svg{width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tv-col--next .tv-ticks svg{stroke:#9ca3af}
+.tv-col .btn{margin-top:28px}
+.tv-col .more{margin-top:auto;padding-top:28px;font-size:15px;font-weight:600}
 #trial-vs-vip{padding-top:0}
 
 /* 常见问题 */
@@ -315,14 +328,14 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
   .under{flex-direction:column;gap:6px;margin-top:22px}
   .tiers{grid-template-columns:1fr;gap:26px}
   .phero h1{font-size:34px}
-  /* 对照表在手机上改成一行一个项目：项目名占整行，下面试用、VIP 各半 */
-  .cmp{margin-top:32px;border-radius:18px;font-size:15px}
-  .cmp thead{display:none}
-  .cmp tbody tr{display:grid;grid-template-columns:1fr 1fr;padding:16px 18px;gap:8px 12px;border-bottom:1px solid var(--line)}
-  .cmp tbody tr:last-child{border-bottom:0}
-  .cmp tbody th{grid-column:1/-1;width:auto;font-weight:600}
-  .cmp tbody th,.cmp tbody td{padding:0;border:0}
-  .cmp td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:1px}
+  .tv-line{grid-template-columns:1fr;padding:26px 0 30px;margin-top:32px}
+  .tv-col{padding:0 22px}
+  .tv-col--next{padding-left:22px;margin-top:34px}
+  .tv-col--free .tv-bar{margin-right:0;border-radius:999px}
+  .tv-col--next .tv-bar{border-radius:999px}
+  .tv-col--next .tv-bar::before{left:0}
+  .tv-ticks{grid-template-columns:1fr}
+  .tv-col .btn{align-self:stretch}
   .close__card{padding:56px 20px}
   .foot__top,.foot__bottom{flex-direction:column;align-items:flex-start}
 }
