@@ -54,6 +54,7 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .sec__head{display:flex;flex-direction:column;gap:16px;max-width:720px}
 .sec h2{font-size:44px;line-height:1.25;font-weight:600;letter-spacing:.02em}
 .sec__lead{font-size:18px;color:var(--body)}
+.sec__lead span{display:inline-block}
 .sec--center .sec__head{margin:0 auto;text-align:center;align-items:center}
 
 /* 首屏：背后的界面在标题上方就完全淡出，文字落在干净的渐变底上（走查第 1 条）。覆盖「首屏 v4」里 .stage 的遮罩，那一段本身没改 */
