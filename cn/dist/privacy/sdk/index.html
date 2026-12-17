@@ -17,7 +17,7 @@
 <main class="doc">
   <header class="doc__head"><div class="wrap">
     <h1>MeetPR 第三方 SDK 与合作方清单</h1>
-    <p class="doc__meta">版本 v1.1 · 生效日期 2026 年 12 月 14 日 · 本清单是<a href="/privacy/">隐私政策</a>的附表</p>
+    <p class="doc__meta">版本 v1.2 · 生效日期 2026 年 12 月 18 日 · 本清单是<a href="/privacy/">隐私政策</a>的附表</p>
   </div></header>
   <div class="wrap doc__grid">
     <nav class="doc__toc" aria-label="目录"><p>目录</p><a href="#s1">1. iOS 应用</a><a href="#s2">2. Android 应用</a><a href="#s3">3. 替我们处理信息的合作方</a><a href="#s4">4. 联系我们</a></nav>
@@ -41,20 +41,20 @@
 <div class="table-wrap"><table>
 <thead><tr><th>组件 · 提供方</th><th>用途</th><th>涉及的个人信息 · 是否联网</th></tr></thead>
 <tbody>
-<tr><td>expo-camera(内含 AndroidX CameraX)· Expo / Google AndroidX,开源</td><td>拍摄训练视频、在聊天里拍照。</td><td>相机画面与声音,只在本机录制,由你决定是否上传。组件本身不联网。</td></tr>
-<tr><td>expo-image-picker、expo-media-library · Expo,开源</td><td>用系统选择器选视频和截图;把导出的视频存入相册。</td><td>你选中的文件。不联网。</td></tr>
+<tr><td>expo-camera(内含 AndroidX CameraX)· Expo / Google AndroidX,开源</td><td>拍摄训练视频、在聊天里拍照。</td><td>相机画面与声音,只在本机录制,由你决定是否上传;拍摄页面打开期间读取方向传感器判断横竖拍。组件本身不联网。</td></tr>
+<tr><td>expo-image-picker · Expo,开源</td><td>用系统选择器选视频和截图;在聊天里调用系统相机拍照。</td><td>你选中或拍下的文件。不申请读取相册的权限。不联网。</td></tr>
 <tr><td>react-native-compressor · 开源</td><td>在本机压缩视频和反馈截图。</td><td>只在本机处理。不联网。</td></tr>
 <tr><td>expo-file-system · Expo,开源</td><td>读写本机文件;把视频和图片分片上传到我们的阿里云对象存储。</td><td>你选择上传的视频和图片,只发往我们自己的存储。联网。</td></tr>
 <tr><td>react-native-video(内含 AndroidX Media3)、expo-image(内含 Glide)· 开源</td><td>播放训练视频、显示图片。</td><td>只从我们自己的存储下载内容。联网。</td></tr>
-<tr><td>expo-web-browser · Expo,开源</td><td>在 App 内打开隐私政策、用户协议等 meetpr.cn 页面。</td><td>不涉及个人信息。打开网页时联网。</td></tr>
+<tr><td>react-native-webview(使用手机自带的系统 WebView)· 开源</td><td>在 App 内打开隐私政策、用户协议、两份清单、帮助等 meetpr.cn 页面。</td><td>不涉及个人信息。只允许打开 meetpr.cn 的页面,并禁止页面读取设备传感器。打开网页时联网。</td></tr>
 <tr><td>expo-notifications · Expo,开源</td><td>本机通知:休息结束、训练提醒、上传结果。</td><td>不涉及个人信息。只发本机通知,不接入任何远程推送服务。</td></tr>
 <tr><td>expo-secure-store · Expo,开源</td><td>加密保存登录凭证。</td><td>登录凭证,只存在本机。不联网。</td></tr>
-<tr><td>expo-clipboard · Expo,开源</td><td>你点"粘贴邀请码"时读取剪贴板。</td><td>只在本机取出邀请码,不上传剪贴板原文。不联网。</td></tr>
+<tr><td>expo-clipboard · Expo,开源</td><td>把文字复制到剪贴板。</td><td>只写入、不读取剪贴板。不联网。</td></tr>
 <tr><td>expo-localization · Expo,开源</td><td>读取系统语言和时区。</td><td>时区在注册时上报我们的服务器。组件本身不联网。</td></tr>
 <tr><td>expo-application · Expo,开源</td><td>读取 App 版本号。</td><td>版本号随埋点和意见反馈上报我们的服务器。组件本身不联网。</td></tr>
-<tr><td>@react-native-community/netinfo · 开源</td><td>判断是否联网,断网后重传。</td><td>网络状态,只在本机使用。使用系统自带的判断,不访问外部地址。</td></tr>
+<tr><td>@react-native-community/netinfo · 开源</td><td>判断是否联网,断网后重传。</td><td>是否联网与网络类型,只在本机使用。不读取 Wi-Fi 名称、路由器地址和运营商名称。使用系统自带的判断,不访问外部地址。</td></tr>
 <tr><td>expo-auth-session · Expo,开源</td><td>海外版的第三方登录。</td><td>国内版不调用,不涉及个人信息。</td></tr>
-<tr><td>自研原生模块(视频剪辑转码、休息倒计时通知、训练提醒闹钟)· MeetPR</td><td>本机功能。</td><td>不涉及个人信息。不联网。</td></tr>
+<tr><td>自研原生模块(视频剪辑转码、把视频存入相册、导出训练数据到你选的位置、休息倒计时通知、训练提醒闹钟、用系统浏览器打开备案查询网站)· MeetPR</td><td>本机功能。</td><td>不涉及个人信息。不联网。</td></tr>
 </tbody></table></div>
 
 <h3>Android 系统权限</h3>
@@ -62,13 +62,14 @@
 <thead><tr><th>权限</th><th>用途</th><th>何时申请</th></tr></thead>
 <tbody>
 <tr><td>相机(CAMERA)、麦克风(RECORD_AUDIO)</td><td>拍摄训练视频并录下现场声音;在聊天里拍照。</td><td>第一次拍摄时询问,可拒绝。</td></tr>
-<tr><td>读取视频(READ_MEDIA_VIDEO、READ_MEDIA_VISUAL_USER_SELECTED);Android 12 及以下为存储读写(READ / WRITE_EXTERNAL_STORAGE)</td><td>选择已有视频上传、把视频保存到相册。</td><td>第一次选择或保存时询问,可拒绝。</td></tr>
+<tr><td>存储写入(WRITE_EXTERNAL_STORAGE,仅 Android 9 及以下)</td><td>把视频保存到相册。</td><td>第一次保存时询问,可拒绝。Android 10 及以上保存视频不需要任何权限;选择视频和图片使用系统选择器,不申请读取权限。</td></tr>
 <tr><td>通知(POST_NOTIFICATIONS、POST_PROMOTED_NOTIFICATIONS)、振动(VIBRATE)</td><td>休息结束、训练提醒、上传结果的本机通知,以及在通知栏持续显示休息倒计时。</td><td>第一次需要提醒时询问,可拒绝。</td></tr>
 <tr><td>精确闹钟(SCHEDULE_EXACT_ALARM)</td><td>让训练提醒和休息倒计时准时响起。</td><td>部分系统版本需要你在系统设置中允许,可拒绝。</td></tr>
-<tr><td>开机启动(RECEIVE_BOOT_COMPLETED)、保持唤醒(WAKE_LOCK)</td><td>手机重启后重新排好你设置的训练提醒;倒计时结束时按时提醒。开机后不会打开 App 界面。</td><td>安装时授予的普通权限。</td></tr>
-<tr><td>网络(INTERNET、ACCESS_NETWORK_STATE、ACCESS_WIFI_STATE)</td><td>连接我们的服务器;判断是否联网。</td><td>安装时授予的普通权限。</td></tr>
+<tr><td>保持唤醒(WAKE_LOCK)</td><td>倒计时结束时按时提醒。</td><td>安装时授予的普通权限。</td></tr>
+<tr><td>开机启动(RECEIVE_BOOT_COMPLETED,仅从 meetpr.cn 下载的安装包)</td><td>手机重启后在后台重新排好你设置的训练提醒,不会打开 App 界面。应用商店版本没有这项权限,不会开机自启动。</td><td>安装时授予的普通权限。</td></tr>
+<tr><td>网络(INTERNET、ACCESS_NETWORK_STATE)</td><td>连接我们的服务器;判断是否联网。</td><td>安装时授予的普通权限。</td></tr>
 </tbody></table></div>
-<p>Android 应用不申请定位、通讯录、短信、电话、悬浮窗、指纹或面容等权限。</p>
+<p>Android 应用不申请定位、通讯录、短信、电话、读取相册、Wi-Fi 状态、悬浮窗、指纹或面容等权限,不读取已安装应用列表和剪贴板。</p>
 
 <h2 id="s3">3. 替我们处理信息的合作方</h2>
 <p>下列合作方只按我们的指令处理数据,不能自行使用。Apple 推送通知服务由 Apple 运营,其余合作方都位于中国境内。</p>
@@ -87,7 +88,7 @@
 <p>对本清单有疑问,请写信到 <a href="mailto:privacy@meetpr.cn">privacy@meetpr.cn</a>,我们会在 15 个工作日内答复。</p>
 
 <footer>
-  <p>MeetPR · 第三方 SDK 与合作方清单 v1.1 · 竹越科技（杭州）有限公司</p>
+  <p>MeetPR · 第三方 SDK 与合作方清单 v1.2 · 竹越科技（杭州）有限公司</p>
 </footer>
 
 </article>
