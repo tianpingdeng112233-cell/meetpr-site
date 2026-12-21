@@ -172,6 +172,72 @@ async function capture(page, name, width, fullPage = false) {
   await page.screenshot({ path: path.join(directory, name + '-' + width + '.png'), fullPage });
 }
 
+async function checkReview(page, section) {
+  const { width, height } = page.viewportSize();
+  const size = `${width}×${height}`;
+  assert(await section.locator('.cmp').isVisible(), size + ' 告别微信与表格：.cmp 不可见');
+  assert.equal(await page.locator('.mac').count(), 0);
+  if (width >= 1024) {
+    const zoom = await section.locator('.wrap').evaluate(el => el.style.zoom);
+    const font = await section.locator('.cmp-grid').evaluate(el => getComputedStyle(el).fontSize);
+    console.log(size, '.cmp-grid', font, '.wrap style.zoom', JSON.stringify(zoom));
+    assert.equal(zoom, '', size + ' 对照卡被整体缩小');
+    assert(parseFloat(font) >= 11.5, size + ' 对照卡字号过小');
+  }
+  const panels = section.locator('.cmp .ws');
+  assert.equal(await panels.count(), 3);
+  const overflow = await panels.locator('*:visible').evaluateAll(nodes => nodes.filter(el => {
+    const box = el.getBoundingClientRect();
+    const frame = el.closest('.ws').getBoundingClientRect();
+    return box.left < frame.left - 1 || box.top < frame.top - 1 ||
+      box.right > frame.right + 1 || box.bottom > frame.bottom + 1;
+  }).map(el => el.outerHTML.slice(0, 100)));
+  assert.deepEqual(overflow, [], size + ' 对照卡元素超出 .ws');
+
+  if (width <= 430) {
+    const issues = await section.locator('.cmp-card--main').evaluate(card => {
+      const box = selector => card.querySelector(selector).getBoundingClientRect();
+      const inside = (r, frame) => r.width > 0 && r.height > 0 &&
+        r.left >= frame.left && r.right <= frame.right && r.top >= frame.top && r.bottom <= frame.bottom;
+      const range = document.createRange();
+      const textBox = el => {
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect();
+      };
+      const problems = [];
+      const scene = box('.cmp-old');
+      const rows = [...card.querySelectorAll('.sheet tr')];
+      if (rows.length !== 4 || rows.some(row => row.cells.length !== 4 || !inside(row.getBoundingClientRect(), scene))) {
+        problems.push('表格未完整显示四行');
+      }
+      const covers = ['.question', '.wechat-video'].map(selector => [selector, box(selector)]);
+      for (const td of card.querySelectorAll('.sheet td')) {
+        const r = textBox(td);
+        if (!inside(r, scene)) problems.push(td.textContent + ' 未完整显示');
+        for (const [selector, cover] of covers) {
+          if (r.left < cover.right && r.right > cover.left && r.top < cover.bottom && r.bottom > cover.top) {
+            problems.push(selector + ' 遮挡 ' + td.textContent);
+          }
+        }
+      }
+      // 选中组的动作和重量各占一行，普通组的动作和组次同行。
+      const plan = box('.rv-plan');
+      const lines = card.querySelectorAll('.rv-plan p:not(.current-set), .current-set > strong, .current-set > b');
+      if (lines.length !== 4) problems.push('计划栏缺行');
+      for (const line of lines) {
+        const r = textBox(line);
+        if (r.height > parseFloat(getComputedStyle(line).lineHeight) + 1 || !inside(r, plan)) {
+          problems.push(line.innerText.replace(/\s+/g, ' ') + ' 折行或越界');
+        }
+      }
+      if (!inside(box('.rv-player time'), box('.rv-player'))) problems.push('时间超出播放器');
+      return problems;
+    });
+    assert(!issues.length, size + ' 计划反馈：' + issues.join('，'));
+    console.log(size, '计划反馈：表格四行完整无遮挡，计划各行无折行，时间在播放器内');
+  }
+}
+
 async function checkHome(page, width) {
   const desktop = width === 1440;
   assert.equal(await page.locator('html').evaluate(el => el.classList.contains('snap')), desktop);
@@ -201,13 +267,9 @@ async function checkHome(page, width) {
       await page.locator('.aa__poster').waitFor({ state: 'hidden' });
       await page.locator('.aa__steps li:nth-child(2) button.on').waitFor({ state: 'attached' });
     }
-    if (name === 'review') {
-      assert(await page.locator('.mac').isVisible());
-      assert.equal(await page.locator('.shot__clip').isVisible(), desktop);
-      if (!desktop) assert(await page.locator('.shot__still').isVisible());
-    }
     if (name === 'steps') await page.locator('.steps__list li:nth-child(2).is-done').waitFor();
     await page.waitForTimeout(850);
+    if (name === 'review') await checkReview(page, sections.nth(i));
     await capture(page, 'home-' + name, width);
   }
 }
@@ -215,14 +277,37 @@ async function checkHome(page, width) {
 await checkAssets();
 const links = new Set();
 const exe = process.env.CHROME_BIN;
-for (const width of [1440, 390]) {
+for (const { width, height, fitOnly } of [
+  { width: 1440, height: 790, fitOnly: true },
+  { width: 1470, height: 830, fitOnly: true },
+  { width: 360, height: 800, fitOnly: true },
+  { width: 500, height: 900, fitOnly: true },
+  { width: 540, height: 900, fitOnly: true },
+  { width: 600, height: 900, fitOnly: true },
+  { width: 620, height: 900, fitOnly: true },
+  { width: 640, height: 900, fitOnly: true },
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 }
+]) {
   const browser = await chromium.launch({
     executablePath: exe || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     args: process.env.CHROME_SINGLE_PROCESS === '1' ? ['--single-process', '--disable-gpu'] : []
   });
   try {
-    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, locale: 'zh-CN' });
+    const page = await browser.newPage({ viewport: { width, height }, locale: 'zh-CN' });
     const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => serve(route, errors));
+    if (fitOnly) {
+      await page.goto(origin);
+      await page.evaluate(() => document.fonts.ready);
+      const section = page.locator('main > section').filter({ hasText: '告别微信与表格' });
+      await section.evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      await page.waitForTimeout(1500);
+      await checkReview(page, section);
+      assert.deepEqual(errors, []);
+      continue;
+    }
     const network = await page.context().newCDPSession(page);
     await network.send('Network.enable');
     let transferred = 0, requests = 0;
@@ -230,8 +315,6 @@ for (const width of [1440, 390]) {
       transferred += event.encodedDataLength;
       requests++;
     });
-    page.on('pageerror', e => errors.push(e.message));
-    await page.route('**/*', route => serve(route, errors));
     for (const url of pages) {
       const response = await page.goto(origin + (directoryPages.includes(url) ? url + '/' : url));
       assert.equal(response.status(), 200);
