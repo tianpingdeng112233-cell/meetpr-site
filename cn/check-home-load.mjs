@@ -80,7 +80,7 @@ function installSampler() {
         const target = section || document.querySelector('header.hero');
         const title = target?.querySelector('h1,h2');
         const heading = title?.getBoundingClientRect();
-        const selector = ['#stage', '.shot--plan .shot__win', '.aa__screen', '.mac__screen'][index + 1];
+        const selector = ['#stage', '.shot--plan .shot__win', '.aa__screen', '.cmp-card--main .cmp-new'][index + 1];
         const region = selector && target?.querySelector(selector);
         const rect = region?.getBoundingClientRect();
         const navBottom = document.querySelector('nav')?.getBoundingClientRect().bottom || 0;

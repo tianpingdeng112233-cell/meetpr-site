@@ -135,55 +135,12 @@ def prepare_snapshot(text):
     return re.sub(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)', unpack, text)
 
 
-def mac_keys():
-    """卖点三那台 MacBook 的键盘：按真实键位排的 SVG（每行 14.5 个键宽），铝色机身从键缝里露出来。"""
-    P, G = 10, 0.9                       # 键距、键缝
-    rows = [[1.5] + [1] * 12 + [1],                                   # esc + F1–F12 + 指纹键（新款是全高）
-            [1] * 13 + [1.5], [1.5] + [1] * 13, [1.75] + [1] * 11 + [1.75], [2.25] + [1] * 10 + [2.25]]
-    out, y = [], 0
-    for i, r in enumerate(rows):
-        h, x = P - G, 0
-        for w in r:
-            out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w * P - G:.2f}" height="{h:.2f}" rx="1.3"/>')
-            x += w * P
-        y += h + G
-    x = 0
-    for w in [1, 1, 1, 1.25, 5, 1.25, 1]:                             # fn ctrl opt cmd 空格 cmd opt
-        out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w * P - G:.2f}" height="{P - G:.2f}" rx="1.3"/>')
-        x += w * P
-    hh = (P - G - G) / 2                                              # 方向键：左右半高在下，上下各半高
-    out.append(f'<rect x="{x:.2f}" y="{y + hh + G:.2f}" width="{P - G:.2f}" height="{hh:.2f}" rx="1.1"/>')
-    out.append(f'<rect x="{x + P:.2f}" y="{y:.2f}" width="{P - G:.2f}" height="{hh:.2f}" rx="1.1"/>')
-    out.append(f'<rect x="{x + P:.2f}" y="{y + hh + G:.2f}" width="{P - G:.2f}" height="{hh:.2f}" rx="1.1"/>')
-    out.append(f'<rect x="{x + 2 * P:.2f}" y="{y + hh + G:.2f}" width="{P - G:.2f}" height="{hh:.2f}" rx="1.1"/>')
-    H = y + P - G
-    return (f'<svg viewBox="0 0 {14.5 * P - G:.2f} {H:.2f}" preserveAspectRatio="none" aria-hidden="true">'
-            '<defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232933"/><stop offset="1" stop-color="#0d1015"/></linearGradient></defs>'
-            f'<g fill="url(#mk)" stroke="#05070a" stroke-width=".25">{"".join(out)}</g></svg>')
-
-
-def mac_slab(n, step, top, bottom, shrink=3):
-    """把同一块圆角板沿厚度方向叠 n 层，叠出带圆角的实体（CSS 3D 的平面拼不出圆角边）。颜色从 top 过渡到 bottom，最底下几层略收一点，像倒过角。"""
-    def mix(k):
-        a, c = [int(top[i:i + 2], 16) for i in (1, 3, 5)], [int(bottom[i:i + 2], 16) for i in (1, 3, 5)]
-        return '#' + ''.join(f'{round(a[i] + (c[i] - a[i]) * k):02x}' for i in range(3))
-    out = []
-    for i in range(1, n + 1):
-        inset = max(0, i - (n - shrink)) * 0.09
-        out.append(f'<i style="transform:translateZ({-i * step:.3f}em);inset:{inset:.2f}em;background:{mix(i / n)}"></i>')
-    return ''.join(out)
-
-
 def build(body, out, title, desc, lang='zh-CN', sub=False):
     body = (body.replace('{{nav}}', nav()).replace('{{footer}}', foot())
             .replace('{{contact-form}}', template('contact-form').rstrip())
             .replace('{{close}}', CLOSE).replace('{{tiers-full}}', tiers())
             .replace('{{trial}}', TRIAL).replace('{{root}}', '/').replace('{{contact}}', '/contact/')
-            .replace('{{contact-api}}', CONTACT_API)
-            .replace('{{mac-keys}}', mac_keys())
-            .replace('{{mac-base-slab}}', mac_slab(14, 0.085, '#e4e6ea', '#6f747e'))
-            .replace('{{mac-lid-slab}}', mac_slab(6, 0.08, '#dfe2e6', '#9a9fa8', 1))
-            .replace('{{mac-desk-slab}}', mac_slab(12, 0.14, '#e8d6ba', '#b08f64', 2)))
+            .replace('{{contact-api}}', CONTACT_API))
     if out in ('index.html', 'contact/index.html', 'support/index.html'):
         body += f'\n<script defer src="{asset("site-counts.js")}"></script>'
     styles = ['site.css', 'page.css'] if sub else ['site.css']
