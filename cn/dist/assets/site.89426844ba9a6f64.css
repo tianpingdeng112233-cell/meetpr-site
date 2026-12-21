@@ -1,5 +1,5 @@
 /* MeetPR 官网设计稿 · 浅色 · 沿用定价页稿的奶油底、白卡、墨色按钮、金色主推 */
-@font-face{font-family:"Archivo";src:url("/assets/Archivo-VF.0e094a7d3c7c4c25.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Archivo";src:url("/assets/Archivo-VF.9f25192cc5ead280.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{
   --ink:#111827; --body:#4b5563; --mute:#6b7280; --warm:#8a7561;
   --paper:#fbf9f6; --white:#fff; --cool:#f5f6f8;

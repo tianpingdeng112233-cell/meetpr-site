@@ -37,16 +37,25 @@ def asset(name):
     if path.suffix not in {'.js', '.html', '.css'}:
         return emit(name, path.read_bytes())
     text = path.read_text(encoding='utf-8')
+    if path.name in {'app-doc.html', 'import-snap.html', 'track-snap.html'}:
+        text = demo_labels(text)
+    if name == 'track-snap.html':
+        text = text.replace('/meetpr-wordmark.svg', asset('img/wordmark.svg'))
     if path.name == 'app-doc.html':
         text = prepare_snapshot(text)
+        parts = re.split(r'(?=^<div class="L" id="L-|^<div id="cur">)', text, flags=re.M)
+        assert parts[-1].startswith('<div id="cur">')
+        layers = parts[1:-1]
         if name == 'plan-doc.html':
             # 定稿快照的每个分镜独占一层，写计划只使用编辑与发布两层。
-            parts = re.split(r'(?=^<div class="L" id="L-|^<div id="cur">)', text, flags=re.M)
-            layers = [part for part in parts[1:-1] if part.startswith(('<div class="L" id="L-e3">', '<div class="L" id="L-g5">'))]
-            assert len(layers) == 2 and parts[-1].startswith('<div id="cur">')
-            text = parts[0] + ''.join(layers) + parts[-1]
+            layers = [part for part in layers if part.startswith(('<div class="L" id="L-e3">', '<div class="L" id="L-g5">'))]
+            assert len(layers) == 2
         else:
-            text = text.replace('<div class="L" id="L-', '<div class="L" hidden id="L-')
+            # 直接点收起栏中的头像，不加载整份学员名单。
+            layers = [part.replace('<div class="L"', '<div class="L" hidden', 1)
+                      for part in layers if not part.startswith('<div class="L" id="L-r1">')]
+            layers = share_weeks(layers)
+        text = parts[0] + ''.join(layers) + parts[-1]
     if name == 'app-anim.js':
         frames = {p.stem: asset('app-anim/' + p.name)
                   for p in sorted((src / 'app-anim').iterdir()) if p.suffix in {'.webp', '.mp4'}}
@@ -54,7 +63,14 @@ def asset(name):
     text = resolve_assets(text)
     if path.suffix == '.html':
         def stylesheet(match):
-            href = emit(path.stem + '.css', match[1].encode())
+            if not match[1].strip():
+                return ''
+            css = match[1]
+            if path.name == 'app-doc.html':
+                # 快照含整份工作台 CSS，只省略普通注释和规则间的空白。
+                css = re.sub(r'/\*(?!\s*(?:!|IBM Plex)).*?\*/', '', css, flags=re.S)
+                css = re.sub(r'\s*([{};])\s*', r'\1', css)
+            href = emit(path.stem + '.css', css.encode())
             return f'<link rel="stylesheet" href="{href}">'
         text = re.sub(r'<style>(.*?)</style>', stylesheet, text, flags=re.S)
     return emit(name, text.encode())
@@ -114,24 +130,61 @@ def foot():
 
 CUR_BIG = '#cur svg{transform:scale(1.7);transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(17,24,39,.35))}#cur i{left:-16px;top:-16px;width:38px;height:38px;border-width:3px}'
 SNAP_RENAME = {'冬季力量期': '冬季储备期'}
+STUDENTS = dict(zip(('许诺', '陈屿', '林可', '沈一舟', '唐蔚', '顾晨'), 'ABCDEF'))
+
+
+def demo_labels(text):
+    # 同时覆盖顶栏、头像、提示文字、导入弹窗和追踪页的学员选项。
+    for name, letter in STUDENTS.items():
+        text = text.replace(f'<small>学员</small> {name}', f'<small>学员</small> {letter}')
+        text = text.replace(f'class="rail-avatar" aria-hidden="true">{name[0]}',
+                            f'class="rail-avatar" aria-hidden="true">{letter}')
+        text = text.replace(name, '学员 ' + letter)
+    for old, new in SNAP_RENAME.items():
+        text = text.replace(old, new)
+    return re.sub(r'已暂存 \d{1,2}:\d{2}', '已暂存 20:01', text)
+
+
+def share_weeks(layers):
+    """只合并相邻周标签之间逐字相同、没有镜头标记的整周。末周连着侧栏，保留原文。"""
+    sources = {}
+    result = []
+    for layer in layers:
+        parts = re.split(r'(?=<div class="block-week )', layer)
+        for i, week in enumerate(parts[1:-1], 1):
+            if 'data-k="' in week:
+                continue
+            if week in sources:
+                parts[i] = f'<template data-week-copy="{sources[week]}"></template>'
+            else:
+                key = len(sources)
+                sources[week] = key
+                parts[i] = week.replace('<div ', f'<div data-week-source="{key}" ', 1)
+        result.append(''.join(parts))
+    return result
 
 
 @lru_cache(maxsize=1)
 def prepare_snapshot(text):
-    for old, new in SNAP_RENAME.items():
-        text = text.replace(old, new)
-    scroll = json.loads((src / 'snap-scroll.json').read_text(encoding='utf-8'))
-    for layer, top in scroll.items():
-        pattern = rf'(id="{re.escape(layer)}"(?:(?!id="L-").)*?class="scroller"[^>]*?data-st=")\d+'
-        text, count = re.subn(pattern, lambda m: m[1] + str(top), text, count=1, flags=re.S)
-        assert count == 1, layer
+    # 教练工作台的数字用首页已有的 Archivo，提醒铃铛用 Plex Sans 600。
+    def used_font(match):
+        rule = match[0]
+        if '"Archivo"' in rule:
+            # 官网与快照均使用默认字宽 100，复用同一份保留完整字重轴的字体。
+            return re.sub(r'data:font/ttf;base64,[A-Za-z0-9+/=]+', asset('Archivo-VF.ttf'), rule)
+        if '"IBM Plex Sans"' in rule and 'font-weight: 600;' in rule:
+            return rule
+        return ''
+    text = re.sub(r'@font-face\s*\{[^}]*\}', used_font, text)
     assert text.count('</style></head>') == 1
-    style = CUR_BIG + (src / 'snap-restyle.css').read_text(encoding='utf-8')
-    text = text.replace('</style></head>', style + '</style></head>')
+    text = text.replace('</style></head>', CUR_BIG + '</style></head>')
 
     def unpack(match):
         ext = {'font/ttf': 'ttf', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg'}[match[1]]
-        return emit('snapshot.' + ext, base64.b64decode(match[2], validate=True))
+        data = base64.b64decode(match[2], validate=True)
+        if ext == 'svg' and data == (src / 'img/wordmark.svg').read_bytes():
+            return asset('img/wordmark.svg')
+        return emit('snapshot.' + ext, data)
     return re.sub(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)', unpack, text)
 
 
