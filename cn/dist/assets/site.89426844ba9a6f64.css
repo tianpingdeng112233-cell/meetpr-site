@@ -47,7 +47,8 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .nav__login{color:var(--body)}
 
 /* 小标签 */
-.eyebrow{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gold-text);text-transform:uppercase}
+.eyebrow{font-family:var(--num);font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--gold-text);text-transform:uppercase}
+@media (max-width:767px){.eyebrow{font-size:14px}}
 
 /* 各节通用：奶油底通到底，不分白灰条带；标题、一句说明 */
 .sec{padding-block:104px}
@@ -61,7 +62,7 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .hero .stage{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 90px),transparent calc(var(--ch) - 4px)),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 22px,#000 calc(var(--ch) - 90px),transparent calc(var(--ch) - 4px)),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 
-/* 三个卖点：一边两行标题加一段话，一边产品画面；第三个是通栏画面 */
+/* 三个卖点：教练网页端、学员 App、之前与现在的对照 */
 .feat{padding-block:72px}
 #features>.feat:first-child{padding-top:120px}
 .feat h2 span{display:block}
@@ -71,14 +72,13 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .feat--app .aa{grid-column:1;grid-row:1;margin-top:0}
 .feat--wide .sec__head{margin:0 auto;text-align:center;align-items:center}
 .feat--wide h2 span{display:inline}
-/* 卖点下的要点：粗体短标签 + 一句话。通栏的两节横排，学员端一节竖排 */
+/* 卖点下的要点：粗体短标签 + 一句话。教练网页端横排，学员端竖排 */
 .pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:16px;color:var(--body);line-height:1.6}
 .pts li{display:flex;gap:12px;align-items:baseline}
 .pts b{flex:none;color:var(--ink);font-weight:600}
 .feat--app .pts{margin-top:10px}
 .pts--row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1040px;margin:40px auto 0;text-align:left}
 .pts--row li{flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--cream-line)}
-.pts--two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
 .pts--three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:880px}
 .feat--wide .shot{margin-top:48px}
 
@@ -110,47 +110,179 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .feat--app .aa__stage{background:none;border:0;border-radius:0;height:680px}
 .feat--app .aa__phone{height:660px}
 .feat--app .aa__steps{display:none}
-.shot--review{height:759px;margin-top:56px}                                                  /* 通栏这张整块放进舞台：985×780 按 0.86 显示，上下各留 44 */
-.shot--review .shot__win{left:50%;top:44px;width:847px;margin-left:-423.5px;border-radius:14px}
-/* 火柴人片段盖在整屏图的播放器画面上（tools/feat-shots.mjs feat-review-full 量出：左 679.5、上 148、宽 382.5、高 680，整屏 1440×900） */
-.shot__clip,.mac__screen img.shot__still{position:absolute;left:calc(100% * 679.5 / 1440);top:calc(100% * 148 / 900);width:calc(100% * 382.5 / 1440);height:calc(100% * 680 / 900);object-fit:contain;background:#1b2534}
-/* 卖点三：一台放在桌上的 MacBook，从左前上方斜着看（12/03 David）。全部用 CSS 3D 搭：屏幕一块板、机身一块板加前沿和侧沿、底下一张桌面。
-   尺寸全用 em，字号跟着视口走，整台机器等比缩放。屏幕里是整屏真实界面 16:10，火柴人视频照常播放 */
-.mac{display:none}
-@media all{   /* 12/04：这台 MacBook 手机宽度也用（按宽度缩小），不再只限 768 以上 */
-  .shot--review{height:auto;overflow:visible;border:0;background:none;border-radius:0;margin-top:40px}
-  .shot--review .shot__win{display:none}
-  .mac{display:block;position:relative;height:71em;font-size:clamp(6.5px,.8vw,11.4px);perspective:170em;perspective-origin:50% 34%}
-  .mac__scene{position:absolute;left:50%;top:8em;width:52em;height:33.9em;margin-left:-25em;transform-style:preserve-3d;transform:rotateX(-17deg)}
-  .mac__rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(27deg)}
-  /* 机身和屏幕都是「一块圆角板沿厚度叠十几层」叠出来的实体（build.py 的 mac_slab），所以四个角是真圆角，没有拼缝 */
-  .mac__slab{position:absolute;inset:0;transform-style:preserve-3d}
-  .mac__slab i{position:absolute;border-radius:inherit}
-  /* 屏幕：铝壳、黑色玻璃边框、刘海和摄像头，屏幕上一道很淡的反光 */
-  .mac__lid{position:absolute;inset:0;border-radius:1.7em 1.7em .7em .7em;transform-origin:50% 100%;transform:rotateX(13deg);transform-style:preserve-3d}
-  .mac__lid .mac__slab{border-radius:inherit}
-  .mac__glass{position:absolute;inset:0;padding:.8em .8em 1.25em;border-radius:inherit;background:#050608;box-shadow:inset 0 0 0 .12em #b9bdc5,inset 0 0 0 .2em #17191e}
-  .mac__screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:.75em .75em .25em .25em;background:#fff}
-  .mac__screen img{width:100%;height:100%;display:block}
-  .mac__screen::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 22%,rgba(255,255,255,0) 36%);pointer-events:none}
-  .mac__notch{position:absolute;left:50%;top:.75em;width:5.6em;height:1.05em;margin-left:-2.8em;border-radius:0 0 .5em .5em;background:#050608}
-  .mac__notch::after{content:"";position:absolute;left:50%;top:.28em;width:.4em;height:.4em;margin-left:-.2em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#35435a,#0c1016 65%)}
-  /* 机身：铝色顶面、转轴、真实键位的键盘（凹下去一点）、大触控板、前沿的开盖凹槽 */
-  .mac__deck{position:absolute;left:0;top:100%;width:100%;height:35.8em;border-radius:.9em .9em 2.1em 2.1em;transform-origin:50% 0;transform:rotateX(90deg);transform-style:preserve-3d}
-  .mac__deck>.mac__slab{border-radius:inherit}
-  .mac__top{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
-    background:linear-gradient(102deg,#d3d6db 0%,#eceef0 30%,#e0e3e6 58%,#cdd1d6 100%);
-    box-shadow:inset 0 0 0 .09em rgba(255,255,255,.8),inset 0 0 .5em .05em rgba(96,102,114,.28)}
-  .mac__top::after{content:"";position:absolute;left:42.5%;width:15%;bottom:0;height:.5em;border-radius:.6em .6em 0 0;background:linear-gradient(180deg,#9da2ab,#c9cdd3)}
-  .mac__hinge{position:absolute;left:9%;right:9%;top:0;height:1.05em;border-radius:0 0 .5em .5em;background:linear-gradient(180deg,#0e1014 0%,#2b2f37 45%,#6d727c 100%)}
-  .mac__keys{position:absolute;left:5.4%;right:5.4%;top:6.4%;height:53%;border-radius:.5em;box-shadow:0 0 0 .28em #c4c8ce,0 0 0 .34em rgba(255,255,255,.7),inset 0 0 0 9em #bfc3ca}
-  .mac__keys svg{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 .07em .03em rgba(20,24,30,.55))}
-  .mac__pad{position:absolute;left:30%;width:40%;top:63.5%;height:32.5%;border-radius:.9em;background:linear-gradient(102deg,#d8dbdf,#e7e9ec 45%,#d5d8dd);box-shadow:inset 0 0 0 .07em rgba(112,118,130,.62),inset 0 .14em .2em rgba(255,255,255,.65)}
-  /* 12/03 David：桌子去掉，只留电脑落在桌面上的影子——机身贴着桌面的深影、往右后方散开的软影、再外面一圈很淡的大影，让它看着还是放在桌上 */
-  .mac__shadow{position:absolute;inset:0;transform:translateZ(-1.19em);transform-style:preserve-3d}
-  .mac__shadow i{position:absolute;left:.6%;right:.6%;top:1%;bottom:.6%;border-radius:1.8em;background:rgba(40,26,10,.7);filter:blur(.45em)}
-  .mac__shadow em{position:absolute;left:-5%;right:-22%;top:-30%;bottom:-9%;border-radius:4em;background:rgba(74,50,20,.24);filter:blur(2.6em)}
-  .mac__shadow::before{content:"";position:absolute;left:-34%;right:-46%;top:-52%;bottom:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,84,40,.2),rgba(120,84,40,0));filter:blur(1.5em)}
+
+/* ---------- 告别微信与表格：之前 → 现在（12/21 David 给的 comparison-v2 稿） ----------
+   所有尺寸用 em，跟着 .cmp-grid 的字号一起缩放。一屏一节时字号按窗口高度算，整节刚好放进一屏，字不会被整体缩小到看不清。 */
+.cmp{--amber:#ee940e;--cl:#e6dacb;width:min(100%,1160px);margin:22px auto 0;container-type:inline-size;text-align:left;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;font-size:clamp(11.5px,calc(100cqi / 88),14px);line-height:1.4}
+@media (min-width:1024px) and (min-height:640px){.cmp-grid{font-size:clamp(11.5px,min(calc((100svh - 290px) / 42.5),calc(100cqi / 88)),15px)}}
+.cmp p,.cmp h3,.cmp table{margin:0}
+.cmp table{border-collapse:collapse;border-spacing:0}
+.cmp svg{display:block;flex:none}
+.cmp img{display:block;max-width:none}
+.cmp i{font-style:normal}
+
+.cmp-card{--sh:11.8em;min-width:0;padding:1em 1.35em 1.15em;border:1px solid var(--cl);border-radius:1.55em;background:#fffefcf7;box-shadow:0 9px 30px -19px #7342152b,0 2px 4px #9d6f3404;display:grid;grid-template-columns:minmax(0,1fr) 2.7em minmax(0,1fr);align-content:start}
+.cmp-card--main{--sh:16.4em;grid-column:1/-1;grid-template-columns:minmax(0,2fr) 3.8em minmax(0,3fr);padding:1.1em 1.6em 1.3em}
+.cmp-card h3{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.45em;margin:0 0 .6em;font-size:1.3em;font-weight:650;line-height:1.3;letter-spacing:.01em;color:var(--ink)}
+.cmp-card--main h3{font-size:1.42em;margin-bottom:.55em}
+.cmp-card h3 svg{width:1.15em;height:1.15em;color:var(--amber);stroke-width:2.05}
+.cmp-side{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.cmp-cap{display:flex;align-items:center;gap:.6em;margin-bottom:.5em;font-size:1.1em;line-height:1.45;color:#646a74}
+.cmp-card--main .cmp-cap{font-size:1.12em}
+.cmp-cap b{flex:none;font-size:.84em;font-weight:600;line-height:1.75;padding:0 .67em;border-radius:.45em;background:#efeeec;color:#60656c;letter-spacing:.03em}
+.cmp-cap--now{color:#262a34;font-weight:600}
+.cmp-cap--now b{background:#ffedce;color:#a34e04}
+.cmp-arrow{align-self:end;height:var(--sh);display:grid;place-items:center}
+.cmp-arrow span{display:grid;place-items:center;width:2em;aspect-ratio:1;border-radius:50%;background:#fff2db;color:#d68107}
+.cmp-arrow svg{width:1.05em;height:1.05em;transform:rotate(-90deg)}
+.cmp-card--main .cmp-arrow span{width:2.7em}
+.cmp-card--main .cmp-arrow svg{width:1.45em;height:1.45em}
+.cmp-scene{position:relative;height:var(--sh);border-radius:1em;overflow:hidden;display:grid;place-items:center}
+.cmp-old{background:linear-gradient(130deg,#f5f5f4,#efefee);color:#363b41}
+.cmp-old>*{filter:saturate(.76)}
+.cmp-new{background:linear-gradient(145deg,#fff6e4,#ffedcf);border:1px solid #fae9cc}
+
+/* 小画面里的通用件 */
+.cmp .ws{width:92%;height:90%;display:flex;flex-direction:column;padding:.7em .95em;background:#fff;border:1px solid #eae5dc;border-radius:.75em;box-shadow:0 4px 12px #84500c12,0 1px 3px #8c580e0a}
+.cmp .ph{display:flex;align-items:center;gap:.5em;font-weight:650}
+.cmp .face{width:2.1em;height:2.1em;border-radius:50%;background:#e9eaec;fill:#b3b7bd}
+.cmp .excel{position:relative;flex:none;display:inline-grid;place-items:center;width:1.3em;height:1.42em;border-radius:10%;background:conic-gradient(#22a76a 25%,#117843 25% 50%,#15683c 50% 75%,#209454 75%)}
+.cmp .excel b{position:relative;right:38%;display:grid;place-items:center;width:1.18em;height:1.25em;border-radius:12%;background:#137642;color:#fff;font:700 .9em/1 Arial,sans-serif;box-shadow:1px 1px 3px #0046234a}
+
+/* 计划反馈 · 之前：表格 + 微信视频 */
+.cmp .scattered{position:relative;width:100%;height:100%}
+.cmp .sheet{position:absolute;left:5%;top:17%;width:63%;overflow:hidden;border-radius:.55em;background:#fff;color:#404b45;transform:rotate(-5deg);box-shadow:0 4px 13px #162c2421}
+.cmp .sheet-name{display:flex;align-items:center;gap:.5em;padding:.55em .8em;font-weight:500}
+.cmp .sheet table{width:100%;text-align:center}
+.cmp .sheet td{border:1px solid #dce4df;padding:.34em 0}
+.cmp .sheet tr:first-child{background:#e2f1e9;color:#356c4e}
+.cmp .wechat-video{position:absolute;z-index:1;right:9%;top:7%;height:72%;aspect-ratio:.6;overflow:hidden;border:2px solid #fff;border-radius:.6em;background:#1b2534;color:#fff;transform:rotate(5deg);box-shadow:0 3px 7px #0002}
+.cmp .wechat-video img{width:100%;height:100%;object-fit:contain}
+.cmp .wechat-video svg{position:absolute;left:7%;bottom:5%;width:1.4em;height:1.4em;padding:.3em;border:1px solid #fff;border-radius:50%}
+.cmp .wechat-video time{position:absolute;right:6%;bottom:5%;padding:.05em .35em;border-radius:.25em;background:#1b2534;font-size:.82em}
+.cmp .question{position:absolute;z-index:2;right:4%;bottom:11%;padding:.45em .8em;border-radius:.5em;background:#a0ec74;color:#14330d;font-size:1.05em;transform:rotate(3deg);box-shadow:0 2px 6px #15340b12}
+.cmp .question::after{content:"";position:absolute;top:32%;right:-.25em;width:.65em;height:.65em;background:inherit;transform:rotate(45deg)}
+
+/* 计划反馈 · 现在：计划 + 视频 + 反馈同屏 */
+.cmp .rv{width:94%;height:93%;padding:0;overflow:hidden;display:grid;grid-template-rows:2.3em minmax(0,1fr);grid-template-columns:33% 29% 38%;font-size:.94em;line-height:1.35}
+.cmp .rv-top{grid-column:1/-1;display:flex;align-items:center;gap:.7em;padding:0 .9em;border-bottom:1px solid #e4e6e9;font-weight:600}
+.cmp .rv-logo{height:1.1em;width:auto}
+.cmp .rv-top small{padding:.1em .45em;border:1px solid #e3e5e9;border-radius:.4em;font-size:.92em;font-weight:500;color:#374151}
+.cmp .rv-top span{margin-left:auto;font-size:.9em;color:#147458}
+.cmp .rv-top b,.cmp .rv-reply b{padding:.18em .7em;border-radius:1em;background:#111827;color:#fff;font-size:.9em}
+.cmp .rv-plan,.cmp .rv-fb{display:flex;flex-direction:column;justify-content:space-between;gap:.35em;padding:.65em .75em;min-height:0}
+.cmp .rv-plan{background:#fafafa}
+.cmp .rv-plan-h{display:flex;justify-content:space-between;align-items:baseline}
+.cmp .rv-plan small{font-size:.9em;font-weight:500;color:#656c76}
+.cmp .rv-plan p{display:flex;justify-content:space-between;align-items:center;padding:.3em .6em;border-radius:.45em;background:#eff0f1;color:#48515f}
+.cmp .rv-plan .current-set{display:block;background:#fff2c5;color:#182130;box-shadow:inset 0 0 0 1px #222a35;line-height:1.5}
+.cmp .current-set strong{display:flex;justify-content:space-between}
+.cmp .current-set>span,.cmp .current-set>b{display:block}
+.cmp .current-set>b{color:#9c4700}
+.cmp .rv-player{display:grid;grid-template-rows:2.1em minmax(0,1fr) 1.5em 1.9em;place-items:center;min-height:0;background:#111827;color:#fff}
+.cmp .rv-player>b{font-size:.94em}
+.cmp .rv-player img{width:100%;height:100%;min-height:0;object-fit:contain;background:#1b2534}
+.cmp .rv-player time{display:flex;align-items:center;gap:.45em;font-size:.85em}
+.cmp .rv-player time::before{content:"";width:5.5em;height:2px;background:linear-gradient(90deg,#ffb332 50%,#7b828d 50%)}
+.cmp .rv-tools{display:flex;justify-content:space-around;align-items:center;width:100%;font-size:.88em}
+.cmp .rv-tools svg{width:.85em;height:.85em}
+.cmp .rv-tools b{padding:0 .4em;border-radius:.25em;background:#fff;color:#111827}
+.cmp .rv-tabs{display:flex;gap:.8em;border-bottom:1px solid #e8e9eb;color:#646b76}
+.cmp .rv-tabs b{padding-bottom:.3em;margin-bottom:-1px;border-bottom:2px solid;color:#151b25}
+.cmp .rv-queue{color:#606976;font-size:.93em}
+.cmp .rv-active{padding:.35em .6em;border:1.5px solid #171d29;border-radius:.5em;line-height:1.5}
+.cmp .rv-comment{padding:.4em .6em;border-radius:.5em;background:#f2f3f4;line-height:1.5}
+.cmp .rv-comment time{display:block;font-weight:650;color:#a85400}
+.cmp .rv-reply{display:flex;justify-content:space-between;align-items:center;padding-top:.45em;border-top:1px solid #e3e5e9;color:#656c76}
+
+/* 工作生活 · 之前：微信列表 */
+.cmp .chat{width:86%;padding:0 .9em;border-radius:.7em;background:#fff;transform:rotate(-3deg) translateY(.3em);box-shadow:0 4px 13px #23251d1c}
+.cmp .msg{display:flex;align-items:center;gap:.7em;height:3.25em}
+.cmp .contact{position:relative}
+.cmp .contact .face{border-radius:.45em}
+.cmp .contact span{position:absolute;top:-.4em;right:-.4em;width:1.45em;height:1.45em;border-radius:50%;background:#ea4642;color:#fff;font-size:.78em;line-height:1.5em;text-align:center}
+.cmp .msg-body{flex:1;height:100%;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center}
+.cmp .msg+.msg .msg-body{border-top:1px solid #eeeeef}
+.cmp .msg-body b{font-weight:600}
+.cmp .msg-body span{font-size:.86em;color:#868890}
+.cmp .msg-body p{grid-column:span 2;margin-top:.05em;font-size:.92em;color:#6f737a}
+
+/* 工作生活 · 现在：学员动态 */
+.cmp .inbox{padding:.6em .95em .2em}
+.cmp .inbox .ph{padding-bottom:.4em;border-bottom:1px solid #eee}
+.cmp .pending{margin-left:auto;font-size:.86em;font-weight:500;color:#aa5700}
+.cmp .athlete{flex:1;display:flex;align-items:center;gap:.6em}
+.cmp .athlete+.athlete{border-top:1px solid #eeeeef}
+.cmp .athlete .face{width:1.9em;height:1.9em}
+.cmp .athlete b{font-weight:600}
+.cmp .athlete p{font-size:.9em;line-height:1.25;color:#5f6670;white-space:nowrap}
+.cmp .athlete b{line-height:1.3}
+.cmp .athlete i{margin-inline:.3em}
+.cmp .status{margin-left:auto;display:inline-flex;align-items:center;gap:.2em;padding:.1em .5em;border-radius:.35em;background:#fff1d6;color:#a65200;font-size:.88em;font-weight:500;white-space:nowrap}
+.cmp .status.done{padding-right:0;background:none;color:#69747d}
+.cmp .status svg{width:1em;height:1em}
+
+/* 数据沉淀 · 之前：散落的文件 */
+.cmp .files{position:relative;width:100%;height:100%}
+.cmp .files>div{position:absolute;display:flex;align-items:center;gap:.45em;padding:.5em .8em;border-radius:.6em;background:#fff;white-space:nowrap;font-size:.92em;box-shadow:0 3px 11px #2c312a17,0 1px 2px #2c312a0a}
+.cmp .f-plan{top:9%;left:5%;transform:rotate(-5deg)}
+.cmp .f-rev{z-index:1;top:37%;right:4%;transform:rotate(3deg)}
+.cmp .f-clip{bottom:9%;left:5%;transform:rotate(-4deg)}
+.cmp .f-chat{bottom:8%;right:7%;transform:rotate(5deg)}
+.cmp .files svg{width:1.4em;height:1.4em;padding:.25em;border-radius:.3em;background:#547bbd;color:#fff}
+.cmp .f-chat svg{background:#28ad60;padding:.2em}
+
+/* 数据沉淀 · 现在：Total 趋势 */
+.cmp .history{justify-content:space-between}
+.cmp .history .ph span{margin-left:auto;display:inline-flex;align-items:center;gap:.2em;font-size:.84em;font-weight:500;color:#656d79}
+.cmp .history .ph svg{width:1em;height:1em}
+.cmp .plot{display:flex;gap:.5em;height:3.2em}
+.cmp .plot>div{display:flex;flex-direction:column;justify-content:space-between;font-size:.82em;line-height:1;color:#6e737b}
+.cmp .plot svg{flex:1;min-width:0;width:100%;height:100%;overflow:visible}
+.cmp .plot .grid{stroke:#e7e5df;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cmp .plot polyline{fill:none;stroke:#f6a117;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cmp .plot circle{fill:#fff;stroke:#f6a117;stroke-width:2.4;vector-effect:non-scaling-stroke}
+.cmp .history table{width:100%;text-align:center;font-size:.92em}
+.cmp .history th{padding:.18em 0;background:#f6f7f8;font-weight:500;color:#656d78}
+.cmp .history td{padding:.14em 0}
+.cmp .history tbody tr+tr{border-top:1px solid #f0f1f2}
+
+/* 画面窄（手机）时视频反馈只留关键几块 */
+@container (max-width:579px){
+  .cmp .rv{grid-template-columns:42% 27% 31%;grid-template-rows:2.3em minmax(0,1fr)}
+  .cmp .rv .rv-d{display:none}
+  .cmp .rv-plan p{white-space:nowrap;padding:.3em .45em;font-size:.92em}
+  .cmp .rv-player{grid-template-rows:2em minmax(0,1fr) 1.6em}
+  .cmp .rv-player time::before{width:2.2em}
+  .cmp .rv-fb{justify-content:flex-start;gap:.6em}
+}
+
+/* 平板、手机：一张卡一行，之前在上、现在在下 */
+@media (max-width:1023px){
+  .cmp{max-width:600px}
+  .cmp-grid{grid-template-columns:minmax(0,1fr);gap:16px;font-size:14px}
+  .cmp-card,.cmp-card--main{display:block;padding:1.2em 1.3em 1.35em}
+  .cmp-card{--sh:12.5em}
+  .cmp-card--main{--sh:18em}
+  .cmp-card--main .cmp-side:first-of-type .cmp-scene{height:14em}
+  .cmp .sheet{top:11%}
+  /* 卡片变宽后，小画面别被拉得太开 */
+  .cmp .chat{max-width:24em}
+  .cmp .ws:not(.rv){max-width:26em}
+  .cmp .files{max-width:30em}
+  .cmp-arrow{height:auto;margin:.7em 0}
+  .cmp-arrow svg,.cmp-card--main .cmp-arrow svg{transform:none}
+  .cmp-card--main .cmp-arrow span{width:2.2em}
+}
+@media (max-width:520px){
+  .cmp{margin-top:22px}
+  .cmp-grid{font-size:13px}
+  .cmp-card--main{--sh:15.5em}
+  .cmp-card--main .cmp-side:first-of-type .cmp-scene{height:13.5em}
+  .cmp .sheet{left:4%;top:9%;width:60%}
+  .cmp .wechat-video{right:6%;top:6%;height:64%}
+  .cmp .question{right:2%;bottom:5%;font-size:.95em}
 }
 
 /* 定价卡 */
@@ -281,7 +413,6 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
   .pts--row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .feat--app .aa{grid-row:2}
-  .shot--review .shot__win{left:24px;margin-left:0;border-radius:14px 0 0 14px}
   .tiers{gap:14px}
   .tier{padding:26px 20px 22px}
   .tier__price{font-size:48px}
@@ -308,7 +439,7 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
   .feat__grid,.feat--app .feat__grid{gap:28px}
   .feat--wide h2 span{display:block}
   .pts{font-size:15px;gap:10px}
-  .pts--row,.pts--two{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+  .pts--row{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
   .pts--row li{flex-direction:row;gap:10px;padding-top:0;border-top:0}
   .feat--wide .shot{margin-top:28px}
   .shot{border-radius:20px}
@@ -319,11 +450,6 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
   .shot__live{display:none}
   .feat--app .aa__stage{height:560px}
   .feat--app .aa__phone{height:540px}
-  /* 手机上通栏画面放不下三栏，只取右侧「待看视频 + 对这一组的反馈」一栏：裁图里它从 x=618、y=50 开始，按 0.89 显示 */
-  .shot--review{height:492px;margin-top:32px}
-  .shot--review .shot__win{left:16px;right:16px;top:16px;width:auto;margin-left:0;border-radius:10px 10px 0 0}
-  .shot--review .shot__win img{width:876.6px;max-width:none;margin:-44.5px 0 0 -550px}
-  .shot__clip{display:none}
   .under{flex-direction:column;gap:6px;margin-top:22px}
   .tiers{grid-template-columns:1fr;gap:26px}
   .phero h1{font-size:34px}
@@ -443,11 +569,9 @@ html.home.snap main>section.close{height:calc(100svh - var(--foot-h,150px))}
 html.home .feat--wide:has(.shot--plan){padding-bottom:0}
 html.home .feat--wide .shot{margin-top:28px}
 html.home .pts--row{margin-top:26px}
-/* 教练网页端那块屏幕、MacBook 的大小跟着窗口高度走，保证一屏放得下 */
+/* 教练网页端的屏幕大小跟着窗口高度走，保证一屏放得下 */
 html.home .shot--plan{padding-bottom:0}
 html.home .shot--plan .shot__win{width:min(84%,calc((100svh - 396px)*1.72))}
-html.home .mac{height:66em;font-size:clamp(6px,min(.8vw,calc((100svh - 366px)/66)),11.4px)}
-html.home .mac__scene{top:4em}
 html.home .feat--app .aa__stage{height:min(680px,calc(100svh - 150px))}
 }
 /* 每一节第一次滚进来：里面几块内容依次浮上来 */
@@ -462,7 +586,7 @@ html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
 .feat--app .aa-dot{width:48px;height:48px;margin:-24px 0 0 -24px}
 
 /* ===== 12/04 手机宽度：电脑工作台的画面一律换成整屏缩略静态图，摆法和电脑上一样（12/03 David 定：设计不变，只是变成缩略静态图）===== */
-.stage__thumb,.mac__screen img.shot__still{display:none}
+.stage__thumb{display:none}
 @media (min-width:768px){
   /* 两个舞台沿用手机的定稿计划图，等第一镜排好再交接。隐藏的 iframe 仍能测量取景。 */
   .stage:not(.is-ready) iframe,.shot--plan:not(.is-ready) .shot__live{visibility:hidden}
@@ -482,11 +606,6 @@ html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
   .shot--plan .shot__win{position:relative;left:auto;top:auto;width:89%;margin:0 auto;overflow:hidden;border-radius:10px;border:1.5px solid #fff;background:#fff;transform:rotateZ(-1.6deg) rotateX(24deg);transform-origin:50% 0;
     box-shadow:0 0 0 1px rgba(245,166,35,.6),0 0 22px rgba(245,166,35,.45),0 22px 44px -18px rgba(60,40,10,.35)}
   .shot--plan .shot__win img{display:block;width:100%;height:auto}
-  /* 卖点三：同一台 MacBook，按手机宽度缩小；屏幕里是整屏静态图（火柴人视频不播） */
-  .shot--review{height:auto;margin-top:8px}
-  .mac{font-size:clamp(3.8px,1.18vw,6.5px);height:68em}
-  .mac__scene{top:6em;margin-left:-28.5em}
-  .mac__screen img.shot__still{display:block}   /* 视频不播，放它的一帧；位置同 .shot__clip */
 }
 
 /* 12/04 David：首屏口号调大一档、颜色加深 */
