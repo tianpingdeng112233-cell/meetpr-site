@@ -142,3 +142,10 @@
 #### 最终验收
 
 沿用上次 Chromium Headless Shell 和工作树内的截图隔离方式，`python3 cn/build.py && node cn/check.mjs && node cn/check-home-load.mjs` 整链退出 0。9 页、77 份资源，首屏一圈 21,917 ms，卖点一完整回到导入入口。双宽无溢出、无脚本错误，协议 5/5、59 个站内链接与锚点、表单三态通过。加载检查九节均通过，首屏和卖点一 contentMs 为 815、768。无未完成项。
+
+## 上线（12/21，与 spec 004 一起）
+
+- David 定：与「告别微信与表格」对照卡一节（spec 004，#34）一起上线，上线前先走查两边合并后的版本。合并走查分支 `int/1221-004-recapture@43cf5fa`，冲突处理：这一节以 004 为准，本卡这一节的改动（两处 aria-label、`.shot__clip` 定位、feat-review 两张图）全部作废。David 在走查版上确认「定稿上线」。
+- #34 合入 master（`862f5bb`）后，把 master 合进本分支，解决结果取 `43cf5fa` 整棵树（逐文件核对无差异），重新构建后 `cn/dist` 无变化；`node cn/check.mjs`、`node cn/check-home-load.mjs` 均退出 0。#32 squash 合入 master，得到 `8a89fc3`，与 `43cf5fa` 的树完全一致。
+- 部署：`git archive origin/master:cn/dist` 解到服务器同级临时目录，83 个文件，`._*` 为 0，权限 644/755。两次改名：原站点根目录 → `/var/www/meetpr.bak-20261221b`，临时目录 → 站点根目录。回滚：把这两个目录名换回来。
+- 线上核对：首页哈希 `82eb2f78…` 与 master 产物一致；首页引用的 12 个资源，以及 app-doc、plan-doc、import-snap、track-snap 四份快照均返回 200；`/`、`/contact/`、`/support/`、`/privacy/`、`/terms/` 返回 200，不存在的路径返回 404；1440 宽线上首屏为新界面，控制台无报错。
