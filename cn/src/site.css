@@ -112,9 +112,8 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .feat--app .aa__steps{display:none}
 .shot--review{height:759px;margin-top:56px}                                                  /* 通栏这张整块放进舞台：985×780 按 0.86 显示，上下各留 44 */
 .shot--review .shot__win{left:50%;top:44px;width:847px;margin-left:-423.5px;border-radius:14px}
-/* 火柴人片段盖在播放器的画面位置上（位置由 tools/feat-shots.mjs 量出：左 224.5、上 48、宽 382.5、高 680，裁图 985×780） */
 /* 火柴人片段盖在整屏图的播放器画面上（tools/feat-shots.mjs feat-review-full 量出：左 679.5、上 148、宽 382.5、高 680，整屏 1440×900） */
-.shot__clip{position:absolute;left:47.19%;top:16.44%;width:26.56%;height:75.56%;object-fit:contain;background:#1b2534}
+.shot__clip,.mac__screen img.shot__still{position:absolute;left:calc(100% * 679.5 / 1440);top:calc(100% * 148 / 900);width:calc(100% * 382.5 / 1440);height:calc(100% * 680 / 900);object-fit:contain;background:#1b2534}
 /* 卖点三：一台放在桌上的 MacBook，从左前上方斜着看（12/03 David）。全部用 CSS 3D 搭：屏幕一块板、机身一块板加前沿和侧沿、底下一张桌面。
    尺寸全用 em，字号跟着视口走，整台机器等比缩放。屏幕里是整屏真实界面 16:10，火柴人视频照常播放 */
 .mac{display:none}
@@ -463,7 +462,7 @@ html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
 .feat--app .aa-dot{width:48px;height:48px;margin:-24px 0 0 -24px}
 
 /* ===== 12/04 手机宽度：电脑工作台的画面一律换成整屏缩略静态图，摆法和电脑上一样（12/03 David 定：设计不变，只是变成缩略静态图）===== */
-.stage__thumb,.shot__still{display:none}
+.stage__thumb,.mac__screen img.shot__still{display:none}
 @media (min-width:768px){
   /* 两个舞台沿用手机的定稿计划图，等第一镜排好再交接。隐藏的 iframe 仍能测量取景。 */
   .stage:not(.is-ready) iframe,.shot--plan:not(.is-ready) .shot__live{visibility:hidden}
@@ -487,7 +486,7 @@ html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
   .shot--review{height:auto;margin-top:8px}
   .mac{font-size:clamp(3.8px,1.18vw,6.5px);height:68em}
   .mac__scene{top:6em;margin-left:-28.5em}
-  .mac__screen img.shot__still{display:block;position:absolute;left:47.19%;top:16.44%;width:26.56%;height:75.56%;object-fit:contain;background:#1b2534}   /* 视频不播，放它的一帧；位置同 .shot__clip */
+  .mac__screen img.shot__still{display:block}   /* 视频不播，放它的一帧；位置同 .shot__clip */
 }
 
 /* 12/04 David：首屏口号调大一档、颜色加深 */
