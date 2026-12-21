@@ -1,0 +1,227 @@
+<!-- 2026-12-21 David「定稿上线」的首页「告别微信与表格」一节（specs/004-home-compare/SPEC.md 的参照物）。
+  第一段：cn/src/index.body.html 里这一节 <div class="wrap"> 内的全部内容（资源写法已按 build.py 的 {{asset:…}}）。
+  第二段：要并进 cn/src/site.css 的样式。开头两条 .eyebrow 是改全站原有规则（12px → 15px），不是新增。 -->
+
+<!-- ===== 第一段：markup ===== -->
+      <div class="sec__head">
+        <p class="eyebrow">一站式</p>
+        <h2>告别微信与表格</h2>
+        <p class="sec__lead">不必再为保住带教质量，给学员人数设上限。</p>
+      </div>
+      <div class="cmp">
+      <ul class="cmp-grid">
+      <li class="cmp-card cmp-card--main">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>计划反馈，一处完成</h3>
+        <div class="cmp-side"><p class="cmp-cap"><b>之前</b>Excel 与微信来回切换</p><div class="cmp-scene cmp-old" role="img" aria-label="之前：Excel 与微信来回切换，示例界面"><div class="scattered">
+          <div class="sheet"><div class="sheet-name"><span class="excel"><b>X</b></span>第 3 周训练计划.xlsx</div>
+            <table><tbody><tr><td>动作</td><td>组数</td><td>次数</td><td>重量</td></tr><tr><td>深蹲</td><td>4</td><td>5</td><td>120</td></tr><tr><td>卧推</td><td>3</td><td>6</td><td>80</td></tr><tr><td>硬拉</td><td>3</td><td>3</td><td>150</td></tr></tbody></table></div>
+          <div class="wechat-video"><img src="{{asset:img/frontsquat-still.jpg}}" alt=""><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><time datetime="PT12S">0:12</time></div>
+          <div class="question">这是第几组？</div>
+        </div></div></div><div class="cmp-arrow" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></div><div class="cmp-side"><p class="cmp-cap cmp-cap--now"><b>现在</b>计划、视频、反馈同屏</p><div class="cmp-scene cmp-new" role="img" aria-label="现在：计划、视频、反馈同屏，MeetPR 示例界面"><div class="ws rv">
+          <div class="rv-top"><img class="rv-logo" src="{{asset:img/wordmark.svg}}" alt="MeetPR">学员B · 第 7 周<small class="rv-d">学员进度 26/48 · W7D3</small><span>已发布</span><b class="rv-d">更新计划</b></div>
+          <div class="rv-plan">
+            <div class="rv-plan-h"><b>训练计划</b><small class="rv-d">D3 · 11/26</small></div>
+            <p>传统硬拉 <span>3 × 3</span></p>
+            <p class="current-set"><strong>前蹲 <small class="rv-d">3 × 5 @8</small></strong><span class="rv-d">第 1 组　127.5 kg × 5</span><b><span class="rv-d">第 2 组　</span>130 kg × 5</b><span class="rv-d">第 3 组　127.5 kg × 5</span></p>
+            <p>高位下拉 <span>4 × 10</span></p>
+          </div>
+          <div class="rv-player"><b><span class="rv-d">前蹲 · </span>第 2 组</b><img src="{{asset:img/frontsquat-still.jpg}}" alt=""><time datetime="PT12S">0:12</time><div class="rv-tools rv-d"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>0.5×</span><b>1×</b><span>打点</span></div></div>
+          <div class="rv-fb">
+            <div class="rv-tabs"><b>教练反馈</b><span class="rv-d">历史</span></div>
+            <div class="rv-d rv-active"><b>前蹲 · 第 2 组</b><br>130 kg × 5</div>
+            <div class="rv-comment"><time datetime="PT6S">0:06</time>肘再抬高一点，下组保持这个重量</div>
+            <div class="rv-d rv-reply">写下反馈…<b>发送</b></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="cmp-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>工作生活，互不打扰</h3>
+        <div class="cmp-side"><p class="cmp-cap"><b>之前</b>学员消息混在亲友微信里</p><div class="cmp-scene cmp-old" role="img" aria-label="之前：学员消息混在亲友微信里，示例界面"><div class="chat"><div class="msg"><div class="contact"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg><span>1</span></div><div class="msg-body"><b>家人</b><span>18:32</span><p>晚上回家吃饭吗？</p></div></div><div class="msg"><div class="contact"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg><span>3</span></div><div class="msg-body"><b>学员</b><span>18:30</span><p>教练，帮我看下这组</p></div></div><div class="msg"><div class="contact"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg></div><div class="msg-body"><b>朋友</b><span>18:26</span><p>周末一起去爬山吧</p></div></div></div></div></div><div class="cmp-arrow" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></div><div class="cmp-side"><p class="cmp-cap cmp-cap--now"><b>现在</b>带训沟通集中在工作台</p><div class="cmp-scene cmp-new" role="img" aria-label="现在：带训沟通集中在工作台，MeetPR 示例界面"><div class="ws inbox"><div class="ph">学员动态 <span class="pending">待反馈 2</span></div><div class="athlete"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg><div><b>学员A</b><p>深蹲<i>·</i>120 kg × 5</p></div><span class="status">待反馈</span></div><div class="athlete"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg><div><b>学员B</b><p>卧推<i>·</i>50 kg × 6</p></div><span class="status">待反馈</span></div><div class="athlete"><svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7.5"/><path d="M5 39c0-9 6.5-15 15-15s15 6 15 15v1H5Z"/></svg><div><b>学员C</b><p>硬拉<i>·</i>160 kg × 3</p></div><span class="status done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg> 已反馈</span></div></div></div></div>
+      </li>
+      <li class="cmp-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>数据沉淀，筑成护城河</h3>
+        <div class="cmp-side"><p class="cmp-cap"><b>之前</b>数据散落在各个表格</p><div class="cmp-scene cmp-old" role="img" aria-label="之前：数据散落在各个表格，示例界面"><div class="files"><div class="f-plan"><span class="excel"><b>X</b></span>第 3 周训练计划.xlsx</div><div class="f-rev"><span class="excel"><b>X</b></span>第 3 周训练计划_新版.xlsx</div><div class="f-clip"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>前蹲_第2组.mp4</div><div class="f-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg>微信记录</div></div></div></div><div class="cmp-arrow" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></div><div class="cmp-side"><p class="cmp-cap cmp-cap--now"><b>现在</b>每一组训练都留存可查</p><div class="cmp-scene cmp-new" role="img" aria-label="现在：每一组训练都留存可查，MeetPR 示例界面"><div class="ws history">
+          <div class="ph">Total 趋势（kg）<span>近 7 周 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+          <div class="plot"><div><span>460</span><span>440</span><span>420</span></div>
+            <svg viewBox="0 0 268 76" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cmp-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffb324" stop-opacity=".34"/><stop offset="1" stop-color="#ffb324" stop-opacity=".025"/></linearGradient></defs>
+              <path class="grid" d="M0 9H268M0 37H268M0 65H268"/><polygon points="6,76 6.0,65 48.7,51 91.3,58 134.0,30 176.7,37 219.3,23 262.0,9 262,76" fill="url(#cmp-fill)"/><polyline points="6.0,65 48.7,51 91.3,58 134.0,30 176.7,37 219.3,23 262.0,9"/><circle cx="6.0" cy="65" r="3.2"/><circle cx="48.7" cy="51" r="3.2"/><circle cx="91.3" cy="58" r="3.2"/><circle cx="134.0" cy="30" r="3.2"/><circle cx="176.7" cy="37" r="3.2"/><circle cx="219.3" cy="23" r="3.2"/><circle cx="262.0" cy="9" r="4.6"/></svg></div>
+          <table><thead><tr><th>日期</th><th>深蹲</th><th>卧推</th><th>硬拉</th><th>Total</th></tr></thead>
+            <tbody><tr><td>06/18</td><td>160</td><td>105</td><td>195</td><td><b>460</b></td></tr><tr><td>06/11</td><td>160</td><td>100</td><td>190</td><td><b>450</b></td></tr></tbody></table>
+        </div></div></div>
+      </li>
+      </ul>
+      </div>
+
+<!-- ===== 第二段：CSS ===== -->
+/* 12/21 David 嫌小标签太小：全站 12px → 15px */
+.eyebrow{font-size:15px;letter-spacing:.16em}
+@media (max-width:767px){.eyebrow{font-size:14px}}
+
+/* ---------- 告别微信与表格：之前 → 现在（12/21 David 给的 comparison-v2 稿） ----------
+   所有尺寸用 em，跟着 .cmp-grid 的字号一起缩放。一屏一节时字号按窗口高度算，整节刚好放进一屏，字不会被整体缩小到看不清。 */
+.cmp{--amber:#ee940e;--cl:#e6dacb;width:min(100%,1160px);margin:22px auto 0;container-type:inline-size;text-align:left;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;font-size:clamp(11.5px,calc(100cqi / 88),14px);line-height:1.4}
+@media (min-width:1024px) and (min-height:640px){.cmp-grid{font-size:clamp(11.5px,min(calc((100svh - 290px) / 42.5),calc(100cqi / 88)),15px)}}
+.cmp p,.cmp h3,.cmp table{margin:0}
+.cmp table{border-collapse:collapse;border-spacing:0}
+.cmp svg{display:block;flex:none}
+.cmp img{display:block;max-width:none}
+.cmp i{font-style:normal}
+
+.cmp-card{--sh:11.8em;min-width:0;padding:1em 1.35em 1.15em;border:1px solid var(--cl);border-radius:1.55em;background:#fffefcf7;box-shadow:0 9px 30px -19px #7342152b,0 2px 4px #9d6f3404;display:grid;grid-template-columns:minmax(0,1fr) 2.7em minmax(0,1fr);align-content:start}
+.cmp-card--main{--sh:16.4em;grid-column:1/-1;grid-template-columns:minmax(0,2fr) 3.8em minmax(0,3fr);padding:1.1em 1.6em 1.3em}
+.cmp-card h3{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.45em;margin:0 0 .6em;font-size:1.3em;font-weight:650;line-height:1.3;letter-spacing:.01em;color:var(--ink)}
+.cmp-card--main h3{font-size:1.42em;margin-bottom:.55em}
+.cmp-card h3 svg{width:1.15em;height:1.15em;color:var(--amber);stroke-width:2.05}
+.cmp-side{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.cmp-cap{display:flex;align-items:center;gap:.6em;margin-bottom:.5em;font-size:1.1em;line-height:1.45;color:#646a74}
+.cmp-card--main .cmp-cap{font-size:1.12em}
+.cmp-cap b{flex:none;font-size:.84em;font-weight:600;line-height:1.75;padding:0 .67em;border-radius:.45em;background:#efeeec;color:#60656c;letter-spacing:.03em}
+.cmp-cap--now{color:#262a34;font-weight:600}
+.cmp-cap--now b{background:#ffedce;color:#a34e04}
+.cmp-arrow{align-self:end;height:var(--sh);display:grid;place-items:center}
+.cmp-arrow span{display:grid;place-items:center;width:2em;aspect-ratio:1;border-radius:50%;background:#fff2db;color:#d68107}
+.cmp-arrow svg{width:1.05em;height:1.05em;transform:rotate(-90deg)}
+.cmp-card--main .cmp-arrow span{width:2.7em}
+.cmp-card--main .cmp-arrow svg{width:1.45em;height:1.45em}
+.cmp-scene{position:relative;height:var(--sh);border-radius:1em;overflow:hidden;display:grid;place-items:center}
+.cmp-old{background:linear-gradient(130deg,#f5f5f4,#efefee);color:#363b41}
+.cmp-old>*{filter:saturate(.76)}
+.cmp-new{background:linear-gradient(145deg,#fff6e4,#ffedcf);border:1px solid #fae9cc}
+
+/* 小画面里的通用件 */
+.cmp .ws{width:92%;height:90%;display:flex;flex-direction:column;padding:.7em .95em;background:#fff;border:1px solid #eae5dc;border-radius:.75em;box-shadow:0 4px 12px #84500c12,0 1px 3px #8c580e0a}
+.cmp .ph{display:flex;align-items:center;gap:.5em;font-weight:650}
+.cmp .face{width:2.1em;height:2.1em;border-radius:50%;background:#e9eaec;fill:#b3b7bd}
+.cmp .excel{position:relative;flex:none;display:inline-grid;place-items:center;width:1.3em;height:1.42em;border-radius:10%;background:conic-gradient(#22a76a 25%,#117843 25% 50%,#15683c 50% 75%,#209454 75%)}
+.cmp .excel b{position:relative;right:38%;display:grid;place-items:center;width:1.18em;height:1.25em;border-radius:12%;background:#137642;color:#fff;font:700 .9em/1 Arial,sans-serif;box-shadow:1px 1px 3px #0046234a}
+
+/* 计划反馈 · 之前：表格 + 微信视频 */
+.cmp .scattered{position:relative;width:100%;height:100%}
+.cmp .sheet{position:absolute;left:5%;top:17%;width:63%;overflow:hidden;border-radius:.55em;background:#fff;color:#404b45;transform:rotate(-5deg);box-shadow:0 4px 13px #162c2421}
+.cmp .sheet-name{display:flex;align-items:center;gap:.5em;padding:.55em .8em;font-weight:500}
+.cmp .sheet table{width:100%;text-align:center}
+.cmp .sheet td{border:1px solid #dce4df;padding:.34em 0}
+.cmp .sheet tr:first-child{background:#e2f1e9;color:#356c4e}
+.cmp .wechat-video{position:absolute;z-index:1;right:9%;top:7%;height:72%;aspect-ratio:.6;overflow:hidden;border:2px solid #fff;border-radius:.6em;background:#1b2534;color:#fff;transform:rotate(5deg);box-shadow:0 3px 7px #0002}
+.cmp .wechat-video img{width:100%;height:100%;object-fit:contain}
+.cmp .wechat-video svg{position:absolute;left:7%;bottom:5%;width:1.4em;height:1.4em;padding:.3em;border:1px solid #fff;border-radius:50%}
+.cmp .wechat-video time{position:absolute;right:6%;bottom:5%;padding:.05em .35em;border-radius:.25em;background:#1b2534;font-size:.82em}
+.cmp .question{position:absolute;z-index:2;right:4%;bottom:11%;padding:.45em .8em;border-radius:.5em;background:#a0ec74;color:#14330d;font-size:1.05em;transform:rotate(3deg);box-shadow:0 2px 6px #15340b12}
+.cmp .question::after{content:"";position:absolute;top:32%;right:-.25em;width:.65em;height:.65em;background:inherit;transform:rotate(45deg)}
+
+/* 计划反馈 · 现在：计划 + 视频 + 反馈同屏 */
+.cmp .rv{width:94%;height:93%;padding:0;overflow:hidden;display:grid;grid-template-rows:2.3em minmax(0,1fr);grid-template-columns:33% 29% 38%;font-size:.94em;line-height:1.35}
+.cmp .rv-top{grid-column:1/-1;display:flex;align-items:center;gap:.7em;padding:0 .9em;border-bottom:1px solid #e4e6e9;font-weight:600}
+.cmp .rv-logo{height:1.1em;width:auto}
+.cmp .rv-top small{padding:.1em .45em;border:1px solid #e3e5e9;border-radius:.4em;font-size:.92em;font-weight:500;color:#374151}
+.cmp .rv-top span{margin-left:auto;font-size:.9em;color:#147458}
+.cmp .rv-top b,.cmp .rv-reply b{padding:.18em .7em;border-radius:1em;background:#111827;color:#fff;font-size:.9em}
+.cmp .rv-plan,.cmp .rv-fb{display:flex;flex-direction:column;justify-content:space-between;gap:.35em;padding:.65em .75em;min-height:0}
+.cmp .rv-plan{background:#fafafa}
+.cmp .rv-plan-h{display:flex;justify-content:space-between;align-items:baseline}
+.cmp .rv-plan small{font-size:.9em;font-weight:500;color:#656c76}
+.cmp .rv-plan p{display:flex;justify-content:space-between;align-items:center;padding:.3em .6em;border-radius:.45em;background:#eff0f1;color:#48515f}
+.cmp .rv-plan .current-set{display:block;background:#fff2c5;color:#182130;box-shadow:inset 0 0 0 1px #222a35;line-height:1.5}
+.cmp .current-set strong{display:flex;justify-content:space-between}
+.cmp .current-set>span,.cmp .current-set>b{display:block}
+.cmp .current-set>b{color:#9c4700}
+.cmp .rv-player{display:grid;grid-template-rows:2.1em minmax(0,1fr) 1.5em 1.9em;place-items:center;min-height:0;background:#111827;color:#fff}
+.cmp .rv-player>b{font-size:.94em}
+.cmp .rv-player img{width:100%;height:100%;min-height:0;object-fit:contain;background:#1b2534}
+.cmp .rv-player time{display:flex;align-items:center;gap:.45em;font-size:.85em}
+.cmp .rv-player time::before{content:"";width:5.5em;height:2px;background:linear-gradient(90deg,#ffb332 50%,#7b828d 50%)}
+.cmp .rv-tools{display:flex;justify-content:space-around;align-items:center;width:100%;font-size:.88em}
+.cmp .rv-tools svg{width:.85em;height:.85em}
+.cmp .rv-tools b{padding:0 .4em;border-radius:.25em;background:#fff;color:#111827}
+.cmp .rv-tabs{display:flex;gap:.8em;border-bottom:1px solid #e8e9eb;color:#646b76}
+.cmp .rv-tabs b{padding-bottom:.3em;margin-bottom:-1px;border-bottom:2px solid;color:#151b25}
+.cmp .rv-queue{color:#606976;font-size:.93em}
+.cmp .rv-active{padding:.35em .6em;border:1.5px solid #171d29;border-radius:.5em;line-height:1.5}
+.cmp .rv-comment{padding:.4em .6em;border-radius:.5em;background:#f2f3f4;line-height:1.5}
+.cmp .rv-comment time{display:block;font-weight:650;color:#a85400}
+.cmp .rv-reply{display:flex;justify-content:space-between;align-items:center;padding-top:.45em;border-top:1px solid #e3e5e9;color:#656c76}
+
+/* 工作生活 · 之前：微信列表 */
+.cmp .chat{width:86%;padding:0 .9em;border-radius:.7em;background:#fff;transform:rotate(-3deg) translateY(.3em);box-shadow:0 4px 13px #23251d1c}
+.cmp .msg{display:flex;align-items:center;gap:.7em;height:3.25em}
+.cmp .contact{position:relative}
+.cmp .contact .face{border-radius:.45em}
+.cmp .contact span{position:absolute;top:-.4em;right:-.4em;width:1.45em;height:1.45em;border-radius:50%;background:#ea4642;color:#fff;font-size:.78em;line-height:1.5em;text-align:center}
+.cmp .msg-body{flex:1;height:100%;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center}
+.cmp .msg+.msg .msg-body{border-top:1px solid #eeeeef}
+.cmp .msg-body b{font-weight:600}
+.cmp .msg-body span{font-size:.86em;color:#868890}
+.cmp .msg-body p{grid-column:span 2;margin-top:.05em;font-size:.92em;color:#6f737a}
+
+/* 工作生活 · 现在：学员动态 */
+.cmp .inbox{padding:.6em .95em .2em}
+.cmp .inbox .ph{padding-bottom:.4em;border-bottom:1px solid #eee}
+.cmp .pending{margin-left:auto;font-size:.86em;font-weight:500;color:#aa5700}
+.cmp .athlete{flex:1;display:flex;align-items:center;gap:.6em}
+.cmp .athlete+.athlete{border-top:1px solid #eeeeef}
+.cmp .athlete .face{width:1.9em;height:1.9em}
+.cmp .athlete b{font-weight:600}
+.cmp .athlete p{font-size:.9em;line-height:1.25;color:#5f6670;white-space:nowrap}
+.cmp .athlete b{line-height:1.3}
+.cmp .athlete i{margin-inline:.3em}
+.cmp .status{margin-left:auto;display:inline-flex;align-items:center;gap:.2em;padding:.1em .5em;border-radius:.35em;background:#fff1d6;color:#a65200;font-size:.88em;font-weight:500;white-space:nowrap}
+.cmp .status.done{padding-right:0;background:none;color:#69747d}
+.cmp .status svg{width:1em;height:1em}
+
+/* 数据沉淀 · 之前：散落的文件 */
+.cmp .files{position:relative;width:100%;height:100%}
+.cmp .files>div{position:absolute;display:flex;align-items:center;gap:.45em;padding:.5em .8em;border-radius:.6em;background:#fff;white-space:nowrap;font-size:.92em;box-shadow:0 3px 11px #2c312a17,0 1px 2px #2c312a0a}
+.cmp .f-plan{top:9%;left:5%;transform:rotate(-5deg)}
+.cmp .f-rev{z-index:1;top:37%;right:4%;transform:rotate(3deg)}
+.cmp .f-clip{bottom:9%;left:5%;transform:rotate(-4deg)}
+.cmp .f-chat{bottom:8%;right:7%;transform:rotate(5deg)}
+.cmp .files svg{width:1.4em;height:1.4em;padding:.25em;border-radius:.3em;background:#547bbd;color:#fff}
+.cmp .f-chat svg{background:#28ad60;padding:.2em}
+
+/* 数据沉淀 · 现在：Total 趋势 */
+.cmp .history{justify-content:space-between}
+.cmp .history .ph span{margin-left:auto;display:inline-flex;align-items:center;gap:.2em;font-size:.84em;font-weight:500;color:#656d79}
+.cmp .history .ph svg{width:1em;height:1em}
+.cmp .plot{display:flex;gap:.5em;height:3.2em}
+.cmp .plot>div{display:flex;flex-direction:column;justify-content:space-between;font-size:.82em;line-height:1;color:#6e737b}
+.cmp .plot svg{flex:1;min-width:0;width:100%;height:100%;overflow:visible}
+.cmp .plot .grid{stroke:#e7e5df;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cmp .plot polyline{fill:none;stroke:#f6a117;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cmp .plot circle{fill:#fff;stroke:#f6a117;stroke-width:2.4;vector-effect:non-scaling-stroke}
+.cmp .history table{width:100%;text-align:center;font-size:.92em}
+.cmp .history th{padding:.18em 0;background:#f6f7f8;font-weight:500;color:#656d78}
+.cmp .history td{padding:.14em 0}
+.cmp .history tbody tr+tr{border-top:1px solid #f0f1f2}
+
+/* 画面窄（手机）时视频反馈只留关键几块 */
+@container (max-width:430px){
+  .cmp .rv{grid-template-columns:42% 27% 31%;grid-template-rows:2.3em minmax(0,1fr)}
+  .cmp .rv .rv-d{display:none}
+  .cmp .rv-player{grid-template-rows:2em minmax(0,1fr) 1.6em}
+  .cmp .rv-fb{justify-content:flex-start;gap:.6em}
+}
+
+/* 平板、手机：一张卡一行，之前在上、现在在下 */
+@media (max-width:1023px){
+  .cmp{max-width:600px}
+  .cmp-grid{grid-template-columns:minmax(0,1fr);gap:16px;font-size:14px}
+  .cmp-card,.cmp-card--main{display:block;padding:1.2em 1.3em 1.35em}
+  .cmp-card{--sh:12.5em}
+  .cmp-card--main{--sh:18em}
+  .cmp-card--main .cmp-side:first-of-type .cmp-scene{height:14em}
+  .cmp .sheet{top:11%}
+  /* 卡片变宽后，小画面别被拉得太开 */
+  .cmp .chat{max-width:24em}
+  .cmp .ws:not(.rv){max-width:26em}
+  .cmp .files{max-width:30em}
+  .cmp-arrow{height:auto;margin:.7em 0}
+  .cmp-arrow svg,.cmp-card--main .cmp-arrow svg{transform:none}
+  .cmp-card--main .cmp-arrow span{width:2.2em}
+}
+@media (max-width:520px){
+  .cmp{margin-top:22px}
+  .cmp-grid{font-size:13px}
+  .cmp-card--main{--sh:15.5em}
+  .cmp-card--main .cmp-side:first-of-type .cmp-scene{height:13.5em}
+}
