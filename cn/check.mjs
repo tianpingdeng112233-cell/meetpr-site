@@ -252,7 +252,9 @@ async function checkHome(page, width) {
   await capture(page, 'home', width);
   if (desktop) {
     await page.waitForFunction(() => window.__loopMs > 0, null, { timeout: 35000 });
-    console.log('首屏完整循环', await page.evaluate(() => window.__loopMs), 'ms');
+    const loopMs = await page.evaluate(() => window.__loopMs);
+    assert(loopMs <= 30000, '首屏循环超时 ' + loopMs + ' ms');
+    console.log('首屏完整循环', loopMs, 'ms');
   }
   const sections = page.locator('main > section');
   const names = ['plan', 'app', 'review', 'pricing', 'steps', 'trial-vs-vip', 'faq', 'close'];
@@ -260,8 +262,26 @@ async function checkHome(page, width) {
   for (const [i, name] of names.entries()) {
     await sections.nth(i).evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
     if (name === 'plan') {
-      if (desktop) await page.frameLocator('.shot__live iframe').locator('#L-im.on [data-im="b"] .import-dialog').waitFor({ state: 'visible' });
-      else assert(await page.locator('.shot--plan img').isVisible());
+      if (desktop) {
+        const plan = page.frameLocator('.shot__live iframe');
+        const entry = plan.locator('.block-plan-menu .plan-menu-new');
+        const editor = plan.locator('#L-e3.pa-on .block-edit-head');
+        const action = plan.locator('#L-g5.pa-on .block-primary');
+        // 每一步只等本轮，避免错序后等到下一轮也能通过。
+        const step = { timeout: 8000 };
+        await entry.or(editor).waitFor(step);
+        assert(await entry.isVisible(), '卖点一应先打开周期菜单，再进入单日浮卡');
+        assert.deepEqual(await plan.locator('.plan-menu-row small').allTextContents(),
+          ['11-02 · 已发布', '11-30 · 已发布 · 学员正在练']);
+        assert.equal(await action.textContent(step), '更新计划', '菜单与顶栏应同时显示当前周期已发布');
+        await plan.locator('#L-im.on [data-im="b"] .import-dialog').waitFor(step);
+        await editor.waitFor(step);
+        await action.filter({ hasText: /^发布给学员$/ }).waitFor(step);
+        await action.filter({ hasText: /^更新计划$/ }).waitFor(step);
+        await plan.locator('#L-tr.pa-on .tracking-bar-chart').first().waitFor(step);
+        await entry.waitFor(step);
+        console.log('教练网页端完整循环，导入 → 单日浮卡 → 已发布 → 追踪 → 导入入口');
+      } else assert(await page.locator('.shot--plan img').isVisible());
     }
     if (name === 'app') {
       await page.locator('.aa__poster').waitFor({ state: 'hidden' });
@@ -296,7 +316,7 @@ for (const { width, height, fitOnly } of [
   try {
     const page = await browser.newPage({ viewport: { width, height }, locale: 'zh-CN' });
     const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
+    page.on('pageerror', e => { console.error(e); errors.push(e.message); });
     await page.route('**/*', route => serve(route, errors));
     if (fitOnly) {
       await page.goto(origin);
