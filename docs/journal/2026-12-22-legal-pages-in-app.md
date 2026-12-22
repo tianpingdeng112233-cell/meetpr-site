@@ -91,3 +91,9 @@ David 本次指定仅在帮助中心公示协议中已有的邮箱，更新 site
 - 目视核对 [普通模式手机截图](evidence/2026-12-22-legal-pages-in-app/support-web-390.png) 和 [App 内模式手机截图](evidence/2026-12-22-legal-pages-in-app/support-app-390.png) 及对应桌面画面。两种模式在 390×844 和 1440×900 均为单行，文案宽约 330/358 px、369/772 px，横向溢出为 0。邮箱通过 Playwright 点击可操作性检查，聚焦后按 Tab 进入「称呼」。两档下 `/contact/` 有无 `?from=app` 均保留表单，无邮箱链接。
 - 本机 Chromium Headless Shell 1217，`CHROME_SINGLE_PROCESS=1`，沿用上文硬链接方式隔离自动截图。`node cn/check.mjs` 全量退出 0。首页动画、9 页两档、5 份协议、59 个站内页面和锚点、表单三态及两档 App 内递归检查通过。`node --check cn/check.mjs` 和 `git diff --check` 通过，Impeccable 扫描返回 `[]`。仅验证浏览器页面，未在真机唤起邮件客户端或发送邮件。
 - 独立只读审查 **Standards** 无违规。审查建议集中管理间距，考虑到共享样式表改动会连带改变其他产物，保留局部下边距。**Spec** 无缺项。原工作树和分支保留，未提交、推送或部署。
+
+## 上线记录 · 2026-12-22
+
+- David 放行后合并 #36（`origin/master` = `8354ee3`），当天部署到 meetpr.cn。部署前线上 83 个文件与旧主干逐字节一致；新版 85 个文件，服务器上逐个校验通过，`._*` 为 0。
+- 替换方式：`git archive origin/master:cn/dist` 解到同级临时目录，再两次改名。原站点整份留在 `/var/www/meetpr.bak-20261222`，回滚就是把两个目录名换回来。
+- 线上核对：八页 200，不存在的路径 404，www 跳转正常。`?from=app` 下六页都没有导航，外链只剩邮箱和备案查询；普通打开时导航与定价链接照旧。`#injury-consent` 在平滑滚动结束后停在距顶 74 像素处，与普通打开一致。
