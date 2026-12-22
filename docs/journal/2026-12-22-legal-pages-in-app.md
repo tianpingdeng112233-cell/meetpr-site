@@ -97,3 +97,8 @@ David 本次指定仅在帮助中心公示协议中已有的邮箱，更新 site
 - David 放行后合并 #36（`origin/master` = `8354ee3`），当天部署到 meetpr.cn。部署前线上 83 个文件与旧主干逐字节一致；新版 85 个文件，服务器上逐个校验通过，`._*` 为 0。
 - 替换方式：`git archive origin/master:cn/dist` 解到同级临时目录，再两次改名。原站点整份留在 `/var/www/meetpr.bak-20261222`，回滚就是把两个目录名换回来。
 - 线上核对：八页 200，不存在的路径 404，www 跳转正常。`?from=app` 下六页都没有导航，外链只剩邮箱和备案查询；普通打开时导航与定价链接照旧。`#injury-consent` 在平滑滚动结束后停在距顶 74 像素处，与普通打开一致。
+
+## 隐私政策：两端都能撤回同意（2026-12-22）
+
+- [#38](https://github.com/tianpingdeng112233-cell/meetpr-site/pull/38) 合并为 `803b5f21`。第 9 节「Android 应用还可以……撤回」改为「你还可以……撤回」，因为 iOS 1.0 (52) 补上了同样的入口。最近修订日期改为 2026-12-22，版本仍是 v2.4，用户不需要重新同意。
+- 当天部署到 meetpr.cn，只替换 `privacy/index.html` 一个文件，替换前后哈希均已核对。旧文件备份在服务器 `/var/www/meetpr.bak-20261222-privacy/index.html`，回滚时拷回原处即可。
