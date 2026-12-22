@@ -98,7 +98,7 @@ async function serve(route, errors) {
     errors.push('意外的外站请求 ' + url.origin + url.pathname);
     return route.abort();
   }
-  const key = url.pathname.replace(/\/$/, '') || '/';
+  const key = url.pathname.replace(/\/(?:index\.html)?$/, '') || '/';
   const file = files.get(key) || files.get('/404.html');
   let body = await readFile(file), status = files.has(key) ? 200 : 404;
   const headers = { 'content-type': types[path.extname(file)] };
@@ -116,6 +116,13 @@ async function serve(route, errors) {
 }
 
 async function checkLinks(page, links) {
+  assert(await page.locator('.nav').isVisible(), page.url() + ' 官网主导航不可见');
+  assert.deepEqual(await page.locator('.nav a, .foot a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))), [
+    '/', '/#features', '/#pricing', '/#faq', '/contact/',
+    'https://app.meetpr.cn/coach/login', 'https://app.meetpr.cn/coach/register',
+    '/#pricing', 'https://app.meetpr.cn/coach/login', '/privacy/', '/terms/', '/contact/', '/support/',
+    'https://beian.miit.gov.cn/'
+  ]);
   const help = page.getByRole('contentinfo').getByRole('link', { name: '帮助中心', exact: true });
   assert(await help.isVisible(), page.url() + ' 页脚缺少帮助中心');
   assert.equal(await help.getAttribute('href'), '/support/');
@@ -125,6 +132,7 @@ async function checkLinks(page, links) {
     if (['登录', '教练登录'].includes(label)) assert.equal(href, 'https://app.meetpr.cn/coach/login');
     if (label === '浙ICP备2026105140号-1') assert.equal(href, 'https://beian.miit.gov.cn/');
     const url = new URL(href);
+    assert(!url.searchParams.has('from'), page.url() + ' 官网链接误带来源参数 ' + href);
     if (url.origin !== origin) continue;
     const key = directoryPages.find(dir => dir + '/' === url.pathname) ?? url.pathname;
     const file = files.get(key);
@@ -149,8 +157,10 @@ async function checkSupport(page) {
     '怎么导出或删除我的数据？', '设置 → 导出训练数据；注销账号会删除账号和全部数据。'
   ]);
   const section = main.locator('section').filter({ has: page.getByRole('heading', { name: '联系我们' }) });
+  const email = section.getByRole('link', { name: 'privacy@meetpr.cn', exact: true });
+  assert(await email.isVisible() && await email.getAttribute('href') === 'mailto:privacy@meetpr.cn',
+    page.url() + ' 联系邮箱不可见或 mailto 链接错误');
   assert(await section.locator('form').isVisible(), '/support/ 联系我们缺少表单');
-  assert.doesNotMatch(await page.content(), /@meetpr\.cn/i);
 }
 
 async function checkLegal(page, url) {
@@ -165,6 +175,59 @@ async function checkLegal(page, url) {
     return sameHeader && source.textContent.trim() === dest.querySelector('article').textContent.trim();
   }, canonical);
   assert(equal, url + ' 协议逐字比对');
+}
+
+async function checkInApp(page) {
+  const allowed = [...legalPages, '/support'].map(url => url + '/');
+  const visits = new Set(['/privacy/?from=app', '/terms/?from=app']);
+  for (const path of visits) {
+    const response = await page.goto(origin + path);
+    assert.equal(response.status(), 200);
+    const url = new URL(page.url()).pathname.slice(0, -1);
+    assert(await page.locator('.nav').isHidden(), url + ' App 内仍显示主导航');
+    assert.equal(await page.locator('main').evaluate(el => el.getBoundingClientRect().top), 0, url + ' 导航仍占位');
+    const footer = page.locator('.foot');
+    assert.equal((await footer.innerText()).replace(/\s+/g, ' ').trim(),
+      '© 2026 竹越科技（杭州）有限公司 浙ICP备2026105140号-1');
+    assert.equal(await footer.locator('a:visible').count(), 1);
+    assert.equal(await footer.locator('a:visible').getAttribute('href'), 'https://beian.miit.gov.cn/');
+    if (legalPages.includes(url)) await checkLegal(page, url);
+    if (url === '/support') {
+      await checkSupport(page);
+      await checkForm(page, 'support-in-app', page.viewportSize().width);
+      assert.match(await page.locator('.done:visible').innerText(), /返回首页/);
+      assert.equal(await page.locator('.done a').count(), 0);
+    }
+
+    // 也查暂时隐藏的正文链接，例如帮助中心提交成功后才出现的「返回首页」。
+    const links = page.locator('a[href]:visible, main a[href]');
+    for (const href of await links.evaluateAll(nodes => nodes.map(a => a.href))) {
+      const target = new URL(href);
+      if (target.protocol === 'mailto:' || href === 'https://beian.miit.gov.cn/') continue;
+      const edge = path + ' → ' + href;
+      assert([origin, 'https://meetpr.cn'].includes(target.origin), edge);
+      assert(allowed.includes(target.pathname), edge);
+      assert.equal(target.searchParams.get('from'), 'app', edge);
+      assert.notEqual(target.hash, '#pricing', edge);
+      visits.add(target.pathname + target.search);
+    }
+  }
+  assert.deepEqual(new Set([...visits].map(path => new URL(path, origin).pathname)), new Set(allowed));
+
+  await page.goto(origin + '/privacy/?from=app#injury-consent');
+  await page.waitForFunction(() => {
+    const rect = document.querySelector('#injury-consent:target')?.getBoundingClientRect();
+    return rect && rect.top >= 0 && rect.bottom <= innerHeight;
+  }, null, { timeout: 5000 });
+  if (page.viewportSize().width >= 1024) {
+    const toc = page.locator('.doc__toc a[href="#s1"]');
+    await toc.click();
+    await page.waitForURL(origin + '/privacy/?from=app#s1');
+    await page.locator('.doc__toc a.is-on[href="#s1"]').waitFor();
+    await page.goto(origin + '/privacy/index.html?from=app');
+    assert(await toc.isVisible(), '显式 index.html 入口的目录链接丢失');
+  }
+  console.log('App 内导航、页脚、递归链接、帮助表单与锚点通过', page.viewportSize().width, [...visits]);
 }
 
 async function capture(page, name, width, fullPage = false) {
@@ -350,6 +413,7 @@ for (const { width, height, fitOnly } of [
         await network.detach();
         await checkHome(page, width);
       } else {
+        if (url === '/contact') assert.doesNotMatch(await page.content(), /@meetpr\.cn/i);
         if (url === '/support') await checkSupport(page);
         if (legalPages.includes(url)) await checkLegal(page, url);
         await capture(page, url.slice(1).replace('/', '-').replace('.html', ''), width, true);
@@ -369,6 +433,7 @@ for (const { width, height, fitOnly } of [
       await page.locator('.shot--plan img').waitFor();
       assert(await page.locator('.shot__live').isHidden());
     }
+    await checkInApp(page);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

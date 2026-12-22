@@ -188,7 +188,7 @@ def prepare_snapshot(text):
     return re.sub(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)', unpack, text)
 
 
-def build(body, out, title, desc, lang='zh-CN', sub=False):
+def build(body, out, title, desc, lang='zh-CN', sub=False, in_app=False):
     body = (body.replace('{{nav}}', nav()).replace('{{footer}}', foot())
             .replace('{{contact-form}}', template('contact-form').rstrip())
             .replace('{{close}}', CLOSE).replace('{{tiers-full}}', tiers())
@@ -197,7 +197,12 @@ def build(body, out, title, desc, lang='zh-CN', sub=False):
     if out in ('index.html', 'contact/index.html', 'support/index.html'):
         body += f'\n<script defer src="{asset("site-counts.js")}"></script>'
     styles = ['site.css', 'page.css'] if sub else ['site.css']
+    if in_app:
+        styles.append('in-app.css')
     links = '\n'.join(f'<link rel="stylesheet" href="{asset(name)}">' for name in styles)
+    if in_app:
+        # 在解析正文前同步判断，避免先绘制官网导航。
+        links += f'\n<script src="{asset("in-app.js")}"></script>'
     if not sub:
         poster = asset('img/feat-plan-full-n.webp')
         links += f'\n<link rel="preload" as="image" fetchpriority="high" href="{poster}">'
@@ -243,7 +248,7 @@ def legal(out, title, lang='zh-CN', toc_label='目录'):
             f'    <h1>{h1}</h1>\n    <p class="doc__meta">{meta}</p>\n  </div></header>\n'
             f'  <div class="wrap doc__grid">\n    <nav class="doc__toc" aria-label="{toc_label}"><p>{toc_label}</p>{links}</nav>\n'
             f'    <article class="doc__body">{rest}</article>\n  </div>\n</main>\n{{{{footer}}}}\n<script src="{{{{asset:doc-toc.js}}}}"></script>')
-    return build(body, out, title, h1, lang=lang, sub=True)
+    return build(body, out, title, h1, lang=lang, sub=True, in_app=True)
 
 
 def template(name):
@@ -253,7 +258,7 @@ def template(name):
 build(template('index'), 'index.html', 'MeetPR｜一站式力量举带训平台',
       'MeetPR 是给力量举教练用的带训平台：网页上排计划，学员在 App 里记录和拍视频，教练逐组看视频给反馈。教练版 ¥249/月起，学员免费。')
 build(template('contact'), 'contact/index.html', '联系我们｜MeetPR', '试用、VIP、发票或 50 人以上开通，在这里留言。', sub=True)
-build(template('support'), 'support/index.html', '帮助中心｜MeetPR', '查看 MeetPR 学员常见问题，或留言联系我们。', sub=True)
+build(template('support'), 'support/index.html', '帮助中心｜MeetPR', '查看 MeetPR 学员常见问题，或留言联系我们。', sub=True, in_app=True)
 build(template('404'), '404.html', '页面不存在｜MeetPR', '页面不存在', sub=True)
 legal('privacy/index.html', 'MeetPR 隐私政策')
 legal('privacy/en/index.html', 'MeetPR Privacy Policy', lang='en', toc_label='Contents')
