@@ -119,7 +119,7 @@ async function checkLinks(page, links) {
   assert(await page.locator('.nav').isVisible(), page.url() + ' 官网主导航不可见');
   assert.deepEqual(await page.locator('.nav a, .foot a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))), [
     '/', '/#features', '/#pricing', '/#faq', '/contact/',
-    'https://app.meetpr.cn/coach/login', 'https://app.meetpr.cn/coach/register',
+    'https://app.meetpr.cn/referral', 'https://app.meetpr.cn/coach/login', 'https://app.meetpr.cn/coach/register',
     '/#pricing', 'https://app.meetpr.cn/coach/login', '/privacy/', '/terms/', '/contact/', '/support/',
     'https://beian.miit.gov.cn/'
   ]);
