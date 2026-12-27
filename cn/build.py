@@ -8,6 +8,7 @@ from pathlib import Path
 
 TRIAL = 'https://app.meetpr.cn/coach/register'
 LOGIN = 'https://app.meetpr.cn/coach/login'
+REFERRAL = 'https://app.meetpr.cn/referral'
 CONTACT_API = 'https://app.meetpr.cn/public/contact-requests'
 
 cn = Path(__file__).resolve().parent
@@ -108,7 +109,7 @@ def nav():
     return f'''<nav class="nav" aria-label="主导航"><div class="wrap">
     <a class="nav__logo" href="/"><img src="{asset('img/wordmark.svg')}" alt="MeetPR"></a>
     <div class="nav__links"><a href="/#features">功能</a><a href="/#pricing">定价</a><a href="/#faq">常见问题</a><a href="/contact/">联系我们</a></div>
-    <div class="nav__right"><a class="btn btn--sm btn--ghost" href="{LOGIN}">登录</a><a class="btn btn--sm" href="{TRIAL}">免费试用</a></div>
+    <div class="nav__right"><a class="nav__ref" href="{REFERRAL}"><i aria-hidden="true">¥</i>推荐返现</a><a class="btn btn--sm btn--ghost" href="{LOGIN}">登录</a><a class="btn btn--sm" href="{TRIAL}">免费试用</a></div>
   </div></nav>'''
 
 

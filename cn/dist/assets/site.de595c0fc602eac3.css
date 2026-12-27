@@ -45,6 +45,10 @@ h1,h2,.hero__sub,.phero__sub,.sec__lead,.close__card p{text-wrap:balance}
 .nav__links a:hover,.nav__login:hover,.foot__links a:hover,.more:hover{background-size:100% 1px;color:var(--ink)}
 .nav__right{display:flex;align-items:center;gap:14px;font-size:15px}
 .nav__login{color:var(--body)}
+/* 推荐返现入口：样式同教练工作台顶栏那颗，不带右半边文字 */
+.nav__ref{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 5px;border-radius:999px;border:1px solid #f0d9a6;background:#fdf4e3;color:#9a4a06;font-size:12.5px;font-weight:600;white-space:nowrap}
+.nav__ref i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f5a623;color:#fff;font:700 12px/1 "Archivo",-apple-system,BlinkMacSystemFont,sans-serif}
+.nav__ref:hover{border-color:#e6c277}
 
 /* 小标签 */
 .eyebrow{font-family:var(--num);font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--gold-text);text-transform:uppercase}
@@ -611,3 +615,12 @@ html.snap main>section.is-in>.wrap>*:nth-child(n+4){animation-delay:.3s}
 /* 12/04 David：首屏口号调大一档、颜色加深 */
 .hero__sub{font-size:26px;font-weight:500;color:var(--ink);letter-spacing:.02em;margin-top:16px}
 @media (max-width:767px){.hero__sub{font-size:21px;margin-top:12px}}
+
+/* 手机导航要放下四样：字标、推荐返现、登录、免费试用 */
+@media (max-width:520px){
+  .nav .wrap{gap:10px}
+  .nav__logo img{height:20px}
+  .nav__right{gap:6px}
+  .nav__right .btn--sm{height:32px;padding:0 11px;font-size:13px}
+  .nav__ref{gap:5px;padding:0 9px 0 4px;font-size:12px}
+}
