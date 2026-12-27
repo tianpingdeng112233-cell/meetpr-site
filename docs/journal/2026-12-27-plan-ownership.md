@@ -10,3 +10,9 @@ David 定稿。教练最看重自己的计划，官网和隐私政策都要写�
 `python3 cn/build.py` 重出 `cn/dist/`，`node cn/check.mjs` 通过；1280 与 390 两档点链接能落到新段落。
 
 **合并即发布到 meetpr.app**，所以要等 David 放行再合。meetpr.cn 另外部署，只替换 `index.html` 和 `privacy/index.html`，并且先于教练网页端的注册页上线。
+
+## 上线记录 · 2026-12-27
+
+David 放行后合并 #44（`7bf41a5`）。后端先上线了 MeetPR-backend#668（删掉管理员读计划全文的接口），再上本站，最后上教练网页端的注册页。
+
+meetpr.cn 只替换 `index.html` 和 `privacy/index.html`，替换前后哈希均已核对，八个页面 200；宽窄两档点常见问题里的链接能落到新段落，App 内打开隐私政策仍不显示导航。旧文件在服务器 `/var/www/meetpr.bak-20261227-plan/`，回滚时拷回原处。
